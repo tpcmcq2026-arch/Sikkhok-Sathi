@@ -1472,6 +1472,8 @@ html[data-mode=dark] .sm-pl.g{color:#6fdc9c}html[data-mode=dark] .sm-pl.y{color:
 /* ===== প্রশ্নপত্র (qp) ===== */
 #qp{--qsh:0px;min-height:100vh;background:var(--bg);padding-bottom:104px}
 #qp .rth #qph{justify-self:start}
+.afg2{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.afw{display:flex;flex-direction:column;gap:2px;min-width:0}.afw.full{grid-column:1/-1}.afw span{font-size:12px;color:var(--mut)}
+.afw input:not([type=checkbox]),.afw select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--bg);color:inherit;font:inherit;width:100%;box-sizing:border-box;min-width:0}.afc input{width:auto!important;flex:none;margin:0}.afc{display:flex;gap:8px;align-items:center;font-size:14px;padding:2px 0}
 .qsib{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 2px 6px}.qsib b{font-size:13px;color:var(--mut);margin-right:2px}
 .qsib button{min-width:38px;height:34px;padding:0 12px;border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
 .qsib button.on{background:var(--ac);border-color:var(--ac);color:#fff}
@@ -1494,7 +1496,7 @@ html[data-mode=dark] .qpvh{background:#0a0f19}
 .qpvh .btn{padding:6px 11px;font-size:13.5px}.qpvh .grow{flex:1;min-width:8px}
 .qpvh .qfs{display:flex;gap:6px;order:-5}.qpvh .qfs.hide{display:none}.qmv2{display:inline-flex;flex-direction:column;gap:4px;margin-left:auto;margin-right:6px;flex:none}.qmv2 button{width:34px;height:26px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:12px;line-height:1;cursor:pointer}.qmv2 button:disabled{opacity:.28}.qmv2 button:active{background:var(--ac);color:#fff}
 .qpw{margin:0 auto 14px;box-shadow:0 4px 20px rgba(0,0,0,.28);background:#fff;overflow:hidden}
-@media(max-width:860px){#qp{--qsh:64px}.qp-w{grid-template-columns:minmax(0,1fr)}.qp-pv{position:relative;top:auto;max-height:calc(100dvh - var(--rth,52px) - var(--qsh) - 96px);overflow:hidden;max-width:100%;min-width:0}.qpvh{position:relative;top:auto;flex:none;z-index:20;margin:-12px -12px 10px;padding:6px 12px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qpvh::-webkit-scrollbar{display:none}.qpvh>*{flex:0 0 auto}.qpvh .grow{display:none}.qpvh .btn{padding:5px 9px;font-size:13px;white-space:nowrap}#qpbody.pvm .qp-fm{display:none}#qpbody:not(.pvm) .qp-pv{display:none}}
+@media(max-width:860px){#qp{--qsh:64px}.qp-w{padding-top:4px}.qsticky{padding-top:0}.qsib{padding:0 2px 4px}.qp-w{grid-template-columns:minmax(0,1fr)}.qp-pv{position:relative;top:auto;max-height:calc(100dvh - var(--rth,52px) - var(--qsh) - 96px);overflow:hidden;max-width:100%;min-width:0}.qpvh{position:relative;top:auto;flex:none;z-index:20;margin:-12px -12px 10px;padding:6px 12px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qpvh::-webkit-scrollbar{display:none}.qpvh>*{flex:0 0 auto}.qpvh .grow{display:none}.qpvh .btn{padding:5px 9px;font-size:13px;white-space:nowrap}#qpbody.pvm .qp-fm{display:none}#qpbody:not(.pvm) .qp-pv{display:none}}
 @media(min-width:861px){#qpseg{display:none!important}}
 /* list / pick */
 .qpl{max-width:820px;margin:0 auto;padding:12px}
@@ -19239,6 +19241,8 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v184',d:'ঘ অপশনের ভাঙা ভগ্নাংশ ঠিক, সেট চিপের গ্যাপ কমানো',t:['AI-র অসম্পূর্ণ \\frac নিজে বন্ধ করে ও বাড়তি ইংরেজি শব্দ ফেলে','ফোনে এডিট/প্রিভিউয়ের নিচের ফাঁক কমানো']},
+{v:'v183',d:'চিত্র: ঘর-ভরা এডিট, ৭টি নতুন ধরন, পরে আবার এডিট',t:['✨ AI চিত্র এখন ঘর-ভরা ফর্ম — ধরন বেছে নমুনার লেখা/মাপ বদলালে সাথে সাথে চিত্র বদলায়; AI কী ছাড়াও চলে','"AI দিয়ে ভরো" — বর্ণনা লিখলে AI ঘরগুলো ভরে দেয়, তারপর নিজে ঠিক করা যায়','চিত্রের তথ্য সেভ থাকে — পরে "✨ চিত্রের লেখা/মাপ এডিট" চেপে লেখা বদলে আবার আঁকা যায় (প্রশ্ন, উদ্দীপক ও ভাসমান ছবিতে)','নতুন ধরন: ভগ্নাংশের ছায়া, স্থানাঙ্ক তল, চতুর্ভুজ (সামান্তরিক/ট্রাপিজিয়াম/রম্বস), বৃত্তের জ্যা-স্পর্শক-সেক্টর, সমান্তরাল রেখা ও ছেদক, রেখা লেখচিত্র, ঘনবস্তু (ঘনক, আয়তঘন, চোঙ, শঙ্কু, গোলক)']},
 {v:'v182',d:'প্রশ্নপত্র এডিটরে সেট বদলানোর বাটন (ক | খ | গ)',t:['একই প্রশ্নপত্রের ক/খ/গ সেট থাকলে এডিটরে ও প্রিভিউয়ের ওপরে সেট-বাটন আসে — তালিকায় না গিয়ে এক ট্যাপে সেট বদলানো যায়','AI দিয়ে সেট তৈরির বার্তা স্পষ্ট করা হলো']},
 {v:'v181',d:'✨ AI চিত্র (প্রশ্নপত্র এডিটরে), অভিন্ন তথ্যভিত্তিক MCQ, ভগ্নাংশ বাগ ঠিক',t:['প্রশ্নপত্র এডিটরে "✨ AI চিত্র" বাটন — বাংলায় লিখলে ত্রিভুজ, আয়তক্ষেত্র, বৃত্ত, কোণ, সংখ্যারেখা, বার লেখচিত্র, পাই চার্ট, ভেন চিত্র নির্ভুল মাপে আঁকে; ভাসমান ছবি বা সরাসরি প্রশ্ন/উদ্দীপকে বসে','AI প্রশ্নপত্র নিজেই দরকারি প্রশ্নে চিত্র বসায়','AI প্রশ্নপত্রে "অভিন্ন তথ্যভিত্তিক MCQ" বিভাগ (উদ্দীপক + চিত্র + MCQ)','AI-এর \\frac ভগ্নাংশ ভেঙে rac{3}{4} দেখানোর বাগ ঠিক করা হলো']},
 {v:'v180',d:'AI প্রশ্নপত্র: ইতিহাস, ক/খ সেট, পাঠ্যাংশ থেকে প্রশ্ন, একটি প্রশ্ন বদলানো',t:['🕘 আগের বানানো প্রশ্নপত্রের ইতিহাস — আবার দেখা, যোগ করা বা একই সেটিংয়ে আবার বানানো যায়','🔀 AI প্রশ্নপত্র থেকে সরাসরি ক/খ/গ/ঘ সেট — শুধু ক্রম বদল অথবা প্রতি সেটে নতুন প্রশ্ন (AI)','📚 বইয়ের অংশ পেস্ট বা পাতার ছবি দিলে শুধু সেখান থেকে প্রশ্ন','🔄 প্রশ্নপত্র কার্ডে প্রশ্ন তালিকা — যেকোনো একটি প্রশ্ন বাটন চেপে বদলানো']},
@@ -21209,7 +21213,7 @@ function qQC(s,si,q,qi,force){
   else if(s.ty==='match'){b=ta('t','নির্দেশনা (ঐচ্ছিক)',1)+`<div class="qfm-g" style="margin-top:8px"><div><label>বাম পাশ (প্রতি লাইনে একটি)</label>${ta('l','',4)}</div><div><label>ডান পাশ (প্রতি লাইনে একটি)</label>${ta('r','',4)}</div></div>`}
   else{b=ta('t',s.ty==='fill'?'বাক্য লিখুন, ফাঁকা জায়গায় ___ দাও':'প্রশ্ন লিখুন…',2)+(s.showMk?`<div style="margin-top:6px;max-width:220px"><label>এই প্রশ্নের নম্বর (ফাঁকা = বিভাগের)</label><input class="qpt" type="number" min="0" data-q="${P}:m" value="${q.m??''}"></div>`:'')}
   const sel=(k,L,v)=>`<select class="qpt" data-q="${P}:${k}">${L.map(x=>`<option value="${x[0]}"${(v||L[0][0])===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>`;
-  const im=q.img?`<img src="${q.img}"><input type="range" min="10" max="100" data-q="${P}:iw" value="${q.iw||50}" title="ছবির আকার"><button class="btn" data-a="rmimg:${P}" style="padding:4px 10px">✕</button><div class="qimx"><button class="btn" data-a="ied:${P}" style="padding:5px 11px;font-size:13px">✎ ছবি এডিট (ঘোরাও, ছাঁটো, তীর)</button><div class="qhint" style="margin:4px 0">লেখায় <code>[[ছবি]]</code> লিখলে ক্যাপশনের নম্বর (যেমন "চিত্র ১") নিজে বসবে।</div><label class="qck"><input type="checkbox" data-q="${P}:capOn"${q.capOn?' checked':''}> ছবির ক্যাপশন দাও (চিত্র ১, ২ …)</label><input class="qpt" data-q="${P}:cap" value="${esc(q.cap||'')}" placeholder="ক্যাপশনের লেখা (ঐচ্ছিক)"><div class="qrw"><label>ছবির অবস্থান</label>${sel('ip',[['b','লেখার নিচে'],['t','লেখার উপরে'],['l','লেখার বামে'],['r','লেখার ডানে']],q.ip)}</div><label style="font-weight:600;font-size:13px">↔ ছবি কোথায় বসবে</label>${qAl3('ial:'+P,q.ia)}<div class="qhint" style="margin:2px 0 6px">বামে/মাঝে/ডানে — লেখার নিচে বা উপরে থাকলে কাজ করবে। ছবি ইচ্ছামতো সরাতে প্রিভিউতে ছবির কোণার <b>✥</b> চিহ্ন ধরে টানো।</div>${(q.ix||q.iy)?`<button class="btn" data-a="iof:${P}" style="padding:4px 10px;font-size:12.5px">↺ ছবির জায়গা আগের মতো করো</button>`:''}</div>`:`<button class="btn" data-a="img:${P}" style="padding:5px 11px;font-size:13px">🖼 প্রশ্নে ছবি যোগ করো</button> <button class="btn" data-a="aifg:${P}" style="padding:5px 11px;font-size:13px">✨ AI চিত্র</button>`;
+  const im=q.img?`<img src="${q.img}"><input type="range" min="10" max="100" data-q="${P}:iw" value="${q.iw||50}" title="ছবির আকার"><button class="btn" data-a="rmimg:${P}" style="padding:4px 10px">✕</button><div class="qimx"><button class="btn" data-a="ied:${P}" style="padding:5px 11px;font-size:13px">✎ ছবি এডিট (ঘোরাও, ছাঁটো, তীর)</button>${q.fgs?`<button class="btn" data-a="aifg:${P}:e" style="padding:5px 11px;font-size:13px">✨ চিত্রের লেখা/মাপ এডিট</button>`:''}<div class="qhint" style="margin:4px 0">লেখায় <code>[[ছবি]]</code> লিখলে ক্যাপশনের নম্বর (যেমন "চিত্র ১") নিজে বসবে।</div><label class="qck"><input type="checkbox" data-q="${P}:capOn"${q.capOn?' checked':''}> ছবির ক্যাপশন দাও (চিত্র ১, ২ …)</label><input class="qpt" data-q="${P}:cap" value="${esc(q.cap||'')}" placeholder="ক্যাপশনের লেখা (ঐচ্ছিক)"><div class="qrw"><label>ছবির অবস্থান</label>${sel('ip',[['b','লেখার নিচে'],['t','লেখার উপরে'],['l','লেখার বামে'],['r','লেখার ডানে']],q.ip)}</div><label style="font-weight:600;font-size:13px">↔ ছবি কোথায় বসবে</label>${qAl3('ial:'+P,q.ia)}<div class="qhint" style="margin:2px 0 6px">বামে/মাঝে/ডানে — লেখার নিচে বা উপরে থাকলে কাজ করবে। ছবি ইচ্ছামতো সরাতে প্রিভিউতে ছবির কোণার <b>✥</b> চিহ্ন ধরে টানো।</div>${(q.ix||q.iy)?`<button class="btn" data-a="iof:${P}" style="padding:4px 10px;font-size:12.5px">↺ ছবির জায়গা আগের মতো করো</button>`:''}</div>`:`<button class="btn" data-a="img:${P}" style="padding:5px 11px;font-size:13px">🖼 প্রশ্নে ছবি যোগ করো</button> <button class="btn" data-a="aifg:${P}" style="padding:5px 11px;font-size:13px">✨ AI চিত্র</button>`;
   if(s.ty==='fill')b+=qBlr(P);
   if(s.ty==='tf')b+=qTfRow(P,q);
   else if(s.ty!=='mcq'&&s.ty!=='grp'&&s.ty!=='cq')b+=`<textarea class="qpt qma" rows="2" data-q="${P}:ma" placeholder="${s.ty==='tf'||s.ty==='fill'?'🔑 উত্তর (যেমন: True / শূন্যস্থানের শব্দ) — উত্তরমালায় আসবে':'🔑 আদর্শ উত্তর (ঐচ্ছিক — উত্তরমালা পেজে দেখাবে)'}">${esc(q.ma||'')}</textarea>`;
@@ -21240,7 +21244,7 @@ ${qAcc(s,si,'b','🖼','ছবি, টেবিল ও শব্দ বাক্
 `)}
 ${(s.ty==='mcq'||s.ty==='grp')?qAcc(s,si,'e','📖','উদ্দীপক (ঐচ্ছিক)',` ${s.ty==='mcq'?`<div class="qrow" style="margin:8px 0"><button class="btn" data-a="tgrp:${si}">🖼 কয়েকটি প্রশ্নে একই উদ্দীপক (ছবি/অনুচ্ছেদ) যোগ করো</button></div>`:s.ty==='grp'?`<div class="qrow" style="margin:8px 0"><button class="btn" data-a="ugrp:${si}">↩ অভিন্ন উদ্দীপক সরাও (সাধারণ MCQ বিভাগ)</button></div>`:''}
  ${s.ty==='grp'?`<div class="qpn" style="margin:8px 0"><h4>🖼 অভিন্ন তথ্য (সব প্রশ্নের উপরে দেখাবে)</h4><label>উদ্দীপক লেখা (ঐচ্ছিক)</label><textarea class="qpt" rows="3" data-s="${si}:gtx" placeholder="ঐচ্ছিক — শুধু ছবি দিলেও চলবে">${esc(s.gtx||'')}</textarea>
- <div class="qimr">${s.gimg?`<img src="${s.gimg}"><input type="range" min="10" max="100" data-s="${si}:giw" value="${s.giw||60}" title="ছবির আকার"><button class="btn" data-a="gied:${si}" style="padding:4px 10px">✎ এডিট</button><button class="btn" data-a="rmgimg:${si}" style="padding:4px 10px">✕</button>`:`<button class="btn" data-a="gimg:${si}" style="padding:5px 11px;font-size:13px">🖼 ছবি যোগ করো (ঐচ্ছিক)</button> <button class="btn" data-a="aifg:${si}" style="padding:5px 11px;font-size:13px">✨ AI চিত্র</button>`}</div>
+ <div class="qimr">${s.gimg?`<img src="${s.gimg}"><input type="range" min="10" max="100" data-s="${si}:giw" value="${s.giw||60}" title="ছবির আকার"><button class="btn" data-a="gied:${si}" style="padding:4px 10px">✎ এডিট</button>${s.gfgs?`<button class="btn" data-a="aifg:${si}::e" style="padding:4px 10px">✨ লেখা/মাপ</button>`:''}<button class="btn" data-a="rmgimg:${si}" style="padding:4px 10px">✕</button>`:`<button class="btn" data-a="gimg:${si}" style="padding:5px 11px;font-size:13px">🖼 ছবি যোগ করো (ঐচ্ছিক)</button> <button class="btn" data-a="aifg:${si}" style="padding:5px 11px;font-size:13px">✨ AI চিত্র</button>`}</div>
  ${s.gimg?qAl3('gial:'+si,s.gia)+`<label class="qck"><input type="checkbox" data-s="${si}:gcapOn"${s.gcapOn?' checked':''}> ছবির ক্যাপশন দাও</label>${qIn(`data-s="${si}:gcap"`,s.gcap,'ক্যাপশনের লেখা (ঐচ্ছিক)','')}`:''}
  ${qIn(`data-s="${si}:gl"`,s.gl,'নির্দেশনা লাইন','ফাঁকা = অটো: উপরের চিত্র থেকে ১২৭ ও ১২৮ নং প্রশ্নের উত্তর দাও :   ({r} = প্রশ্ন নম্বর)')}</div>`:''}
 `,s.ty==='grp'?'অভিন্ন উদ্দীপক আছে':''):''}
@@ -21365,7 +21369,7 @@ function qAct(a,el){
  switch(k){
   case'find':{qFindDlg();return}
   case'sib':{qSibGo(x);return}
-  case'aifg':{qaiFigDlg(y==null?'g:'+x:'q:'+x+':'+y);return}
+  case'aifg':{qaiFigDlg((y==null||y==='')?'g:'+x:'q:'+x+':'+y,z==='e');return}
   case'tbr':{const t=S().tb,d=+y;if(d>0)t.cells.push(Array(t.c).fill(''));else if(t.cells.length>1)t.cells.pop();t.r=t.cells.length;qTouch(true);return}
   case'tbc':{const t=S().tb,d=+y;if(d>0){t.cells.forEach(rw=>rw.push(''));t.c++}else if(t.c>1){t.cells.forEach(rw=>rw.pop());t.c--}qTouch(true);return}
   case'alltxt':{qCopyTxt(qPlainAll());return}
@@ -22309,7 +22313,7 @@ root.addEventListener('click',e=>{
   if(k==='afig')return qaiFigDlg();
   if(k==='sib')return qSibGo(x);
   if(k==='fal'){const f=qFlById(qsel);if(f)qFlAlign(f,x);return}
-  if(k==='fedit'){const f=qFlById(qsel);if(f&&f.ty==='tbl')qTblDlg(f);else if(f&&f.ty==='img')qImgEd(f.src,(u,al)=>{f.src=u;if(al)qFlAlign(f,al);qTouch(false);qPvNow()},'');return}
+  if(k==='fedit'){const f=qFlById(qsel);if(f&&f.ty==='img'&&f.fgs)return qaiFigDlg('F:'+f.id,true);if(f&&f.ty==='tbl')qTblDlg(f);else if(f&&f.ty==='img')qImgEd(f.src,(u,al)=>{f.src=u;if(al)qFlAlign(f,al);qTouch(false);qPvNow()},'');return}
   if(k==='fdup')return qFlDup();
   if(k==='fdel')return qFlDel();
   if(k==='new')return qPick();
@@ -22892,7 +22896,7 @@ function qaiParse(t){const j=qaiJ(t);if(!j||!Array.isArray(j.sections)||!j.secti
 
 /* ---- JSON → প্রশ্নপত্র (এডিটরের নিজস্ব ফরম্যাটে) ---- */
 function qaiToPaper(j,S){
- const en=S.lang==='en',P=(typeof PF==='function'?PF():{})||{},str=x=>String(x==null?'':x).replace(/\x0c/g,'\\f').replace(/\t(?=imes)/g,'\\t').trim();
+ const en=S.lang==='en',P=(typeof PF==='function'?PF():{})||{},str=x=>String(x==null?'':x).replace(/\x0c/g,'\\f').replace(/\t(?=imes)/g,'\\t').replace(/(\\[dt]?frac\s*\{[^{}]*\}\s*\{)([^{}]*)$/,(m,h,r)=>{const k=/^([0-9০-৯.,+\-−×]{1,6})(.*)$/.exec(r.trim());return k?h+k[1]+'}'+(/^[A-Za-z]{3,}$/.test(k[2])?'':k[2]):h+r+'}'}).trim();
  const p={id:uid(),name:'',created:Date.now(),updated:Date.now(),cfg:{...QD,hlp:LS.getItem('trsm_hlogo')?'left':'none'},hs:{...HS},fl:[],h:{inst:P.inst||DEF.inst,addr:P.addr||DEF.addr,exam:qaiL(QAI.exam[S.ei],en),cls:qaiClsName(S,en),sub:qaiSubName(S,en),time:'',full:'',date:'',set:'',note:''},secs:[]};
  Object.assign(p.cfg,{font:'nsnb',fs:14,lh:128,gapQ:3,mt:8,mb:8,ml:10,mr:10});
  if(en)Object.assign(p.cfg,{lang:'en',numSt:'en',optSt:'enp'});
@@ -22912,8 +22916,8 @@ function qaiToPaper(j,S){
   else if(ty==='cq')s.qs=qs.map(q=>{const pr=(Array.isArray(q.parts)?q.parts:[]).map((x,k)=>({t:str(x&&x.text!=null?x.text:x),m:+(x&&x.marks)||k+1}));while(pr.length<4)pr.push({t:'',m:pr.length+1});return{t:str(q.text),parts:pr.slice(0,4)}});
   else if(ty==='match'){const q=qs[0]||{},L=(Array.isArray(q.left)?q.left:[]).map(str),R=(Array.isArray(q.right)?q.right:[]).map(str);s.qs=[{t:'',l:L.join('\n'),r:R.join('\n')}]}
   else s.qs=qs.map(q=>({t:str(q&&q.text!=null?q.text:q)}));
-  if(ty==='grp'){s.gtx=str(sj.passage||sj.stimulus||'');const r=sj.figure?qaiFig(sj.figure):null;if(r){s.gimg=r.url;s.giw=50}}
-  if(!['pas','match'].includes(ty))qs.forEach((q,k)=>{const r=q&&q.figure?qaiFig(q.figure):null;if(r&&s.qs[k]){s.qs[k].img=r.url;s.qs[k].iw=45}});
+  if(ty==='grp'){s.gtx=str(sj.passage||sj.stimulus||'');const r=sj.figure?qaiFig(sj.figure):null;if(r){s.gimg=r.url;s.giw=50;s.gfgs=sj.figure}}
+  if(!['pas','match'].includes(ty))qs.forEach((q,k)=>{const r=q&&q.figure?qaiFig(q.figure):null;if(r&&s.qs[k]){s.qs[k].img=r.url;s.qs[k].iw=45;s.qs[k].fgs=q.figure}});
   p.secs.push(s)});
  const tot=qTotalAll(p),m=S.time.trim()||qaiTime(Math.max(20,Math.round(tot*1.5/5)*5),en);
  p.h.time=m;p.h.full=en?String(tot):aiToBn(tot);
@@ -23142,14 +23146,20 @@ async function qaiRefine(txt){
 /* ---- চিত্র ইঞ্জিন: AI শুধু তথ্য দেয়, নির্ভুল চিত্র আঁকে এই কোড ---- */
 const FIGSPEC=`চিত্রের "figure" অবজেক্ট (অ্যাপ নিজে আঁকবে, তাই শুধু তথ্য দাও; মাপ ইংরেজি অঙ্কে, লেবেল/লেখা প্রশ্নের ভাষায়):
 - ত্রিভুজ: {"kind":"triangle","labels":["A","B","C"],"AB":3,"BC":4,"AC":0,"right":"B","lAB":"৩ সেমি","lBC":"৪ সেমি","lAC":"?","angles":{"A":"৩০°"}} — right = সমকোণের শীর্ষ ("A"/"B"/"C", না থাকলে ""); সমকোণী হলে অতিভুজ নিজে হিসাব হবে (সেটার মান 0 দাও); অন্যথায় তিন বাহুই দাও। lAB/lBC/lAC ও angles ঐচ্ছিক
+- চতুর্ভুজ: {"kind":"quad","shape":"parallelogram|trapezium|rhombus","labels":["A","B","C","D"],"lb":"৮ সেমি","ls":"৫ সেমি","lt":"","lh":"৪ সেমি","angle":"৬০°"} — lb নিচের বাহু AB, ls পাশের বাহু BC, lt উপরের বাহু DC, lh উচ্চতা (দিলে লম্ব দেখাবে)
 - আয়তক্ষেত্র/বর্গ: {"kind":"rect","w":8,"h":5,"lw":"৮ সেমি","lh":"৫ সেমি","labels":["A","B","C","D"]}
-- বৃত্ত: {"kind":"circle","center":"O","radius":"৭ সেমি","show":"radius"} (show: radius বা diameter)
+- বৃত্ত: {"kind":"circle","show":"radius|diameter|chord|tangent|sector","center":"O","radius":"৭ সেমি","p":["A","B"],"chord":"AB = ৮ সেমি","deg":60} — chord=জ্যা/স্পর্শকের লেখা, deg=সেক্টরের কোণ, p=বিন্দুর নাম
 - কোণ: {"kind":"angle","labels":["A","O","B"],"deg":60}
+- সমান্তরাল রেখা ও ছেদক: {"kind":"parallel","names":["l","m","t"],"deg":65,"a":["","১১৫°","","","x","","",""]} — a-তে ৮টি কোণের লেখা: ওপরের ছেদবিন্দুতে (উপরে-বামে, উপরে-ডানে, নিচে-বামে, নিচে-ডানে), তারপর নিচের ছেদবিন্দুতে একই ক্রমে; deg=ছেদক ও রেখার মধ্যবর্তী সূক্ষ্মকোণ
 - সংখ্যারেখা: {"kind":"numberline","min":-5,"max":5,"step":1,"points":[{"v":-3,"l":"A"}]}
+- স্থানাঙ্ক তল: {"kind":"coord","xmin":-5,"xmax":5,"ymin":-5,"ymax":5,"points":[{"l":"A","x":2,"y":3}],"lines":[["A","B"]],"coords":true}
 - বার লেখচিত্র: {"kind":"bar","title":"…","labels":["…","…"],"values":[12,18]}
+- রেখা লেখচিত্র: {"kind":"line","title":"…","labels":["…","…"],"values":[12,18]}
 - পাই চার্ট: {"kind":"pie","title":"…","labels":["…","…"],"values":[30,25]}
-- ভেন চিত্র: {"kind":"venn","a":"ক্রিকেট","b":"ফুটবল","onlyA":12,"both":5,"onlyB":8,"out":3}`;
-const FIGRULE=`চিত্র: যে প্রশ্ন চিত্র ছাড়া বোঝা যায় না (জ্যামিতি, লেখচিত্র, সংখ্যারেখা, ভেন চিত্র ইত্যাদি), শুধু সেই প্রশ্নের অবজেক্টে (grp হলে বিভাগে) "figure" যোগ করো এবং প্রশ্নের লেখায় "নিচের চিত্রে…" বলো। চিত্র দরকার না হলে "figure" দেবে না।
+- ভেন চিত্র: {"kind":"venn","a":"ক্রিকেট","b":"ফুটবল","onlyA":12,"both":5,"onlyB":8,"out":3}
+- ভগ্নাংশের ছায়া: {"kind":"fraction","shape":"circle|rect","parts":8,"shaded":3,"label":true}
+- ঘনবস্তু: {"kind":"solid","shape":"cube|cuboid|cylinder|cone|sphere","a":"৫ সেমি","b":"","c":""} — cube: a=বাহু; cuboid: a=দৈর্ঘ্য, b=প্রস্থ, c=উচ্চতা; cylinder: a=ব্যাসার্ধ, c=উচ্চতা; cone: a=ব্যাসার্ধ, b=তির্যক উচ্চতা, c=উচ্চতা; sphere: a=ব্যাসার্ধ`;
+const FIGRULE=`চিত্র: যে প্রশ্ন চিত্র ছাড়া বোঝা যায় না (জ্যামিতি, লেখচিত্র, সংখ্যারেখা, ভেন চিত্র, ঘনবস্তু ইত্যাদি), শুধু সেই প্রশ্নের অবজেক্টে (grp হলে বিভাগে) "figure" যোগ করো এবং প্রশ্নের লেখায় "নিচের চিত্রে…" বলো। চিত্র দরকার না হলে "figure" দেবে না। যে ধরনের চিত্র নিচের তালিকায় নেই (জীববিজ্ঞান, মানচিত্র ইত্যাদি), তার figure দেবে না।
 ${FIGSPEC}`;
 const FIGF='"Noto Sans Bengali","Hind Siliguri","Noto Sans",sans-serif';
 const qaiFonts=()=>{try{return Promise.all([document.fonts.load('400 16px "Noto Sans Bengali"'),document.fonts.load('700 16px "Noto Sans Bengali"')]).catch(()=>0)}catch(e){return Promise.resolve()}};
@@ -23183,9 +23193,6 @@ FIG.rect=s=>{const w=Math.max(.1,fnum(s.w,8)),h=Math.max(.1,fnum(s.h,5)),W=300,H
  return figCv(W,H,g=>{const k=Math.min(190/w,120/h),rw=w*k,rh=h*k,x0=(W-rw)/2,y0=(H-rh)/2;g.fillStyle='#eef6ff';g.fillRect(x0,y0,rw,rh);g.lineWidth=2;g.strokeStyle='#111';g.strokeRect(x0,y0,rw,rh);
   ftx(g,x0-12,y0-11,L[0],{s:16,b:1});ftx(g,x0+rw+12,y0-11,L[1],{s:16,b:1});ftx(g,x0+rw+12,y0+rh+12,L[2],{s:16,b:1});ftx(g,x0-12,y0+rh+12,L[3],{s:16,b:1});
   if(s.lw)ftx(g,x0+rw/2,y0+rh+16,fstr(s.lw,14),{s:13.5,c:'#0f766e',b:1});if(s.lh)ftx(g,x0+rw+10,y0+rh/2,fstr(s.lh,14),{s:13.5,c:'#0f766e',b:1,a:'left'})})};
-FIG.circle=s=>figCv(280,230,g=>{const cx=130,cy=115,r=85,dm=String(s.show||'').toLowerCase().startsWith('d');g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fillStyle='#eef6ff';g.fill();g.lineWidth=2;g.strokeStyle='#111';g.stroke();fdot(g,cx,cy,3.5);ftx(g,cx-2,cy+16,fstr(s.center||'O',3),{s:16,b:1});
- if(dm){fln(g,cx-r,cy,cx+r,cy,2,'#0f766e');fdot(g,cx-r,cy,3);fdot(g,cx+r,cy,3);ftx(g,cx,cy-12,fstr(s.radius||s.diameter||'',14),{s:14,c:'#0f766e',b:1})}
- else{fln(g,cx,cy,cx+r,cy,2,'#0f766e');fdot(g,cx+r,cy,3);ftx(g,cx+r/2,cy-12,fstr(s.radius||'',14),{s:14,c:'#0f766e',b:1})}});
 FIG.angle=s=>{const L=(Array.isArray(s.labels)&&s.labels.length>=3?s.labels:['A','O','B']).map(x=>fstr(x,3)),d=Math.min(179,Math.max(1,fnum(s.deg,60))),r=d*Math.PI/180,len=d>75?115:175,ox=50+(d>90?-Math.cos(r)*len+10:0),bx=Math.max(ox+120,255),W=Math.max(290,bx+35);
  return figCv(W,210,g=>{const oy=170,ex=ox+len*Math.cos(r),ey=oy-len*Math.sin(r);fln(g,ox,oy,bx,oy,2);fln(g,ox,oy,ex,ey,2);g.beginPath();g.arc(ox,oy,42,-r,0);g.lineWidth=2;g.strokeStyle='#0f766e';g.stroke();
   ftx(g,ox-12,oy+16,L[1],{s:16,b:1});ftx(g,bx+9,oy+16,L[2],{s:16,b:1});ftx(g,ex+8*Math.cos(r)+(Math.cos(r)<0?-4:4),ey-10,L[0],{s:16,b:1});const m=r/2;ftx(g,ox+68*Math.cos(m),oy-68*Math.sin(m),fbn(d)+'°',{s:14,c:'#0f766e',b:1})})};
@@ -23208,43 +23215,159 @@ FIG.venn=s=>figCv(310,205,g=>{g.lineWidth=1.6;g.strokeStyle='#111';g.strokeRect(
  g.beginPath();g.arc(190,105,62,0,Math.PI*2);g.fillStyle='rgba(245,158,11,.28)';g.fill();g.strokeStyle='#b45309';g.stroke();
  ftx(g,95,105,fbn(fnum(s.onlyA,0)),{s:17,b:1});ftx(g,155,105,fbn(fnum(s.both,0)),{s:17,b:1});ftx(g,215,105,fbn(fnum(s.onlyB,0)),{s:17,b:1});
  ftx(g,100,40,fstr(s.a,12),{s:13,b:1,c:'#0f766e'});ftx(g,210,40,fstr(s.b,12),{s:13,b:1,c:'#b45309'});ftx(g,290,188,fbn(fnum(s.out,0)),{s:15,b:1,a:'right'})});
-function qaiFig(spec){try{if(!spec||typeof spec!=='object')return null;const f=FIG[String(spec.kind||'').toLowerCase()];return f?f(spec):null}catch(e){return null}}
+const fdash=(g,on)=>g.setLineDash(on?[5,4]:[]);
+const fdl=(g,x1,y1,x2,y2,w,c)=>{fdash(g,true);fln(g,x1,y1,x2,y2,w||1.6,c);fdash(g,false)};
+const fell=(g,x,y,rx,ry,a0,a1,w,c,dash)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,a0,a1);g.lineWidth=w||2;g.strokeStyle=c||'#111';fdash(g,dash);g.stroke();fdash(g,false)};
+const frm=(g,vx,vy,ux,uy,wx,wy,s)=>{s=s||12;g.beginPath();g.moveTo(vx+ux*s,vy+uy*s);g.lineTo(vx+(ux+wx)*s,vy+(uy+wy)*s);g.lineTo(vx+wx*s,vy+wy*s);g.lineWidth=1.6;g.strokeStyle='#111';g.stroke()};
+const flab=(a,n,d)=>(Array.isArray(a)&&a.length>=n?a:d).slice(0,n).map(x=>fstr(x,3));
+FIG.circle=s=>{const sh=String(s.show||'radius').toLowerCase(),P=Array.isArray(s.p)?s.p.map(x=>fstr(x,3)):[];
+ return figCv(280,240,g=>{const cx=140,cy=120,r=86;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fillStyle='#eef6ff';g.fill();g.lineWidth=2;g.strokeStyle='#111';g.stroke();
+  const O=()=>{fdot(g,cx,cy,3.5);ftx(g,cx-2,cy+(sh==='chord'?-14:16),fstr(s.center||'O',3),{s:16,b:1})};
+  if(sh.startsWith('d')){O();fln(g,cx-r,cy,cx+r,cy,2,'#0f766e');fdot(g,cx-r,cy,3);fdot(g,cx+r,cy,3);ftx(g,cx,cy-26,fstr(s.radius||s.diameter||'',14),{s:14,c:'#0f766e',b:1})}
+  else if(sh.startsWith('c')){const f=50*Math.PI/180,ax=cx-r*Math.sin(f),bx=cx+r*Math.sin(f),yy=cy+r*Math.cos(f);O();fln(g,ax,yy,bx,yy,2.2,'#0f766e');fdot(g,ax,yy,3.5);fdot(g,bx,yy,3.5);ftx(g,ax-12,yy+12,P[0]||'A',{s:16,b:1});ftx(g,bx+12,yy+12,P[1]||'B',{s:16,b:1});
+   if(s.chord)ftx(g,cx,yy-12,fstr(s.chord,18),{s:14,c:'#0f766e',b:1});if(s.radius)ftx(g,cx+r*.5,cy-12,fstr(s.radius,12),{s:13,c:'#b45309',b:1});if(s.radius)fln(g,cx,cy,cx+r,cy,1.6,'#b45309')}
+  else if(sh.startsWith('t')){O();fln(g,cx,cy,cx+r,cy,2,'#0f766e');fdot(g,cx+r,cy,3.5);fln(g,cx+r,cy-85,cx+r,cy+85,2.2,'#b45309');frm(g,cx+r,cy,-1,0,0,-1,12);ftx(g,cx+r+16,cy+14,P[0]||'P',{s:16,b:1});
+   if(s.radius)ftx(g,cx+r/2,cy-12,fstr(s.radius,12),{s:13,c:'#0f766e',b:1});if(s.chord)ftx(g,cx+r-4,cy-98,fstr(s.chord,16),{s:13,c:'#b45309',b:1,a:'right'})}
+  else if(sh.startsWith('s')){const d=Math.min(350,Math.max(5,fnum(s.deg,60))),a=d*Math.PI/180;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,-a,0);g.closePath();g.fillStyle='rgba(20,184,166,.35)';g.fill();g.lineWidth=2;g.strokeStyle='#0f766e';g.stroke();
+   O();fdot(g,cx+r,cy,3.5);fdot(g,cx+r*Math.cos(a),cy-r*Math.sin(a),3.5);ftx(g,cx+r+14,cy+4,P[0]||'A',{s:16,b:1});ftx(g,cx+(r+16)*Math.cos(a),cy-(r+16)*Math.sin(a),P[1]||'B',{s:16,b:1});
+   const m=a/2;ftx(g,cx+.55*r*Math.cos(m),cy-.55*r*Math.sin(m),fbn(d)+'°',{s:14,c:'#0f766e',b:1});if(s.radius)ftx(g,cx+r*.5,cy+13,fstr(s.radius,12),{s:13,c:'#b45309',b:1})}
+  else{O();fln(g,cx,cy,cx+r,cy,2,'#0f766e');fdot(g,cx+r,cy,3.5);ftx(g,cx+r/2,cy-12,fstr(s.radius||'',14),{s:14,c:'#0f766e',b:1})}})};
+FIG.quad=s=>{const sh=String(s.shape||'parallelogram').toLowerCase(),L=flab(s.labels,4,['A','B','C','D']);let P;
+ if(sh.startsWith('t'))P=[[0,0],[1,0],[.8,-.62],[.2,-.62]];else if(sh.startsWith('r'))P=[[0,0],[1,0],[1.5,-.866],[.5,-.866]];else P=[[0,0],[1,0],[1.35,-.62],[.35,-.62]];
+ const W=340,H=240,xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys),k=Math.min(220/(mxx-mnx),115/(mxy-mny)),ox=(W-(mxx-mnx)*k)/2-mnx*k,oy=H/2+6-((mny+mxy)/2)*k;
+ const Q=P.map(p=>[ox+p[0]*k,oy+p[1]*k]),cx=(Q[0][0]+Q[1][0]+Q[2][0]+Q[3][0])/4,cy=(Q[0][1]+Q[1][1]+Q[2][1]+Q[3][1])/4;
+ return figCv(W,H,g=>{g.beginPath();Q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle='#eef6ff';g.fill();g.lineWidth=2;g.strokeStyle='#111';g.stroke();
+  const dir=(p,q)=>{const vx=p[0]-q[0],vy=p[1]-q[1],n=Math.hypot(vx,vy)||1;return[vx/n,vy/n]};
+  Q.forEach((p,i)=>{const u=dir(p,[cx,cy]);ftx(g,p[0]+u[0]*17,p[1]+u[1]*15,L[i],{s:17,b:1})});
+  const A=Q[0],B=Q[1],C=Q[2],D=Q[3];
+  if(s.lb)ftx(g,(A[0]+B[0])/2,A[1]+18,fstr(s.lb,14),{s:13.5,c:'#0f766e',b:1});
+  if(s.lt)ftx(g,(D[0]+C[0])/2,D[1]-13,fstr(s.lt,14),{s:13.5,c:'#0f766e',b:1});
+  if(s.ls){const u=dir([(B[0]+C[0])/2,(B[1]+C[1])/2],[cx,cy]);ftx(g,(B[0]+C[0])/2+u[0]*10,(B[1]+C[1])/2+u[1]*6,fstr(s.ls,14),{s:13.5,c:'#0f766e',b:1,a:'left'})}
+  if(sh.startsWith('r'))[[A,B],[B,C],[C,D],[D,A]].forEach(([p,q])=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy);fln(g,mx-dy/n*5,my+dx/n*5,mx+dy/n*5,my-dx/n*5,1.8)});
+  if(s.lh){const fx=D[0],fy=A[1];fdl(g,D[0],D[1],fx,fy,1.6,'#b45309');frm(g,fx,fy,0,-1,1,0,11);ftx(g,fx+7,(D[1]+fy)/2,fstr(s.lh,14),{s:13.5,c:'#b45309',b:1,a:'left'})}
+  if(s.angle)ftx(g,A[0]+30,A[1]-10,fstr(s.angle,8),{s:12.5,c:'#b45309',b:1})})};
+FIG.parallel=s=>{const N=flab(s.names,3,['l','m','t']),th=Math.min(150,Math.max(25,fnum(s.deg,65))),r=th*Math.PI/180,a=Array.isArray(s.a)?s.a:[];
+ return figCv(340,250,g=>{const y1=85,y2=170,P1=[200,y1],u=(y2-y1)/Math.sin(r),P2=[P1[0]-Math.cos(r)*u,y2],dx=Math.cos(r),dy=-Math.sin(r);
+  [[y1,N[0]],[y2,N[1]]].forEach(([y,n])=>{fln(g,22,y,318,y,2);g.fillStyle='#111';[70,90].forEach(x=>{g.beginPath();g.moveTo(x,y);g.lineTo(x-8,y-5);g.lineTo(x-8,y+5);g.fill()});ftx(g,12,y-13,n,{s:15,b:1,a:'left'})});
+  fln(g,P2[0]-dx*48,P2[1]-dy*48,P1[0]+dx*48,P1[1]+dy*48,2,'#0f766e');ftx(g,P1[0]+dx*62,P1[1]+dy*62,N[2],{s:15,b:1,c:'#0f766e'});
+  const ph=[th/2,(th+180)/2,180+th/2,270+th/2].map(x=>x*Math.PI/180),rad=th<40||th>140?36:27;
+  [P1,P2].forEach((I,j)=>[0,1,2,3].forEach(i=>{const t=fstr(a[j*4+i],8);if(t)ftx(g,I[0]+rad*Math.cos(ph[i]),I[1]-rad*Math.sin(ph[i]),t,{s:13,c:'#b45309',b:1})}))})};
+FIG.coord=s=>{let x0=fnum(s.xmin,-5),x1=fnum(s.xmax,5),y0=fnum(s.ymin,-5),y1=fnum(s.ymax,5);if(x1<=x0)x1=x0+10;if(y1<=y0)y1=y0+10;
+ const W=340,H=320,L=34,R=W-20,T=20,B=H-30,X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T),ax=Math.min(Math.max(0,x0),x1),ay=Math.min(Math.max(0,y0),y1),sx=(x1-x0)>14?Math.ceil((x1-x0)/10):1,sy=(y1-y0)>14?Math.ceil((y1-y0)/10):1;
+ const pts={};(Array.isArray(s.points)?s.points:[]).slice(0,12).forEach(p=>{if(p&&p.l!=null)pts[String(p.l)]=[fnum(p.x,0),fnum(p.y,0)]});
+ return figCv(W,H,g=>{for(let v=Math.ceil(x0/sx)*sx;v<=x1+1e-9;v+=sx)fln(g,X(v),T,X(v),B,1,'#e3e8f2');for(let v=Math.ceil(y0/sy)*sy;v<=y1+1e-9;v+=sy)fln(g,L,Y(v),R,Y(v),1,'#e3e8f2');
+  fln(g,L-6,Y(ay),R+8,Y(ay),1.8);fln(g,X(ax),B+8,X(ax),T-8,1.8);g.fillStyle='#111';[[R+8,Y(ay),1,0],[X(ax),T-8,0,-1]].forEach(([x,y,dx,dy])=>{g.beginPath();g.moveTo(x,y);g.lineTo(x-dx*9-dy*4,y-dy*9+dx*4);g.lineTo(x-dx*9+dy*4,y-dy*9-dx*4);g.fill()});
+  ftx(g,R+4,Y(ay)+14,'x',{s:14,b:1});ftx(g,X(ax)+12,T-6,'y',{s:14,b:1});
+  for(let v=Math.ceil(x0/sx)*sx;v<=x1+1e-9;v+=sx){if(v===0&&ax===0)continue;fln(g,X(v),Y(ay)-3,X(v),Y(ay)+3,1.4);ftx(g,X(v),Y(ay)+14,fbn(v),{s:11,c:'#444'})}
+  for(let v=Math.ceil(y0/sy)*sy;v<=y1+1e-9;v+=sy){if(v===0&&ay===0)continue;fln(g,X(ax)-3,Y(v),X(ax)+3,Y(v),1.4);ftx(g,X(ax)-7,Y(v),fbn(v),{s:11,c:'#444',a:'right'})}
+  if(ax===0&&ay===0)ftx(g,X(0)-9,Y(0)+12,'O',{s:13,b:1});
+  (Array.isArray(s.lines)?s.lines:[]).slice(0,16).forEach(l=>{const p=Array.isArray(l)?l:String(l).split(/[-–]/).map(x=>x.trim()),a=pts[String(p[0])],b=pts[String(p[1])];if(a&&b)fln(g,X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),2,'#0f766e')});
+  const sc=!(s.coords===false||s.coords==='false'||s.coords==='');Object.keys(pts).forEach(n=>{const p=pts[n];fdot(g,X(p[0]),Y(p[1]),4,'#b45309');ftx(g,X(p[0])+8,Y(p[1])-10,n+(sc?'('+fbn(p[0])+', '+fbn(p[1])+')':''),{s:12.5,b:1,a:'left',c:'#7c2d12'})})})};
+FIG.line=s=>{const V=(Array.isArray(s.values)?s.values:[]).slice(0,12).map(x=>fnum(x,0)),Lb=(Array.isArray(s.labels)?s.labels:[]).map(x=>fstr(x,10));if(V.length<2)throw new Error('কমপক্ষে ২টি মান দরকার');
+ const W=340,H=250,mn=Math.min(0,...V),mx=Math.max(...V,1),raw=(mx-mn)/4,pw=Math.pow(10,Math.floor(Math.log10(raw))),stp=[1,2,2.5,5,10].map(m=>m*pw).find(x=>x>=raw)||raw,top=mn+stp*4;
+ return figCv(W,H,g=>{ftx(g,W/2,16,fstr(s.title,40),{s:15,b:1});for(let i=0;i<=4;i++){const y=210-i*40;fln(g,50,y,W-10,y,1,'#d6dbe6');ftx(g,44,y,fbn(mn+stp*i),{a:'right',s:11,c:'#555'})}
+  fln(g,50,40,50,210,1.6);fln(g,50,210,W-10,210,1.6);const bw=(W-65)/V.length,P=V.map((v,i)=>[56+i*bw+bw/2,210-(v-mn)/(top-mn)*160]);
+  g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.lineWidth=2.4;g.strokeStyle='#0f766e';g.stroke();
+  P.forEach((p,i)=>{fdot(g,p[0],p[1],4.2,'#0f766e');ftx(g,p[0],p[1]-12,fbn(V[i]),{s:12,b:1});ftx(g,p[0],226,Lb[i]||'',{s:V.length>7?10:12})})})};
+FIG.fraction=s=>{const n=Math.max(1,Math.min(24,Math.round(fnum(s.parts,4)))),k=Math.max(0,Math.min(n,Math.round(fnum(s.shaded,1)))),rect=String(s.shape||'circle').toLowerCase().startsWith('r'),lab=!(s.label===false||s.label==='false');
+ return figCv(rect?320:240,rect?(lab?150:100):(lab?270:230),g=>{const sh='#7dd3c8';
+  if(rect){const x0=20,w=280,y0=18,h=64;for(let i=0;i<n;i++){g.fillStyle=i<k?sh:'#fff';g.fillRect(x0+i*w/n,y0,w/n,h)}g.lineWidth=2;g.strokeStyle='#111';g.strokeRect(x0,y0,w,h);for(let i=1;i<n;i++)fln(g,x0+i*w/n,y0,x0+i*w/n,y0+h,1.6);if(lab)drawFr(g,160,y0+h+28,k,n)}
+  else{const cx=120,cy=115,r=88;for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,a0,a1);g.closePath();g.fillStyle=i<k?sh:'#fff';g.fill();g.lineWidth=1.8;g.strokeStyle='#111';g.stroke()}
+   if(n===1){g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.stroke()}if(lab)drawFr(g,cx,cy+r+34,k,n)}})};
+function drawFr(g,x,y,k,n){ftx(g,x,y-12,fbn(k),{s:19,b:1});fln(g,x-18,y,x+18,y,2);ftx(g,x,y+13,fbn(n),{s:19,b:1})}
+FIG.solid=s=>{const sh=String(s.shape||'cube').toLowerCase(),A=fstr(s.a,14),Bq=fstr(s.b,14),C=fstr(s.c,14),lc='#0f766e',tc={s:13.5,c:lc,b:1};
+ return figCv(310,250,g=>{
+  if(sh.startsWith('cu')&&!sh.startsWith('cy')){const cb=!sh.startsWith('cuboid'),w=cb?110:140,h=cb?110:95,dx=58,dy=-44,x0=60,y0=95+(cb?0:8),F=[[x0,y0+h],[x0+w,y0+h],[x0+w,y0],[x0,y0]],Bk=F.map(p=>[p[0]+dx,p[1]+dy]);
+   g.beginPath();[F[3],F[2],Bk[2],Bk[3]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle='#dff1ee';g.fill();
+   g.beginPath();[F[1],Bk[1],Bk[2],F[2]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle='#c9e4e0';g.fill();
+   g.beginPath();F.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle='#eef6ff';g.fill();g.lineWidth=2;g.strokeStyle='#111';g.stroke();
+   [[F[3],Bk[3]],[F[2],Bk[2]],[Bk[3],Bk[2]],[F[1],Bk[1]],[Bk[1],Bk[2]]].forEach(([p,q])=>fln(g,p[0],p[1],q[0],q[1],2));
+   [[F[0],Bk[0]],[Bk[0],Bk[1]],[Bk[0],Bk[3]]].forEach(([p,q])=>fdl(g,p[0],p[1],q[0],q[1],1.6,'#555'));
+   ftx(g,x0+w/2,y0+h+18,A,tc);ftx(g,x0+w+dx/2+14,y0+h+dy/2+12,cb?A:Bq,{...tc,a:'left'});ftx(g,x0-8,y0+h/2,cb?A:C,{...tc,a:'right'})}
+  else if(sh.startsWith('cy')){const cx=140,rx=62,ry=18,yt=62,yb=185;g.beginPath();g.moveTo(cx-rx,yt);g.lineTo(cx-rx,yb);g.ellipse(cx,yb,rx,ry,0,Math.PI,0,true);g.lineTo(cx+rx,yt);g.ellipse(cx,yt,rx,ry,0,0,Math.PI,true);g.closePath();g.fillStyle='#eef6ff';g.fill();
+   fln(g,cx-rx,yt,cx-rx,yb,2);fln(g,cx+rx,yt,cx+rx,yb,2);fell(g,cx,yb,rx,ry,0,Math.PI,2);fell(g,cx,yb,rx,ry,Math.PI,2*Math.PI,1.6,'#555',true);g.beginPath();g.ellipse(cx,yt,rx,ry,0,0,Math.PI*2);g.fillStyle='#dff1ee';g.fill();g.lineWidth=2;g.strokeStyle='#111';g.stroke();
+   fdot(g,cx,yt,2.5);fln(g,cx,yt,cx+rx,yt,1.8,lc);ftx(g,cx+rx/2,yt-9,A,tc);fdl(g,cx+rx+22,yt,cx+rx+22,yb,1.6,lc);ftx(g,cx+rx+30,(yt+yb)/2,C,{...tc,a:'left'})}
+  else if(sh.startsWith('co')){const cx=150,rx=72,ry=20,yt=38,yb=190;g.beginPath();g.moveTo(cx,yt);g.lineTo(cx-rx,yb);g.ellipse(cx,yb,rx,ry,0,Math.PI,0,true);g.closePath();g.fillStyle='#eef6ff';g.fill();
+   fln(g,cx,yt,cx-rx,yb,2);fln(g,cx,yt,cx+rx,yb,2);fell(g,cx,yb,rx,ry,0,Math.PI,2);fell(g,cx,yb,rx,ry,Math.PI,2*Math.PI,1.6,'#555',true);
+   fdl(g,cx,yt,cx,yb,1.6,lc);fdot(g,cx,yb,2.5);fln(g,cx,yb,cx+rx,yb,1.8,lc);ftx(g,cx-8,(yt+yb)/2,C,{...tc,a:'right'});ftx(g,cx+rx/2,yb+13,A,tc);ftx(g,cx+rx/2+16,(yt+yb)/2-4,Bq,{...tc,a:'left'})}
+  else{const cx=150,cy=120,r=82;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fillStyle='#eef6ff';g.fill();g.lineWidth=2;g.strokeStyle='#111';g.stroke();fell(g,cx,cy,r,r*.28,0,Math.PI,1.8);fell(g,cx,cy,r,r*.28,Math.PI,2*Math.PI,1.5,'#555',true);fdot(g,cx,cy,3);fln(g,cx,cy,cx+r,cy,1.8,lc);ftx(g,cx+r/2,cy-10,A,tc)}})};
+function qaiFigE(spec){try{if(!spec||typeof spec!=='object')return{err:'তথ্য নেই'};const f=FIG[String(spec.kind||'').toLowerCase()];if(!f)return{err:'এই ধরনের চিত্র নেই'};return{r:f(spec)}}catch(e){return{err:e.message||'আঁকা গেল না'}}}
+function qaiFig(spec){return qaiFigE(spec).r||null}
 
-/* ---- এডিটরে ✨ AI চিত্র ---- */
+/* ---- এডিট-যোগ্য চিত্র ডায়ালগ ---- */
+const FDS=[['△','ত্রিভুজ','triangle'],['▱','চতুর্ভুজ','quad'],['▭','আয়তক্ষেত্র','rect'],['◯','বৃত্ত','circle'],['∠','কোণ','angle'],['∥','সমান্তরাল রেখা','parallel'],['↔','সংখ্যারেখা','numberline'],['✚','স্থানাঙ্ক','coord'],['▮','বার লেখচিত্র','bar'],['📈','রেখা লেখচিত্র','line'],['◔','পাই চার্ট','pie'],['⚭','ভেন চিত্র','venn'],['◕','ভগ্নাংশ','fraction'],['🧊','ঘনবস্তু','solid']];
+const FSH=(l)=>l.map(x=>[x[0],x[1]]);
+const FD={
+ triangle:{d:{kind:'triangle',labels:['A','B','C'],AB:'3',BC:'4',AC:'0',right:'B',lAB:'৩ সেমি',lBC:'৪ সেমি',lAC:'?',angles:{}},f:[['labels','শীর্ষের নাম (কমা দিয়ে)','l'],['right','সমকোণ কোন শীর্ষে','s',[['','নেই'],['A','A'],['B','B'],['C','C']]],['AB','AB বাহুর মাপ','n'],['BC','BC বাহুর মাপ','n'],['AC','AC বাহুর মাপ (সমকোণী হলে ০)','n'],['lAB','AB-তে যে লেখা','t'],['lBC','BC-তে যে লেখা','t'],['lAC','AC-তে যে লেখা','t'],['angles.A','A কোণের লেখা','t'],['angles.B','B কোণের লেখা','t'],['angles.C','C কোণের লেখা','t']]},
+ quad:{d:{kind:'quad',shape:'parallelogram',labels:['A','B','C','D'],lb:'৮ সেমি',ls:'৫ সেমি',lt:'',lh:'৪ সেমি',angle:''},f:[['shape','আকৃতি','s',[['parallelogram','সামান্তরিক'],['trapezium','ট্রাপিজিয়াম'],['rhombus','রম্বস']]],['labels','শীর্ষের নাম (কমা দিয়ে)','l'],['lb','নিচের বাহু AB-র লেখা','t'],['ls','পাশের বাহু BC-র লেখা','t'],['lt','উপরের বাহু DC-র লেখা','t'],['lh','উচ্চতার লেখা (দিলে লম্ব দেখাবে)','t'],['angle','A কোণের লেখা','t']]},
+ rect:{d:{kind:'rect',w:'8',h:'5',lw:'৮ সেমি',lh:'৫ সেমি',labels:['A','B','C','D']},f:[['w','দৈর্ঘ্য (অনুপাতের জন্য)','n'],['h','প্রস্থ (অনুপাতের জন্য)','n'],['lw','দৈর্ঘ্যের লেখা','t'],['lh','প্রস্থের লেখা','t'],['labels','শীর্ষের নাম (কমা দিয়ে)','l']]},
+ circle:{d:{kind:'circle',show:'radius',center:'O',radius:'৭ সেমি',p:['A','B'],chord:'',deg:'60'},f:[['show','কী দেখাবে','s',[['radius','ব্যাসার্ধ'],['diameter','ব্যাস'],['chord','জ্যা'],['tangent','স্পর্শক'],['sector','বৃত্তকলা (সেক্টর)']]],['center','কেন্দ্রের নাম','t'],['radius','ব্যাসার্ধ/ব্যাসের লেখা','t'],['p','বিন্দুর নাম (কমা দিয়ে)','l'],['chord','জ্যা/স্পর্শকের লেখা','t'],['deg','সেক্টরের কোণ (ডিগ্রি)','n']]},
+ angle:{d:{kind:'angle',labels:['A','O','B'],deg:'60'},f:[['labels','নাম (কমা দিয়ে: A, O, B)','l'],['deg','কোণ (ডিগ্রি)','n']]},
+ parallel:{d:{kind:'parallel',names:['l','m','t'],deg:'65',a:['','১১৫°','','','x','','','']},f:[['names','রেখার নাম (কমা: l, m, t)','l'],['deg','সূক্ষ্মকোণ (ডিগ্রি)','n'],['a.0','ওপরে: উপরে-বাম কোণ','t'],['a.1','ওপরে: উপরে-ডান কোণ','t'],['a.2','ওপরে: নিচে-বাম কোণ','t'],['a.3','ওপরে: নিচে-ডান কোণ','t'],['a.4','নিচে: উপরে-বাম কোণ','t'],['a.5','নিচে: উপরে-ডান কোণ','t'],['a.6','নিচে: নিচে-বাম কোণ','t'],['a.7','নিচে: নিচে-ডান কোণ','t']]},
+ numberline:{d:{kind:'numberline',min:'-5',max:'5',step:'1',points:[{l:'A',v:-3},{l:'B',v:2}]},f:[['min','সর্বনিম্ন','n'],['max','সর্বোচ্চ','n'],['step','ধাপ','n'],['points','বিন্দু (যেমন: A=-3, B=2)','np']]},
+ coord:{d:{kind:'coord',xmin:'-5',xmax:'5',ymin:'-5',ymax:'5',points:[{l:'A',x:2,y:3},{l:'B',x:-3,y:2},{l:'C',x:-1,y:-4}],lines:[['A','B'],['B','C'],['C','A']],coords:true},f:[['xmin','x ন্যূনতম','n'],['xmax','x সর্বোচ্চ','n'],['ymin','y ন্যূনতম','n'],['ymax','y সর্বোচ্চ','n'],['points','বিন্দু (যেমন: A(2,3), B(-1,4))','cp'],['lines','রেখাংশ (যেমন: A-B, B-C)','cl'],['coords','বিন্দুর পাশে স্থানাঙ্ক দেখাও','c']]},
+ bar:{d:{kind:'bar',title:'বই বিক্রি',labels:['শনি','রবি','সোম','মঙ্গল'],values:[12,18,9,15]},f:[['title','শিরোনাম','t'],['labels','নামগুলো (কমা দিয়ে)','l'],['values','মানগুলো (কমা দিয়ে)','l']]},
+ line:{d:{kind:'line',title:'তাপমাত্রা',labels:['সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র'],values:[24,27,25,30,28]},f:[['title','শিরোনাম','t'],['labels','নামগুলো (কমা দিয়ে)','l'],['values','মানগুলো (কমা দিয়ে)','l']]},
+ pie:{d:{kind:'pie',title:'পছন্দের বিষয়',labels:['বাংলা','গণিত','ইংরেজি'],values:[30,25,20]},f:[['title','শিরোনাম','t'],['labels','নামগুলো (কমা দিয়ে)','l'],['values','মানগুলো (কমা দিয়ে)','l']]},
+ venn:{d:{kind:'venn',a:'ক্রিকেট',b:'ফুটবল',onlyA:'12',both:'5',onlyB:'8',out:'3'},f:[['a','প্রথম সেটের নাম','t'],['b','দ্বিতীয় সেটের নাম','t'],['onlyA','শুধু প্রথমটি','n'],['both','উভয়','n'],['onlyB','শুধু দ্বিতীয়টি','n'],['out','কোনোটিই নয়','n']]},
+ fraction:{d:{kind:'fraction',shape:'circle',parts:'8',shaded:'3',label:true},f:[['shape','আকৃতি','s',[['circle','বৃত্ত'],['rect','আয়তক্ষেত্র']]],['parts','মোট ভাগ','n'],['shaded','রঙ করা ভাগ','n'],['label','নিচে ভগ্নাংশ লেখো','c']]},
+ solid:{d:{kind:'solid',shape:'cuboid',a:'৮ সেমি',b:'৫ সেমি',c:'৪ সেমি'},f:[['shape','আকৃতি','s',[['cube','ঘনক'],['cuboid','আয়তঘন'],['cylinder','চোঙ (সিলিন্ডার)'],['cone','শঙ্কু'],['sphere','গোলক']]],['a','লেখা ১ (ঘনক: বাহু · আয়তঘন: দৈর্ঘ্য · চোঙ/শঙ্কু/গোলক: ব্যাসার্ধ)','t'],['b','লেখা ২ (আয়তঘন: প্রস্থ · শঙ্কু: তির্যক উচ্চতা)','t'],['c','লেখা ৩ (আয়তঘন/চোঙ/শঙ্কু: উচ্চতা)','t']]}
+};
+const fgP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const fsP=(o,p,v)=>{const a=p.split('.');let c=o;a.slice(0,-1).forEach(k=>{if(typeof c[k]!=='object'||c[k]==null)c[k]=isNaN(+a[a.indexOf(k)+1])?{}:[];c=c[k]});c[a[a.length-1]]=v};
+const FPT={
+ l:{g:v=>Array.isArray(v)?v.join(', '):(v==null?'':String(v)),s:t=>t.split(/[,،\n]/).map(x=>x.trim()).filter(x=>x!=='')},
+ np:{g:v=>(Array.isArray(v)?v:[]).map(p=>p.l+'='+p.v).join(', '),s:t=>t.split(/[,،\n]/).map(x=>{const m=x.match(/^\s*(.+?)\s*[=:]\s*([-−]?[\d০-৯.]+)\s*$/);return m?{l:m[1],v:fnum(m[2],0)}:null}).filter(Boolean)},
+ cp:{g:v=>(Array.isArray(v)?v:[]).map(p=>p.l+'('+p.x+', '+p.y+')').join(', '),s:t=>[...t.matchAll(/([^\s,()]+)\s*\(\s*([-−]?[\d০-৯.]+)\s*[,،]\s*([-−]?[\d০-৯.]+)\s*\)/g)].map(m=>({l:m[1],x:fnum(m[2],0),y:fnum(m[3],0)}))},
+ cl:{g:v=>(Array.isArray(v)?v:[]).map(x=>Array.isArray(x)?x.join('-'):x).join(', '),s:t=>t.split(/[,،\n]/).map(x=>x.split(/[-–]/).map(y=>y.trim()).filter(Boolean)).filter(a=>a.length===2)}
+};
 function qaiFigTargets(){const o=[['f','🖼 ভাসমান ছবি (পেপারে টেনে বসাও)']];
  qx.secs.forEach((s,si)=>{if(['ttl','pas','tab'].includes(s.ty))return;const sn=String(s.title||'').slice(0,20);
   if(s.ty==='grp')o.push(['g:'+si,'📖 '+sn+' — অভিন্ন তথ্যের চিত্র']);
   (s.qs||[]).forEach((q,qi)=>o.push(['q:'+si+':'+qi,'প্রশ্ন · '+sn+' · '+aiToBn(qi+1)+'। '+String(q.t||'').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,'$1/$2').replace(/[\\{}]/g,'').replace(/\s+/g,' ').slice(0,24)]))});return o}
-function qaiFigPut(tg,r){
- if(tg==='f'){const w=240;qFlAdd({ty:'img',src:r.url,x:80,y:240,w,h:Math.round(w*r.h/r.w)});toast('চিত্র যোগ হয়েছে — টেনে সরাও, কোণা ধরে ছোট-বড় করো');return}
+function qaiFigGet(tg){if(tg[0]==='F'){const f=qFlById(tg.slice(2));return f&&f.fgs}const a=tg.split(':'),sc=qx.secs[+a[1]];if(!sc)return null;return a[0]==='g'?sc.gfgs:(sc.qs[+a[2]]||{}).fgs}
+function qaiFigPut(tg,r,spec){const fs=JSON.parse(JSON.stringify(spec));
+ if(tg==='f'){const w=240;qFlAdd({ty:'img',src:r.url,x:80,y:240,w,h:Math.round(w*r.h/r.w),fgs:fs});toast('চিত্র যোগ হয়েছে — টেনে সরাও, কোণা ধরে ছোট-বড় করো');return}
+ if(tg[0]==='F'){const f=qFlById(tg.slice(2));if(!f)return toast('ছবিটি পাওয়া যায়নি');f.src=r.url;f.h=Math.round((f.w||240)*r.h/r.w);f.fgs=fs;qTouch(true);toast('চিত্র আপডেট হয়েছে ✓');return}
  const a=tg.split(':'),sc=qx.secs[+a[1]];if(!sc)return;
- if(a[0]==='g'){sc.gimg=r.url;sc.giw=sc.giw||50}else{const q=sc.qs[+a[2]];if(!q)return;q.img=r.url;q.iw=q.iw||45}
+ if(a[0]==='g'){sc.gimg=r.url;sc.giw=sc.giw||50;sc.gfgs=fs}else{const q=sc.qs[+a[2]];if(!q)return;q.img=r.url;q.iw=q.iw||45;q.fgs=fs}
  qTouch(true);toast('চিত্র যোগ হয়েছে ✓')}
-function qaiFigDlg(pre){
+function figNorm(sp){if(sp&&sp.kind==='triangle'){const L=Array.isArray(sp.labels)?sp.labels:[],r=String(sp.right||'').trim().toUpperCase();if(r&&!['A','B','C'].includes(r)){const ix=L.findIndex(x=>String(x).toUpperCase()===r);sp.right=ix>=0&&ix<3?'ABC'[ix]:''}}return sp}
+function qaiFigDlg(pre,edit){
  if(!qx)return;qaiCSS();const d=document.createElement('div');d.className='qai-dlg';d.style.zIndex=320;
- const T=qaiFigTargets(),tg0=T.some(x=>x[0]===pre)?pre:'f';let res=null,busy=false;
- const EX=['ABC সমকোণী ত্রিভুজ, ∠B=৯০°, AB=৩ সেমি, BC=৪ সেমি','O কেন্দ্রের বৃত্ত, ব্যাসার্ধ ৫ সেমি','৮ সেমি দৈর্ঘ্য ও ৫ সেমি প্রস্থের আয়তক্ষেত্র ABCD','সংখ্যারেখায় −৩ ও ২ বিন্দু','৬০° কোণ AOB','বার লেখচিত্র: শনি ১২, রবি ১৮, সোম ৯','পাই চার্ট: বাংলা ৩০, গণিত ২৫, ইংরেজি ২০','ভেন চিত্র: ক্রিকেট ১২, উভয়ই ৫, ফুটবল ৮, কোনোটিই নয় ৩'];
- d.innerHTML=`<div><h3 style="margin:0 0 4px">✨ AI চিত্র</h3><div class="qai-note" style="margin-bottom:6px">কী আঁকতে হবে লেখো। AI শুধু মাপ-তথ্য দেয়, অ্যাপ নিজে নির্ভুল চিত্র আঁকে।</div>
- <textarea id="afp" rows="3" placeholder="যেমন: ${EX[0]}" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:inherit;font:inherit"></textarea>
- <div class="qai-ch" id="afx" style="margin:8px 0">${EX.map(x=>`<span>${qaiE(x.length>22?x.slice(0,22)+'…':x)}</span>`).join('')}</div>
- <button class="qai-big" id="afg" style="margin:0 0 8px">✨ চিত্র বানাও</button><div id="afr"></div>
+ const T=qaiFigTargets();let tg=pre&&(pre[0]==='F'||T.some(x=>x[0]===pre))?pre:'f',spec=null,timer=0,cur=null;
+ if(edit){const o=qaiFigGet(tg);if(o)spec=figNorm(JSON.parse(JSON.stringify(o)))}
+ if(!spec||!FD[spec.kind])spec=JSON.parse(JSON.stringify(FD.triangle.d));
+ d.innerHTML=`<div style="max-width:520px"><h3 style="margin:0 0 4px">✨ ${edit?'চিত্র এডিট':'চিত্র তৈরি'}</h3>
+ <div class="qai-note" style="margin-bottom:6px">ধরন বেছে ঘরগুলো বদলাও — চিত্র সাথে সাথে বদলায়। চাইলে AI-কে বর্ণনা দিয়ে ঘর ভরিয়ে নাও।</div>
+ <div class="qai-ch" id="afk"></div>
+ <div style="display:flex;gap:6px;margin:6px 0"><input id="afp" placeholder="AI-কে বলো: যেমন ABC সমকোণী ত্রিভুজ, AB=৬, BC=৮" style="flex:1;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:inherit;font:inherit"><button class="qai-big" id="afg" style="margin:0;width:auto;padding:0 14px;white-space:nowrap">✨ AI দিয়ে ভরো</button></div>
+ <div id="afv" style="position:sticky;top:0;z-index:3;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;margin:8px 0;min-height:60px;color:#555;box-shadow:0 4px 12px rgba(0,0,0,.18)"></div>
+ <div id="aff" class="afg2"></div>
+ ${edit?'':`<label style="font-weight:600;font-size:13px;color:var(--mut)">কোথায় বসবে?</label><select id="aft" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:inherit;font:inherit;margin:4px 0 8px">${T.map(x=>`<option value="${qaiE(x[0])}"${x[0]===tg?' selected':''}>${qaiE(x[1])}</option>`).join('')}</select>`}
+ <button class="qai-big" id="afa" style="margin:0">${edit?'✓ আপডেট করুন':'＋ যোগ করুন'}</button>
  <button class="qai-big sec" id="afc" style="margin:8px 0 0">বন্ধ করো</button></div>`;
- const ta=d.querySelector('#afp'),g=d.querySelector('#afg'),R=d.querySelector('#afr');
- d.querySelectorAll('#afx span').forEach((sp,i)=>sp.onclick=()=>{ta.value=EX[i];ta.focus()});
- d.querySelector('#afc').onclick=()=>d.remove();
- const show=()=>{R.innerHTML=`<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center"><img src="${res.r.url}" style="max-width:100%;height:auto"></div>
-  <details style="margin:6px 0"><summary class="qai-note" style="cursor:pointer">AI যে তথ্য দিয়েছে</summary><pre style="white-space:pre-wrap;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px;margin:4px 0">${qaiE(JSON.stringify(res.spec,null,1))}</pre></details>
-  <label style="font-weight:600;font-size:13px;color:var(--mut)">কোথায় বসবে?</label><select id="aft" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:inherit;font:inherit;margin:4px 0 8px">${T.map(x=>`<option value="${qaiE(x[0])}"${x[0]===(res.tg||tg0)?' selected':''}>${qaiE(x[1])}</option>`).join('')}</select>
-  <button class="qai-big" id="afa" style="margin:0">＋ যোগ করুন</button>`;
-  R.querySelector('#aft').onchange=e=>res.tg=e.target.value;
-  R.querySelector('#afa').onclick=()=>{try{qaiFigPut(R.querySelector('#aft').value,res.r);d.remove()}catch(e){toast('❌ '+e.message)}}};
- g.onclick=async()=>{const t=ta.value.trim();if(!t)return toast('কী আঁকতে হবে লেখো');if(busy)return;busy=true;g.disabled=true;g.textContent='⏳ আঁকা হচ্ছে…';
-  try{const k=aiKeys();if(!k.gemini&&!k.groq)throw new Error('AI কী সেট নেই — "✨ AI দিয়ে প্রশ্নপত্র তৈরি"-র 🔑 চাপো');
-   await qaiFonts();const raw=await qaiCall('তুমি বাংলাদেশের গণিত/বিজ্ঞানের শিক্ষক। ব্যবহারকারীর বর্ণনা থেকে চিত্রের তথ্য দাও। আউটপুট: শুধু একটি JSON {"figure":{…}} — অন্য কিছু লিখবে না।\n'+FIGSPEC,t,null);
-   const j=qaiJ(raw),spec=j&&(j.figure||j),r=qaiFig(spec);if(!r)throw new Error('এই বর্ণনা থেকে চিত্র আঁকা গেল না — মাপসহ আরেকটু স্পষ্ট করে লেখো');
-   res={r,spec,tg:res&&res.tg};show()}
-  catch(e){toast('❌ '+(e.message||'চিত্র হয়নি'))}finally{busy=false;g.disabled=false;g.textContent='↻ আবার বানাও'}};
- document.body.appendChild(d);setTimeout(()=>ta.focus(),50)}
+ const $d=s=>d.querySelector(s),V=$d('#afv');
+ const draw=()=>{const e=qaiFigE(spec);cur=e.r||null;V.innerHTML=cur?`<img src="${cur.url}" style="max-width:100%;max-height:36vh;width:auto;height:auto">`:`<div style="padding:14px 6px">⚠ ${qaiE(e.err||'আঁকা যাচ্ছে না')}</div>`};
+ const later=()=>{clearTimeout(timer);timer=setTimeout(draw,140)};
+ const kinds=()=>{$d('#afk').innerHTML=FDS.map(k=>`<span class="${spec.kind===k[2]?'on':''}" data-k="${k[2]}">${k[0]} ${k[1]}</span>`).join('');$d('#afk').querySelectorAll('[data-k]').forEach(sp=>sp.onclick=()=>{if(spec.kind===sp.dataset.k)return;spec=JSON.parse(JSON.stringify(FD[sp.dataset.k].d));kinds();fields();draw()})};
+ const fields=()=>{const box=$d('#aff');box.innerHTML=FD[spec.kind].f.map((f,i)=>{const [p,lb,t,o]=f,v=fgP(spec,p),full=['l','np','cp','cl'].includes(t)||t==='c'||(lb.length>26);
+  let inp;if(t==='s')inp=`<select data-i="${i}">${o.map(x=>`<option value="${qaiE(x[0])}"${String(v==null?'':v)===x[0]?' selected':''}>${qaiE(x[1])}</option>`).join('')}</select>`;
+  else if(t==='c')inp=`<label class="afc"><input type="checkbox" data-i="${i}"${v===false||v==='false'?'':' checked'}> ${qaiE(lb)}</label>`;
+  else inp=`<input data-i="${i}" value="${qaiE(FPT[t]?FPT[t].g(v):(v==null?'':String(v)))}"${t==='n'?' inputmode="decimal"':''}>`;
+  return `<div class="afw${full?' full':''}">${t==='c'?'':`<span>${qaiE(lb)}</span>`}${inp}</div>`}).join('');
+  box.querySelectorAll('[data-i]').forEach(el=>{const f=FD[spec.kind].f[+el.dataset.i],ev=el.tagName==='SELECT'||el.type==='checkbox'?'change':'input';
+   el.addEventListener(ev,()=>{const t=f[2];fsP(spec,f[0],t==='c'?el.checked:FPT[t]?FPT[t].s(el.value):el.value);later()})})};
+ $d('#afc').onclick=()=>{clearTimeout(timer);d.remove()};
+ $d('#afa').onclick=()=>{clearTimeout(timer);draw();if(!cur)return toast('আগে চিত্রের ভুল ঠিক করো');try{qaiFigPut(edit?tg:$d('#aft').value,cur,spec);d.remove()}catch(e){toast('❌ '+e.message)}};
+ let busy=false;
+ $d('#afg').onclick=async()=>{const t=$d('#afp').value.trim(),g=$d('#afg');if(!t)return toast('AI-কে কী আঁকতে হবে লেখো');if(busy)return;busy=true;g.disabled=true;g.textContent='⏳ …';
+  try{const k=aiKeys();if(!k.gemini&&!k.groq)throw new Error('AI কী সেট নেই — "✨ AI দিয়ে প্রশ্নপত্র তৈরি"-র 🔑 চাপো (কী ছাড়াও ঘর ভরে চিত্র বানানো যায়)');
+   const raw=await qaiCall('তুমি বাংলাদেশের গণিত/বিজ্ঞানের শিক্ষক। ব্যবহারকারীর বর্ণনা থেকে চিত্রের তথ্য দাও। আউটপুট: শুধু একটি JSON {"figure":{…}} — অন্য কিছু লিখবে না।\n'+FIGSPEC,t,null);
+   const j=qaiJ(raw),sp=j&&(j.figure||j);if(!sp||!FD[String(sp.kind||'').toLowerCase()])throw new Error('এই বর্ণনা থেকে চিত্র বোঝা যায়নি — ধরন বেছে ঘর নিজে ভরো, বা আরেকটু স্পষ্ট করে লেখো');
+   sp.kind=String(sp.kind).toLowerCase();spec=figNorm(Object.assign(JSON.parse(JSON.stringify(FD[sp.kind].d)),sp));kinds();fields();draw()}
+  catch(e){toast('❌ '+(e.message||'AI সাড়া দেয়নি'))}finally{busy=false;g.disabled=false;g.textContent='✨ AI দিয়ে ভরো'}};
+ kinds();fields();draw();document.body.appendChild(d)}
 
 /* ---- ইতিহাস ---- */
 const QH='trsm_qaih';
