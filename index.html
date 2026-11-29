@@ -1724,6 +1724,7 @@ body.qdragging,body.qdragging *{user-select:none!important;-webkit-user-select:n
 .qvw{display:inline-flex;gap:4px}
 .qwh{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.qwh button,.qsnt button,.qsnq button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 8px;font-weight:600;cursor:pointer;color:inherit}
 .qwh button.on,.qsnt button.on{background:var(--ac);color:#fff;border-color:transparent}
+.qwho{display:grid;gap:7px;margin-bottom:12px}.qwho button{display:grid;grid-template-columns:28px 1fr;grid-template-areas:"i t" ". d";column-gap:8px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit}.qwho button span{grid-area:i;font-size:20px;text-align:center}.qwho button b{grid-area:t;font-size:14.5px}.qwho button small{grid-area:d;opacity:.7;font-size:12px}.qwho button.on{background:var(--ac);border-color:var(--ac);color:#fff}.qwho button.on small{opacity:.9}
 .qsnt{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}.qsnt button{padding:8px 12px;flex:none}
 .qsni{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.qsni input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--card)}.qsni input:disabled{opacity:.4}
 .qsnq{display:flex;gap:5px;flex-wrap:wrap}.qsnq button{flex:none;padding:6px 10px;font-size:13px}
@@ -1731,8 +1732,9 @@ body.qdragging,body.qdragging *{user-select:none!important;-webkit-user-select:n
 .qkt{width:100%;border-collapse:collapse;margin:0 0 -1px;font-size:.95em}.qkt th,.qkt td{border:1px solid #444;padding:3px 8px;text-align:center}.qkt th{background:#eee;font-weight:700}
 .qkt1 td.n{width:10%;background:#f4f4f4;font-weight:700}.qkt1 td.a{width:10%}
 .qkh{font-weight:700;margin:8px 0 5px}.qkn{padding:14px;border:1px dashed #999;border-radius:8px;text-align:center;opacity:.75}
-.qmab{margin:4px 0 8px;padding:4px 10px;border-left:3px solid var(--qa,#0f766e)}.qmaq{opacity:.75;font-size:.88em}.qmap{margin:2px 0}
-.qma{margin-top:6px}
+.qmab{margin:4px 0 8px;padding:4px 10px;border-left:3px solid var(--qa,#0f766e)}.qmaq{opacity:.75;font-size:.88em}.qmap{margin:2px 0}.qmak{opacity:.8;font-style:italic}
+.qtk{margin:.3em 0 .1em 2em;padding:.22em .65em;border-left:3px solid #16a34a;background:#f0fdf4;font-size:.92em;line-height:1.4}.qtkp{margin:.12em 0}
+.qma{margin-top:6px}.qmkr{margin-top:5px;font-size:13.5px}
 
 .qpkc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px 0}.qpkc::-webkit-scrollbar{display:none}
 .qpkc button{flex:none;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:20px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
@@ -19241,6 +19243,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v185',d:'উত্তর ও মার্কিং স্কিম, শিক্ষকের কপি, আরও একই ধরনের প্রশ্ন',t:['✨ AI এখন সৃজনশীল/সংক্ষিপ্ত/শূন্যস্থান/সত্য-মিথ্যা/মিলকরণের নমুনা উত্তর ও নম্বর-বণ্টন দেয় (উত্তরমালায় আসে)','⬇ ডাউনলোডে "ছাত্র কপি + শিক্ষকের কপি" — এক ক্লিকে ২টি আলাদা PDF; শিক্ষকের কপিতে সঠিক উত্তর চিহ্নিত ও নিচে নমুনা উত্তর','➕ AI-তে একটি প্রশ্নের মতো আরও ২-৫টি প্রশ্ন বেছে যোগ করা','💾 AI ফর্মে শেষবারের সেটিং মনে থাকে','মিলকরণ: AI জোড়া দেয়, অ্যাপ নিজে ডান পাশ এলোমেলো করে উত্তর বসায়; শূন্যস্থানে শব্দবাক্স; সত্য/মিথ্যায় সঠিক বাক্য']},
 {v:'v184',d:'ঘ অপশনের ভাঙা ভগ্নাংশ ঠিক, সেট চিপের গ্যাপ কমানো',t:['AI-র অসম্পূর্ণ \\frac নিজে বন্ধ করে ও বাড়তি ইংরেজি শব্দ ফেলে','ফোনে এডিট/প্রিভিউয়ের নিচের ফাঁক কমানো']},
 {v:'v183',d:'চিত্র: ঘর-ভরা এডিট, ৭টি নতুন ধরন, পরে আবার এডিট',t:['✨ AI চিত্র এখন ঘর-ভরা ফর্ম — ধরন বেছে নমুনার লেখা/মাপ বদলালে সাথে সাথে চিত্র বদলায়; AI কী ছাড়াও চলে','"AI দিয়ে ভরো" — বর্ণনা লিখলে AI ঘরগুলো ভরে দেয়, তারপর নিজে ঠিক করা যায়','চিত্রের তথ্য সেভ থাকে — পরে "✨ চিত্রের লেখা/মাপ এডিট" চেপে লেখা বদলে আবার আঁকা যায় (প্রশ্ন, উদ্দীপক ও ভাসমান ছবিতে)','নতুন ধরন: ভগ্নাংশের ছায়া, স্থানাঙ্ক তল, চতুর্ভুজ (সামান্তরিক/ট্রাপিজিয়াম/রম্বস), বৃত্তের জ্যা-স্পর্শক-সেক্টর, সমান্তরাল রেখা ও ছেদক, রেখা লেখচিত্র, ঘনবস্তু (ঘনক, আয়তঘন, চোঙ, শঙ্কু, গোলক)']},
 {v:'v182',d:'প্রশ্নপত্র এডিটরে সেট বদলানোর বাটন (ক | খ | গ)',t:['একই প্রশ্নপত্রের ক/খ/গ সেট থাকলে এডিটরে ও প্রিভিউয়ের ওপরে সেট-বাটন আসে — তালিকায় না গিয়ে এক ট্যাপে সেট বদলানো যায়','AI দিয়ে সেট তৈরির বার্তা স্পষ্ট করা হলো']},
@@ -20990,6 +20993,7 @@ function qBlocks(p,x){
     const ln=Array.from({length:+s.lines||0},()=>`<div class="qln" style="height:${lhp}px"></div>`).join('');
     h=`<div class="qq"><div class="qtx"><b class="qn">${num}</b><div class="qtt"${al}>${s.ty==='tf'?(c.ans&&q.tf?`( <b class="qtfa">${q.tf==='t'?qT('সত্য','True'):qT('মিথ্যা','False')}</b> ) `:'( &nbsp; &nbsp; &nbsp; &nbsp;) '):''}${qBody(q,c)}</div>${mkq(q)}</div>${ln?`<div style="margin:0 0 0 2em">${ln}</div>`:''}</div>`;
    }
+   if(c.tch){const tk=qTkH(s,q,c);if(tk){const e=h.lastIndexOf('</div>');if(e>0)h=h.slice(0,e)+tk+h.slice(e)}}
    {const hb=B[B.length-1],pv=qPbn(q.pb),cv=!!q.cb;
     const st=qSecSt(c,s,true);
     if(qi===0&&hb&&hb.keep&&hb.sq&&hb.sq.endsWith(':h')){hb.pb=Math.max(hb.pb||0,pv);hb.cb=hb.cb||cv;B.push({h,st,sq:(x.ci||0)+':'+si+':'+qi})}
@@ -21209,14 +21213,14 @@ function qQC(s,si,q,qi,force){
  if(open){
   const ta=(k,ph,rows=2)=>`<textarea class="qpt" rows="${rows}" data-q="${P}:${k}" placeholder="${ph}">${esc(q[k])}</textarea>`;
   if(s.ty==='mcq'||s.ty==='grp'){b=qChipUI(s,q,P)+(q.lk?'':qUsUI(q,P))+ta('t','প্রশ্ন লিখুন…')+(q.lk?'':'')+qStUI2(s,q,P)+`<div class="qopr">${q.o.map((o,oi)=>`<div class="qor"><button type="button" class="qrad ${q.ans===oi?'on':''}" data-a="ans:${P}:${oi}" title="সঠিক উত্তর বেছে নাও">${B4[oi]}</button><input class="qpt" data-o="${P}:${oi}" value="${esc(o)}" placeholder="অপশন ${B4[oi]}"></div>`).join('')}</div><div class="qhint">গোল বাটনে চাপ দিলে সেটি সঠিক উত্তর (উত্তরমালার জন্য)।</div>`}
-  else if(s.ty==='cq'){b=ta('t','উদ্দীপক লিখুন…',3)+q.parts.map((o,pi)=>`<div class="qpr2"><b>${B4[pi]}</b><input class="qpt" data-p="${P}:${pi}:t" value="${esc(o.t)}" placeholder="${CQH[pi]} প্রশ্ন"><input class="qpt" type="number" min="0" data-p="${P}:${pi}:m" value="${o.m}" title="নম্বর"></div><textarea class="qpt qma" rows="1" data-p="${P}:${pi}:ma" placeholder="🔑 আদর্শ উত্তর (ঐচ্ছিক)">${esc(o.ma||'')}</textarea>`).join('')}
+  else if(s.ty==='cq'){b=ta('t','উদ্দীপক লিখুন…',3)+q.parts.map((o,pi)=>`<div class="qpr2"><b>${B4[pi]}</b><input class="qpt" data-p="${P}:${pi}:t" value="${esc(o.t)}" placeholder="${CQH[pi]} প্রশ্ন"><input class="qpt" type="number" min="0" data-p="${P}:${pi}:m" value="${o.m}" title="নম্বর"></div><textarea class="qpt qma" rows="1" data-p="${P}:${pi}:ma" placeholder="🔑 আদর্শ উত্তর (ঐচ্ছিক)">${esc(o.ma||'')}</textarea><input class="qpt qmkr" data-p="${P}:${pi}:mk" value="${esc(o.mk||'')}" placeholder="📊 নম্বর-বণ্টন (ঐচ্ছিক) — যেমন: সংজ্ঞা ১ + উদাহরণ ১">`).join('')}
   else if(s.ty==='match'){b=ta('t','নির্দেশনা (ঐচ্ছিক)',1)+`<div class="qfm-g" style="margin-top:8px"><div><label>বাম পাশ (প্রতি লাইনে একটি)</label>${ta('l','',4)}</div><div><label>ডান পাশ (প্রতি লাইনে একটি)</label>${ta('r','',4)}</div></div>`}
   else{b=ta('t',s.ty==='fill'?'বাক্য লিখুন, ফাঁকা জায়গায় ___ দাও':'প্রশ্ন লিখুন…',2)+(s.showMk?`<div style="margin-top:6px;max-width:220px"><label>এই প্রশ্নের নম্বর (ফাঁকা = বিভাগের)</label><input class="qpt" type="number" min="0" data-q="${P}:m" value="${q.m??''}"></div>`:'')}
   const sel=(k,L,v)=>`<select class="qpt" data-q="${P}:${k}">${L.map(x=>`<option value="${x[0]}"${(v||L[0][0])===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>`;
   const im=q.img?`<img src="${q.img}"><input type="range" min="10" max="100" data-q="${P}:iw" value="${q.iw||50}" title="ছবির আকার"><button class="btn" data-a="rmimg:${P}" style="padding:4px 10px">✕</button><div class="qimx"><button class="btn" data-a="ied:${P}" style="padding:5px 11px;font-size:13px">✎ ছবি এডিট (ঘোরাও, ছাঁটো, তীর)</button>${q.fgs?`<button class="btn" data-a="aifg:${P}:e" style="padding:5px 11px;font-size:13px">✨ চিত্রের লেখা/মাপ এডিট</button>`:''}<div class="qhint" style="margin:4px 0">লেখায় <code>[[ছবি]]</code> লিখলে ক্যাপশনের নম্বর (যেমন "চিত্র ১") নিজে বসবে।</div><label class="qck"><input type="checkbox" data-q="${P}:capOn"${q.capOn?' checked':''}> ছবির ক্যাপশন দাও (চিত্র ১, ২ …)</label><input class="qpt" data-q="${P}:cap" value="${esc(q.cap||'')}" placeholder="ক্যাপশনের লেখা (ঐচ্ছিক)"><div class="qrw"><label>ছবির অবস্থান</label>${sel('ip',[['b','লেখার নিচে'],['t','লেখার উপরে'],['l','লেখার বামে'],['r','লেখার ডানে']],q.ip)}</div><label style="font-weight:600;font-size:13px">↔ ছবি কোথায় বসবে</label>${qAl3('ial:'+P,q.ia)}<div class="qhint" style="margin:2px 0 6px">বামে/মাঝে/ডানে — লেখার নিচে বা উপরে থাকলে কাজ করবে। ছবি ইচ্ছামতো সরাতে প্রিভিউতে ছবির কোণার <b>✥</b> চিহ্ন ধরে টানো।</div>${(q.ix||q.iy)?`<button class="btn" data-a="iof:${P}" style="padding:4px 10px;font-size:12.5px">↺ ছবির জায়গা আগের মতো করো</button>`:''}</div>`:`<button class="btn" data-a="img:${P}" style="padding:5px 11px;font-size:13px">🖼 প্রশ্নে ছবি যোগ করো</button> <button class="btn" data-a="aifg:${P}" style="padding:5px 11px;font-size:13px">✨ AI চিত্র</button>`;
   if(s.ty==='fill')b+=qBlr(P);
   if(s.ty==='tf')b+=qTfRow(P,q);
-  else if(s.ty!=='mcq'&&s.ty!=='grp'&&s.ty!=='cq')b+=`<textarea class="qpt qma" rows="2" data-q="${P}:ma" placeholder="${s.ty==='tf'||s.ty==='fill'?'🔑 উত্তর (যেমন: True / শূন্যস্থানের শব্দ) — উত্তরমালায় আসবে':'🔑 আদর্শ উত্তর (ঐচ্ছিক — উত্তরমালা পেজে দেখাবে)'}">${esc(q.ma||'')}</textarea>`;
+  else if(s.ty!=='mcq'&&s.ty!=='grp'&&s.ty!=='cq')b+=`<textarea class="qpt qma" rows="2" data-q="${P}:ma" placeholder="${s.ty==='tf'||s.ty==='fill'?'🔑 উত্তর (যেমন: True / শূন্যস্থানের শব্দ) — উত্তরমালায় আসবে':'🔑 আদর্শ উত্তর (ঐচ্ছিক — উত্তরমালা পেজে দেখাবে)'}">${esc(q.ma||'')}</textarea>`+(s.ty==='short'||s.ty==='text'?`<input class="qpt qmkr" data-q="${P}:mk" value="${esc(q.mk||'')}" placeholder="📊 নম্বর-বণ্টন (ঐচ্ছিক) — যেমন: সংজ্ঞা ১ + উদাহরণ ১">`:'');
   b+=qSrcRow(P,q);
   b=`<div class="qqb">${b}<div class="qalr"><label>লেখার অ্যালাইনমেন্ট</label>${qAlg('qal',si,qi,q.al||'l',AL4)}</div><div class="qalr"><label>পেজ / কলাম ভাগ</label><div class="qal"><button type="button" class="${q.pb?'on':''}" data-a="qbrk:${si}:${qi}:pb">⤓ এখান থেকে নতুন পেজ</button>${(qx.cfg.cols>1&&!qx.cfg.indep&&qx.cfg.fill1!==false)?`<button type="button" class="${q.cb?'on':''}" data-a="qbrk:${si}:${qi}:cb">⇥ এখান থেকে নতুন কলাম</button>`:''}</div></div><div class="qimr">${im}</div></div>`;
  }
@@ -21743,10 +21747,10 @@ async function qExport(kind,wh){
  if(!qx)return;wh=wh||'p';
  if(kind==='print')return qPrint(wh);
  if(kind==='share')return qShare(wh);
- if(wh==='b'){await qExport(kind,'p');await qExport(kind,'k');return}
+ if(wh==='b'){await qExport(kind,'p');await qExport(kind,'t');return}
  if(!window.html2canvas)return toast('ইন্টারনেট দরকার');
  toast('তৈরি হচ্ছে…');await qFontLoad();
- const r=qLayout(wh==='k'?qAltPaper(qx):qx),h=$('#xhost'),fn=(wh==='k'?'উত্তরমালা — ':'')+(qx.name||'প্রশ্নপত্র').replace(/[\\\/:*?"<>|]/g,'_');
+ const r=qLayout(qWhP(wh)),h=$('#xhost'),fn=qWhN(wh)+(qx.name||'প্রশ্নপত্র').replace(/[\\\/:*?"<>|]/g,'_');
  h.innerHTML=r.pages.join('');
  try{
   const els=[...h.querySelectorAll('.qpg')],L=r.PW>r.PH,Wm=L?r.sz[4]:r.sz[3],Hm=L?r.sz[3]:r.sz[4];
@@ -21759,10 +21763,10 @@ async function qExport(kind,wh){
  }catch(e){toast('এক্সপোর্ট করা যায়নি')}finally{h.innerHTML=''}
 }
 async function qPrint(wh){
- wh=wh||'p';await qFontLoad();const r=qLayout(wh==='k'?qAltPaper(qx):qx),css=($('#qpcss')||{}).textContent||'',f=document.createElement('iframe'),L=r.PW>r.PH;
+ wh=wh||'p';await qFontLoad();const r=qLayout(qWhP(wh==='b'?'p':wh)),css=($('#qpcss')||{}).textContent||'',f=document.createElement('iframe'),L=r.PW>r.PH;
  f.style.cssText='position:fixed;left:-10000px;top:0;width:1200px;height:900px;border:0';document.body.appendChild(f);
  const d=f.contentDocument;d.open();d.write(`<!doctype html><html><head><meta charset="utf-8"><link href="${(document.querySelector('link[href*="fonts.googleapis"]')||{}).href||''}" rel="stylesheet"><style>${css}@page{size:${L?r.sz[4]:r.sz[3]}mm ${L?r.sz[3]:r.sz[4]}mm;margin:0}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qpg{page-break-after:always;break-after:page}
-</style></head><body>${(wh==='b'?r.pages.concat(qLayout(qAltPaper(qx)).pages):r.pages).join('')}</body></html>`);d.close();
+</style></head><body>${(wh==='b'?r.pages.concat(qLayout(qTchPaper(qx)).pages):r.pages).join('')}</body></html>`);d.close();
  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('প্রিন্ট করা যায়নি')}setTimeout(()=>f.remove(),60000)},1200);
 }
 /* ---- P13: symbols search/recent, formulas, set names, answer key ---- */
@@ -22205,9 +22209,11 @@ function qAltPaper0(p){const k=cp(p),sibs=qKeySibs(p);
  if(k.h.full===''||k.h.full==null){const t=qTotalAll(p);k.h.full=t?qbn(t):''}
  k.secs=[{id:'k0',ty:'ttl',title:qT('উত্তরমালা','Answer Key'),ta:'c',ul:true,sm:false,qs:[]},{id:'k1',ty:'raw',blocks:qKeyBlocks(p),qs:[],marks:0,choose:0}];
  return k}
-function qDl(){if(!qx)return;qFlush();let wh=qView==='k'?'k':'p';
- qDlg(`<h3 style="margin:0 0 10px">⬇ ডাউনলোড</h3><div class="qhint" style="margin:0 0 6px">কী নামাবে?</div><div class="qwh">${[['p','📄 প্রশ্নপত্র'],['k','🔑 শুধু উত্তরমালা'],['b','📦 দুটোই (২টি আলাদা ফাইল)']].map(w=>`<button type="button" data-wh="${w[0]}" class="${w[0]===wh?'on':''}">${w[1]}</button>`).join('')}</div><div style="display:grid;gap:8px"><button class="btn p" data-ex="pdf">📄 PDF (সব পৃষ্ঠা)</button><button class="btn" data-ex="png">🖼 PNG ছবি (প্রতি পৃষ্ঠা আলাদা)</button><button class="btn" data-ex="jpg">🖼 JPG ছবি (প্রতি পৃষ্ঠা আলাদা)</button><button class="btn" data-ex="share">📤 শেয়ার (WhatsApp / Messenger)</button><button class="btn" data-ex="print">🖨 প্রিন্ট</button><button class="btn" id="dn">বাতিল</button></div>`);
- document.querySelectorAll('[data-wh]').forEach(b=>b.onclick=()=>{wh=b.dataset.wh;document.querySelectorAll('[data-wh]').forEach(x=>x.classList.toggle('on',x===b))});
+function qDl(){if(!qx)return;qFlush();const has=qx.secs.some(z=>(z.qs||[]).some(q=>q.ans>=0||q.tf||(q.ma&&String(q.ma).trim())||(q.parts||[]).some(o=>o.ma&&String(o.ma).trim())));let wh=qView==='k'?'k':has?'b':'p';
+ const WH=[['b','📦','ছাত্র কপি + শিক্ষকের কপি','২টি আলাদা ফাইল — এক ক্লিকে'],['p','📄','শুধু ছাত্রদের প্রশ্নপত্র','উত্তর ছাড়া'],['t','👩‍🏫','শুধু শিক্ষকের কপি','সঠিক উত্তর চিহ্নিত + নমুনা উত্তর ও নম্বর-বণ্টন'],['k','🔑','শুধু উত্তরমালা','উত্তর-ছক + আদর্শ উত্তর']];
+ qDlg(`<h3 style="margin:0 0 10px">⬇ ডাউনলোড</h3><div class="qhint" style="margin:0 0 6px">কী নামাবে?</div><div class="qwho">${WH.map(w=>`<button type="button" data-wh="${w[0]}" class="${w[0]===wh?'on':''}"><span>${w[1]}</span><b>${w[2]}</b><small>${w[3]}</small></button>`).join('')}</div><div style="display:grid;gap:8px"><button class="btn p" data-ex="pdf">📄 PDF (সব পৃষ্ঠা)</button><button class="btn" data-ex="png">🖼 PNG ছবি (প্রতি পৃষ্ঠা আলাদা)</button><button class="btn" data-ex="jpg">🖼 JPG ছবি (প্রতি পৃষ্ঠা আলাদা)</button><button class="btn" data-ex="share">📤 শেয়ার (WhatsApp / Messenger)</button><button class="btn" data-ex="print">🖨 প্রিন্ট</button><button class="btn" id="dn">বাতিল</button></div>`);
+ const pl=()=>{const e=document.querySelector('[data-ex="pdf"]');if(e)e.textContent=wh==='b'?'📄 PDF (ছাত্র + শিক্ষক, ২টি ফাইল)':'📄 PDF (সব পৃষ্ঠা)'};pl();
+ document.querySelectorAll('[data-wh]').forEach(b=>b.onclick=()=>{wh=b.dataset.wh;document.querySelectorAll('[data-wh]').forEach(x=>x.classList.toggle('on',x===b));pl()});
  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{qDlgClose();qExport(b.dataset.ex,wh)})}
 
 /* ---- P14: english mode, free/pas/tab sections, numbering, key v2, picker ---- */
@@ -22256,6 +22262,18 @@ function qKeyGroups(p){const c=p.cfg,g=[];
   const mc=s.ty==='mcq'||s.ty==='grp',tx=s.ty==='tf'||s.ty==='fill',sub=qSubS(s);
   g.push({s,mc,tx,title:(s.title||'').trim(),rows:s.qs.map((q,qi)=>{const cn=sub?cnt:++cnt,lb=(s.ns?qNumS(s.ns,sub?qi+1:cn):qNum(c.numSt,cn)).replace(/[.।()]/g,'');return{no:cn,lb,q,ans:mc?(q.ans>=0?qOl(c.optSt,q.ans):''):tx?(s.ty==='tf'?qTfTxt(q):String(q.ma||'').trim()):''}})})})});
  return g}
+const qMk=o=>o&&o.mk&&String(o.mk).trim()?` <span class="qmak">(${qT('নম্বর-বণ্টন','Marking')}: ${qf(o.mk)})</span>`:'';
+/* শিক্ষকের কপি: প্রশ্নের নিচে উত্তর */
+function qTkH(s,q,c){
+ if(s.ty==='mcq'||s.ty==='grp')return '';
+ if(s.ty==='cq'){const ps=(q.parts||[]).map((o,i)=>(o.ma&&o.ma.trim())?`<div class="qtkp"><b>${qOpt(c.optSt,i)}</b> ${qf(o.ma)}${qMk(o)}</div>`:'').join('');return ps?`<div class="qtk">${ps}</div>`:''}
+ if(s.ty==='tf')return q.mk&&String(q.mk).trim()?`<div class="qtk">${qf(q.mk)}</div>`:'';
+ const a=String(q.ma||'').trim();if(!a&&!(q.mk&&String(q.mk).trim()))return '';
+ return `<div class="qtk"><b>${qT('উত্তর:','Ans:')}</b> ${qf(a)}${qMk(q)}</div>`}
+function qTchPaper(p){const k=cp(p),en=k.cfg.lang==='en';k.cfg.ans=true;k.cfg.tch=true;k.cfg.key=false;
+ k.h.note=[(k.h.note||'').trim(),en?"Teacher's Copy — with answers":'শিক্ষকের কপি — উত্তরসহ'].filter(Boolean).join(' · ');return k}
+const qWhP=wh=>wh==='k'?qAltPaper(qx):wh==='t'?qTchPaper(qx):qx;
+const qWhN=wh=>wh==='k'?'উত্তরমালা — ':wh==='t'?'শিক্ষকের কপি — ':'';
 function qKeyBlocks(p){
  const B=[],sibs=qKeySibs(p),gs=qKeyGroups(p),all=sibs?sibs.map(z=>qKeyGroups(z)):null,use=g=>(g.mc||g.tx)&&g.rows.length,un=gs.filter(use).length;
  const cell=(g,a)=>g.tx?(a?qf(a):'—'):(a||'—');
@@ -22267,9 +22285,10 @@ function qKeyBlocks(p){
    for(let r=0;r<R;r++){t+='<tr>';for(let k=0;k<P;k++){const x=rs[k*R+r];t+=x?`<td class="n">${x.lb}</td><td class="a">${cell(g,x.ans)}</td>`:'<td class="n"></td><td class="a"></td>'}t+='</tr>'}
    B.push((i===0?ttl:'')+`<table class="qkt qkt1${g.tx?' qktx':''}">${t}</table>`)}}});
  const mas=[];gs.forEach(g=>g.rows.forEach(r=>{const q=r.q;
-  if(g.s.ty==='cq'){const ps=(q.parts||[]).map((o,i)=>o.ma&&o.ma.trim()?`<div class="qmap"><b>${B4[i]}.</b> ${qf(o.ma)}</div>`:'').join('');if(ps)mas.push([r.lb,g.s,q,ps])}
-  else if(!g.mc&&!g.tx&&q.ma&&q.ma.trim())mas.push([r.lb,g.s,q,`<div class="qmap">${qf(q.ma)}</div>`])}));
- if(mas.length){B.push(`<div class="qkh" style="margin-top:10px">${qT('আদর্শ উত্তর','Model Answers')}</div>`);mas.forEach(m=>B.push(`<div class="qmab"><div class="qmaq"><b>${m[0]}.</b> ${esc(qPrev(m[1],m[2]))}</div>${m[3]}</div>`))}
+  if(g.s.ty==='cq'){const ps=(q.parts||[]).map((o,i)=>o.ma&&o.ma.trim()?`<div class="qmap"><b>${B4[i]}.</b> ${qf(o.ma)}${qMk(o)}</div>`:'').join('');if(ps)mas.push([r.lb,g.s,q,ps])}
+  else if(g.s.ty==='tf'){if(q.mk&&String(q.mk).trim())mas.push([r.lb,g.s,q,`<div class="qmap">${qf(q.mk)}</div>`])}
+  else if(!g.mc&&!g.tx&&q.ma&&q.ma.trim())mas.push([r.lb,g.s,q,`<div class="qmap">${qf(q.ma)}${qMk(q)}</div>`])}));
+ if(mas.length){B.push(`<div class="qkh" style="margin-top:10px">${qT('আদর্শ উত্তর','Model Answers')}</div>`);mas.forEach(m=>B.push(`<div class="qmab"><div class="qmaq"><b>${m[0]}.</b> ${esc(m[1].ty==='match'&&!String(m[2].t||'').trim()?qT('মিলকরণ','Matching'):qPrev(m[1],m[2]))}</div>${m[3]}</div>`))}
  if(!B.length)B.push(`<div class="qkn">${qT('এখনো কোনো সঠিক উত্তর বা আদর্শ উত্তর দেওয়া হয়নি। MCQ-তে অপশনের পাশের গোল বাটন চাপলে সঠিক উত্তর বসবে; অন্য প্রশ্নে "উত্তর / আদর্শ উত্তর" ঘরে লিখলে এখানে আসবে।','No answers have been entered yet. Mark the correct option for MCQs and fill the answer box for other questions.')}</div>`);
  return B}
 function qAltPaper(p){const o=qEn;qEn=p.cfg.lang==='en';try{return qAltPaper0(p)}finally{qEn=o}}
@@ -22375,7 +22394,7 @@ function qSrcRow(P,q){
  return `<div class="qsrr"><label>🏷 উৎস ট্যাগ (ঐচ্ছিক)</label><div class="qsri"><input class="qpt" data-q="${P}:src" value="${esc(q.src||'')}" placeholder="যেমন: ঢা. বো. ২০২৩"><button type="button" class="btn" data-a="srcx:${P}" title="মুছে ফেলো">✕</button></div><div class="qsrc2">${QBO.map(b=>`<button type="button" data-sb="${P}|${b}">${b}</button>`).join('')}<span class="qsyr"><input class="qpt qsyi" inputmode="numeric" maxlength="4" placeholder="সাল" value="${esc(yr)}"></span></div></div>`}
 /* fill-blank + T/F */
 function qBlr(P){return `<div class="qblr"><button type="button" class="btn" data-a="mkblank:${P}">▁ নির্বাচিত শব্দ → ফাঁকা বানাও</button><span class="qhint" style="margin:0">প্রশ্নের লেখা থেকে একটি শব্দ সিলেক্ট করে চাপো — শব্দটি ______ হবে আর উত্তরমালায় চলে যাবে।</span></div>`}
-function qTfRow(P,q){return `<div class="qtfr"><label>🔑 সঠিক উত্তর</label><div class="qtfb"><button type="button" class="${q.tf==='t'?'on t':''}" data-a="tfans:${P}:t">✔ সত্য / True</button><button type="button" class="${q.tf==='f'?'on f':''}" data-a="tfans:${P}:f">✘ মিথ্যা / False</button></div>${q.ma&&!q.tf?`<div class="qhint">আগের লেখা উত্তর: ${esc(q.ma)} — বাটন চাপলে সেটি বদলে যাবে।</div>`:''}</div>`}
+function qTfRow(P,q){return `<div class="qtfr"><label>🔑 সঠিক উত্তর</label><div class="qtfb"><button type="button" class="${q.tf==='t'?'on t':''}" data-a="tfans:${P}:t">✔ সত্য / True</button><button type="button" class="${q.tf==='f'?'on f':''}" data-a="tfans:${P}:f">✘ মিথ্যা / False</button></div>${q.ma&&!q.tf?`<div class="qhint">আগের লেখা উত্তর: ${esc(q.ma)} — বাটন চাপলে সেটি বদলে যাবে।</div>`:''}<input class="qpt qmkr" data-q="${P}:mk" value="${esc(q.mk||'')}" placeholder="✏ মিথ্যা হলে সঠিক বাক্য (ঐচ্ছিক) — শিক্ষকের কপিতে আসবে"></div>`}
 const qTfTxt=q=>q.tf==='t'?qT('সত্য','True'):q.tf==='f'?qT('মিথ্যা','False'):String(q.ma||'').trim();
 /* trash */
 const QTK='trsm_qtrash';
@@ -22395,7 +22414,7 @@ function qTrashDlg(){
 function qTrashBtn(){const b=$('#qtrb');if(b){const n=qTrashGet().length;b.innerHTML='🗑 ট্র্যাশ'+(n?` (${qbn(n)})`:'');b.style.display=n?'':'none'}}
 /* share */
 async function qPdfBlob(wh){
- const r=qLayout(wh==='k'?qAltPaper(qx):qx),h=$('#xhost'),fn=(wh==='k'?'উত্তরমালা — ':'')+(qx.name||'প্রশ্নপত্র').replace(/[\\\/:*?"<>|]/g,'_');
+ const r=qLayout(qWhP(wh)),h=$('#xhost'),fn=qWhN(wh)+(qx.name||'প্রশ্নপত্র').replace(/[\\\/:*?"<>|]/g,'_');
  h.innerHTML=r.pages.join('');
  try{const els=[...h.querySelectorAll('.qpg')],L=r.PW>r.PH,Wm=L?r.sz[4]:r.sz[3],Hm=L?r.sz[3]:r.sz[4],{jsPDF}=window.jspdf,p=new jsPDF({unit:'mm',format:[r.sz[3],r.sz[4]],orientation:L?'l':'p'});
   for(let i=0;i<els.length;i++){const cv=await html2canvas(els[i],{scale:2,backgroundColor:'#fff',useCORS:true});if(i)p.addPage([r.sz[3],r.sz[4]],L?'l':'p');p.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,Wm,Hm)}
@@ -22404,7 +22423,7 @@ async function qPdfBlob(wh){
 async function qShare(wh){
  if(!qx)return;if(!window.html2canvas||!window.jspdf)return toast('ইন্টারনেট দরকার');
  qDlg(`<div style="text-align:center;padding:18px 6px"><div class="qspin"></div><div style="margin-top:10px;font-weight:600">PDF তৈরি হচ্ছে…</div><div class="qhint">একটু অপেক্ষা করো</div></div>`,'360px');
- await qFontLoad();const list=wh==='b'?['p','k']:[wh],files=[];
+ await qFontLoad();const list=wh==='b'?['p','t']:[wh],files=[];
  try{for(const k of list){const o=await qPdfBlob(k);files.push(new File([o.blob],o.name,{type:'application/pdf'}))}}catch(e){qDlgClose();return toast('PDF তৈরি করা যায়নি')}
  qDlg(`<h3 style="margin:0 0 8px">✅ PDF তৈরি হয়েছে</h3><div class="qshf">${files.map(f=>`<div>📄 ${esc(f.name)} <small>${qbn(Math.max(1,Math.round(f.size/1024)))} KB</small></div>`).join('')}</div><button class="btn p qpbig" id="qshgo" style="margin:12px 0 8px">📤 এখনই শেয়ার করো</button><div style="display:flex;gap:8px"><button class="btn" id="qshdl" style="flex:1">⬇ ডাউনলোড</button><button class="btn" id="dn" style="flex:1">বন্ধ</button></div><div class="qhint" style="margin-top:8px">WhatsApp / Messenger বেছে নেওয়ার তালিকা আসবে।</div>`,'380px');
  const dl=()=>files.forEach(f=>qDown(f,f.name));
@@ -22817,7 +22836,25 @@ const QAI={
  pre:[['MCQ + সংক্ষিপ্ত',[['mcq',5,1,0],['short',5,2,0]]],['MCQ + সৃজনশীল',[['mcq',10,1,0],['cq',7,10,5]]],['পূর্ণাঙ্গ',[['mcq',10,1,0],['short',6,2,5],['cq',3,10,2]]],['প্রাথমিক',[['fill',5,1,0],['tf',5,1,0],['match',5,1,0],['short',5,2,0]]]]
 };
 let qaiS=null,qaiCur=null,qaiBusy=false;
-const qaiNew=()=>({view:'form',mode:'direct',lang:'bn',ci:4,cx:'',si:2,sx:'',ii:0,ei:0,full:30,time:'',secs:[{ty:'mcq',n:5,m:1,ch:0},{ty:'short',n:5,m:2,ch:0}],book:'',lv:1,x:'',own:false,ot:'',img:null,chat:[],src:'',simg:null,hid:null});
+const qaiNew=()=>({view:'form',mode:'direct',lang:'bn',ci:4,cx:'',si:2,sx:'',ii:0,ei:0,full:30,time:'',secs:[{ty:'mcq',n:5,m:1,ch:0},{ty:'short',n:5,m:2,ch:0}],book:'',lv:1,x:'',own:false,ot:'',img:null,chat:[],src:'',simg:null,hid:null,ans:true,wbx:false,pref:false});
+/* ---- শেষবারের সেটিং মনে রাখা ---- */
+const QPK='trsm_qaip',QPF=['lang','ci','cx','si','sx','ii','ei'],QPG=['full','time','secs','lv','ans','wbx'];
+function qaiPrefApply(S){
+ const o=J(QPK,null);if(!o||typeof o!=='object'||Array.isArray(o))return;let n=0;
+ QPF.concat(QPG).forEach(k=>{if(o[k]===undefined)return;const v=o[k];
+  if(k==='lang'){if(v==='en'||v==='bn'){S.lang=v;n++}}
+  else if(k==='ci'){if(Number.isInteger(v)&&v>=-1&&v<QAI.cls.length){S.ci=v;n++}}
+  else if(k==='si'){if(Number.isInteger(v)&&v>=-1&&v<QAI.sub.length){S.si=v;n++}}
+  else if(k==='ii'){if(Number.isInteger(v)&&v>=0&&v<QAI.inst.length){S.ii=v;n++}}
+  else if(k==='ei'){if(Number.isInteger(v)&&v>=0&&v<QAI.exam.length){S.ei=v;n++}}
+  else if(k==='lv'){if([0,1,2].includes(v)){S.lv=v;n++}}
+  else if(k==='secs'){if(Array.isArray(v)){const a=v.filter(z=>z&&QAI.ty[z.ty]).slice(0,12).map(z=>({ty:z.ty,n:Math.max(1,Math.min(60,+z.n||1)),m:Math.max(0,Math.min(100,+z.m||0)),ch:Math.max(0,+z.ch||0)}));if(a.length){S.secs=a;n++}}}
+  else if(k==='full'){if(+v>0){S.full=+v;n++}}
+  else if(k==='time'||k==='cx'||k==='sx'){S[k]=String(v||'').slice(0,60);n++}
+  else if(k==='ans'||k==='wbx'){S[k]=!!v;n++}});
+ S.pref=n>0}
+function qaiPrefSave(S){
+ try{const o=J(QPK,{})||{};const set=k=>{o[k]=JSON.parse(JSON.stringify(S[k]))};QPF.forEach(set);if(!S.own)QPG.forEach(set);LS.setItem(QPK,JSON.stringify(o))}catch(e){}}
 const qaiL=(a,en)=>en?a[1]:a[0];
 const qaiTot=S=>S.secs.reduce((a,s)=>a+(s.ty==='pas'?0:(s.ty==='cq'?10:(+s.m||0))*(s.ch>0&&s.ch<s.n?s.ch:(+s.n||0))),0);
 const qaiClsName=(S,en)=>S.ci>=0?QAI.cls[S.ci][en?1:0]:(S.cx.trim()||'—');
@@ -22826,6 +22863,7 @@ const qaiTime=(m,en)=>{const h=Math.floor(m/60),r=m%60;if(en)return h?(r?`${h} h
 
 /* ---- প্রম্পট ---- */
 function qaiRules(en){
+ const Q=qaiS||{},own=!!Q.own,A=!own&&Q.ans!==false,FB=!own&&Q.wbx&&(Q.secs||[]).some(z=>z.ty==='fill');
  return `তুমি বাংলাদেশের একজন অভিজ্ঞ শিক্ষক ও প্রশ্নপত্র প্রণেতা। জাতীয় শিক্ষাক্রম (NCTB) অনুযায়ী নির্ভুল, মানসম্পন্ন প্রশ্ন বানাও।
 আউটপুট: শুধুমাত্র একটি বৈধ JSON অবজেক্ট। JSON-এর বাইরে কোনো কথা, ব্যাখ্যা বা markdown (\`\`\`) লিখবে না।
 JSON কাঠামো:
@@ -22833,13 +22871,16 @@ JSON কাঠামো:
 প্রতি type-এর questions:
 - mcq: {"text":"প্রশ্ন","options":["…","…","…","…"],"answer":সঠিক অপশনের ইনডেক্স 0-3}
 - poly (বহুপদী): {"text":"প্রশ্ন","statements":["i-এর বিবৃতি","ii-এর বিবৃতি","iii-এর বিবৃতি"],"options":${en?'["i and ii","i and iii","ii and iii","i, ii and iii"]':'["i ও ii","i ও iii","ii ও iii","i, ii ও iii"]'},"answer":0-3}
-- cq (সৃজনশীল): {"text":"উদ্দীপক (গল্প/তথ্য/ঘটনা)","parts":[{"text":"…","marks":1},{"text":"…","marks":2},{"text":"…","marks":3},{"text":"…","marks":4}]} — ক: জ্ঞানমূলক, খ: অনুধাবনমূলক, গ: প্রয়োগমূলক, ঘ: উচ্চতর দক্ষতামূলক
-- short / text / fill / tf: {"text":"প্রশ্ন"} — fill-এ শূন্যস্থান ___ দিয়ে দেখাও
-- match: ঠিক ১টি প্রশ্ন: {"left":["…",…],"right":["…",…]} — left ও right সমান সংখ্যক, right এলোমেলো ক্রমে
+- cq (সৃজনশীল): {"text":"উদ্দীপক (গল্প/তথ্য/ঘটনা)","parts":[${A?'{"text":"…","marks":1,"answer":"আদর্শ উত্তর","scheme":"নম্বর-বণ্টন"},{"text":"…","marks":2,"answer":"…","scheme":"…"},{"text":"…","marks":3,"answer":"…","scheme":"…"},{"text":"…","marks":4,"answer":"…","scheme":"…"}':'{"text":"…","marks":1},{"text":"…","marks":2},{"text":"…","marks":3},{"text":"…","marks":4}'}]} — ক: জ্ঞানমূলক, খ: অনুধাবনমূলক, গ: প্রয়োগমূলক, ঘ: উচ্চতর দক্ষতামূলক
+- short / text: {"text":"প্রশ্ন"${A?',"answer":"নমুনা উত্তর (শিক্ষার্থীর স্তরের, সংক্ষিপ্ত; text-এ মূল পয়েন্টগুলো)","scheme":"নম্বর-বণ্টন, যেমন: সংজ্ঞা ১ + উদাহরণ ১"':''}}
+- fill: {"text":"বাক্য (শূন্যস্থান ___ দিয়ে দেখাও)"${A?',"answer":"শূন্যস্থানের শব্দ (একাধিক হলে কমা দিয়ে ক্রমানুসারে)"':''}}
+- tf: {"text":"বিবৃতি"${A?',"answer":true অথবা false,"fix":"মিথ্যা হলে সঠিক বাক্যটি (সত্য হলে ফাঁকা \"\")"':''}}
+${own?'- match: ঠিক ১টি প্রশ্ন: {"left":["…",…],"right":["…",…]} — left ও right যেমন আছে তেমন':'- match: ঠিক ১টি প্রশ্ন: {"pairs":[["বাম ১","ডান ১"],["বাম ২","ডান ২"],…],"extra":["অতিরিক্ত ভুল ডান-আইটেম — ০-২টি, না লাগলে []"]} — pairs-এ প্রতিটি জোড়া সঠিক মিল (অ্যাপ নিজে ডান পাশ এলোমেলো করে উত্তর বসাবে, তুমি এলোমেলো করবে না)'}
 - pas: ঠিক ১টি: {"passage":"অনুচ্ছেদের পুরো লেখা"} — এই বিভাগের পরের বিভাগগুলোর প্রশ্ন এই অনুচ্ছেদ থেকে হবে
 - grp (অভিন্ন তথ্যভিত্তিক MCQ): বিভাগে ১টি উদ্দীপক "passage":"উদ্দীপকের লেখা" (প্রয়োজনে "figure":{…}) এবং questions হবে mcq-এর মতো — সব প্রশ্ন ওই উদ্দীপক/চিত্র থেকে
 ${FIGRULE}
-নিয়ম: প্রশ্নের লেখায় নম্বর/ক্রম (১।, ক), (a)) বসাবে না; অপশনের শুরুতে ক/খ/গ/ঘ লিখবে না। সঠিক উত্তর বিভিন্ন অপশনে ছড়িয়ে দাও। প্রতিটি প্রশ্ন সুনির্দিষ্ট ও দ্ব্যর্থহীন হবে।
+নিয়ম: প্রশ্নের লেখায় নম্বর/ক্রম (১।, ক), (a)) বসাবে না; অপশনের শুরুতে ক/খ/গ/ঘ লিখবে না। সঠিক উত্তর বিভিন্ন অপশনে ছড়িয়ে দাও। প্রতিটি প্রশ্ন সুনির্দিষ্ট ও দ্ব্যর্থহীন হবে।${A?'\nউত্তর ও নম্বর-বণ্টন: "answer" শিক্ষার্থীর স্তর অনুযায়ী সংক্ষিপ্ত, নির্ভুল ও নম্বরের সাথে সামঞ্জস্যপূর্ণ হবে। "scheme" হবে নম্বর ভেঙে দেখানো (যেমন "সংজ্ঞা ১ + উদাহরণ ১"), অংশগুলোর যোগফল ঠিক ওই প্রশ্ন/অংশের নম্বরের সমান। উত্তর নিশ্চিত না হলে "answer" ফাঁকা রাখো — ভুল উত্তরের চেয়ে ফাঁকা ভালো।':''}
+শূন্যস্থান পূরণ: প্রতিটি বাক্যে ___ দিয়ে ঠিক ১টি শূন্যস্থান (বিশেষ কারণ ছাড়া), উত্তর একটিই সম্ভব হবে, বাক্যের একদম শুরুতে শূন্যস্থান রাখবে না। সত্য/মিথ্যা: বিবৃতি ছোট ও দ্ব্যর্থহীন, প্রায় অর্ধেক সত্য ও অর্ধেক মিথ্যা, ক্রম এলোমেলো; "সবসময়", "কখনোই" জাতীয় ইঙ্গিত-শব্দ দিয়ে মিথ্যা ধরিয়ে দেবে না। মিলকরণ: প্রতিটি বামের ঠিক একটিই মিল থাকবে, আইটেম সংক্ষিপ্ত।${FB?'\nশব্দবাক্স: প্রতিটি fill বিভাগে "wordbox":[সব উত্তর-শব্দ + ২টি অতিরিক্ত ভুল শব্দ, এলোমেলো ক্রমে] দাও।':''}
 গণিত/বিজ্ঞানের লেখা: ভগ্নাংশ \\frac{লব}{হর}, বর্গমূল \\sqrt{…}, ঘাত x^{2}, নিচের অক্ষর H_{2}O আকারে লেখো; $ বা অন্য LaTeX চিহ্ন ব্যবহার করবে না। ×, ÷, ≤, ≥, π, ° সরাসরি লিখতে পারো।
 প্রশ্নের ভাষা: ${en?'সম্পূর্ণ English (শিরোনাম, নির্দেশনা, প্রশ্ন সব English-এ)':'বাংলা; সংখ্যা বাংলা অঙ্কে (১২৩)'}।`}
 function qaiSys(S){
@@ -22877,7 +22918,7 @@ async function qaiGem(key,sys,user,img){
  }
  throw new Error(last)}
 async function qaiGroq(key,sys,user){
- const r=await qaiFetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:sys},{role:'user',content:user}],max_tokens:8000,temperature:.7,response_format:{type:'json_object'}})});
+ const r=await qaiFetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:sys},{role:'user',content:user}],max_tokens:12000,temperature:.7,response_format:{type:'json_object'}})});
  const d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||('Groq '+r.status));
  const t=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;if(!t)throw new Error('Groq: খালি উত্তর');return t}
 async function qaiCall(sys,user,img){
@@ -22895,13 +22936,17 @@ function qaiJ(t){t=String(t||'').replace(/```(?:json)?/gi,'');const a=t.indexOf(
 function qaiParse(t){const j=qaiJ(t);if(!j||!Array.isArray(j.sections)||!j.sections.length)throw new Error('AI কোনো বিভাগ দেয়নি — আবার চেষ্টা করো');return j}
 
 /* ---- JSON → প্রশ্নপত্র (এডিটরের নিজস্ব ফরম্যাটে) ---- */
+const qaiTfv=a=>{if(a===true||a===false)return a?'t':'f';const x=String(a==null?'':a).trim().toLowerCase();if(/^(true|t|সত্য|সঠিক|ঠিক|yes|হ্যাঁ)$/.test(x))return 't';if(/^(false|f|মিথ্যা|ভুল|no|না)$/.test(x))return 'f';return ''};
+const qaiClean=x=>String(x||'').replace(/^\s*[\(\[]?(?:[ক-ঘ]|[০-৯]{1,2}|[১-৯][০-৯]?|[a-dA-D]|[ivxIVX]{1,4}|\d{1,2})[\)\]\.।:]\s*/,'').trim();
+function qaiRnd(t){let h=1779033703^t.length;for(let i=0;i<t.length;i++){h=Math.imul(h^t.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let u=Math.imul(a^a>>>15,1|a);u=u+Math.imul(u^u>>>7,61|u)^u;return((u^u>>>14)>>>0)/4294967296}}
+function qaiShufIx(n,seed){const r=qaiRnd(seed);let ix=[];for(let k=0;k<8;k++){ix=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=ix[i];ix[i]=ix[j];ix[j]=t}if(n<2||ix.some((v,i)=>v!==i))break}return ix}
 function qaiToPaper(j,S){
  const en=S.lang==='en',P=(typeof PF==='function'?PF():{})||{},str=x=>String(x==null?'':x).replace(/\x0c/g,'\\f').replace(/\t(?=imes)/g,'\\t').replace(/(\\[dt]?frac\s*\{[^{}]*\}\s*\{)([^{}]*)$/,(m,h,r)=>{const k=/^([0-9০-৯.,+\-−×]{1,6})(.*)$/.exec(r.trim());return k?h+k[1]+'}'+(/^[A-Za-z]{3,}$/.test(k[2])?'':k[2]):h+r+'}'}).trim();
  const p={id:uid(),name:'',created:Date.now(),updated:Date.now(),cfg:{...QD,hlp:LS.getItem('trsm_hlogo')?'left':'none'},hs:{...HS},fl:[],h:{inst:P.inst||DEF.inst,addr:P.addr||DEF.addr,exam:qaiL(QAI.exam[S.ei],en),cls:qaiClsName(S,en),sub:qaiSubName(S,en),time:'',full:'',date:'',set:'',note:''},secs:[]};
  Object.assign(p.cfg,{font:'nsnb',fs:14,lh:128,gapQ:3,mt:8,mb:8,ml:10,mr:10});
  if(en)Object.assign(p.cfg,{lang:'en',numSt:'en',optSt:'enp'});
  const POL=en?['i and ii','i and iii','ii and iii','i, ii and iii']:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'];
- const own=S.own;
+ const own=S.own,A=!own&&S.ans!==false;
  j.sections.forEach((sj,i)=>{
   let ty=String(sj.type||'short').toLowerCase();if(!QAI.ty[ty])ty='short';
   const cf0=own?null:S.secs[i],cf=cf0&&cf0.ty===ty?cf0:null,s=mkSec(ty,0);
@@ -22913,9 +22958,24 @@ function qaiToPaper(j,S){
   if(ty==='pas'){s.ptx=str(sj.passage||(qs[0]&&(qs[0].passage||qs[0].text)));s.sm=false;s.qs=[]}
   else if(ty==='mcq'||ty==='grp')s.qs=qs.map(q=>{const o=(Array.isArray(q.options)?q.options:[]).map(str);while(o.length<4)o.push('');return{t:str(q.text),o:o.slice(0,4),ans:ans(q)}});
   else if(ty==='poly'){s.pl=true;s.qs=qs.map(q=>{const st=(Array.isArray(q.statements)?q.statements:[]).map(str);while(st.length<3)st.push('');const o=(Array.isArray(q.options)&&q.options.length>=4)?q.options.slice(0,4).map(str):POL.slice();return{t:str(q.text),st:st.slice(0,3),o,ans:ans(q)}})}
-  else if(ty==='cq')s.qs=qs.map(q=>{const pr=(Array.isArray(q.parts)?q.parts:[]).map((x,k)=>({t:str(x&&x.text!=null?x.text:x),m:+(x&&x.marks)||k+1}));while(pr.length<4)pr.push({t:'',m:pr.length+1});return{t:str(q.text),parts:pr.slice(0,4)}});
-  else if(ty==='match'){const q=qs[0]||{},L=(Array.isArray(q.left)?q.left:[]).map(str),R=(Array.isArray(q.right)?q.right:[]).map(str);s.qs=[{t:'',l:L.join('\n'),r:R.join('\n')}]}
-  else s.qs=qs.map(q=>({t:str(q&&q.text!=null?q.text:q)}));
+  else if(ty==='cq')s.qs=qs.map(q=>{const pr=(Array.isArray(q.parts)?q.parts:[]).map((x,k)=>{const o={t:str(x&&x.text!=null?x.text:x),m:+(x&&x.marks)||k+1};if(A&&x&&typeof x==='object'){const a=str(x.answer),m=str(x.scheme);if(a)o.ma=a;if(m)o.mk=m}return o});while(pr.length<4)pr.push({t:'',m:pr.length+1});return{t:str(q.text),parts:pr.slice(0,4)}});
+  else if(ty==='match'){const q=qs[0]||{};let L,R,ma='';
+   const lbL=n=>en?String(qNum(p.cfg.numSt,n+1)).replace(/[.।()]/g,''):qOl(p.cfg.optSt,n),lbR=n=>en?qOl(p.cfg.optSt,n):String(qNum(p.cfg.numSt,n+1)).replace(/[.।()]/g,'');
+   const pr=Array.isArray(q.pairs)?q.pairs.filter(z=>Array.isArray(z)&&z.length>=2).map(z=>[qaiClean(str(z[0])),qaiClean(str(z[1]))]).filter(z=>z[0]&&z[1]):[];
+   if(pr.length>=2){const ex=(Array.isArray(q.extra)?q.extra:[]).map(x=>qaiClean(str(x))).filter(Boolean).slice(0,2),rr=pr.map(z=>z[1]).concat(ex),ord=qaiShufIx(rr.length,JSON.stringify(pr)+ex.join('|'));
+    L=pr.map(z=>z[0]);R=ord.map(i=>rr[i]);if(A)ma=pr.map((_,i)=>lbL(i)+'–'+lbR(ord.indexOf(i))).join(', ')}
+   else{L=(Array.isArray(q.left)?q.left:[]).map(x=>own?str(x):qaiClean(str(x)));R=(Array.isArray(q.right)?q.right:[]).map(x=>own?str(x):qaiClean(str(x)))}
+   s.qs=[{t:'',l:L.join('\n'),r:R.join('\n')}];if(ma)s.qs[0].ma=ma}
+  else s.qs=qs.map(q=>{const o={t:str(q&&q.text!=null?q.text:q)};
+   if(ty==='fill')o.t=o.t.replace(/_{2,}|[….]{4,}|\[\s*\]/g,'______');
+   if(ty==='tf')o.t=o.t.replace(/^\s*\(\s*\)\s*/,'');
+   if(A&&q&&typeof q==='object'){
+    if(ty==='tf'){const v=qaiTfv(q.answer);if(v){o.tf=v;const f=str(q.fix);if(v==='f'&&f)o.mk=(en?'Correct: ':'সঠিক বাক্য: ')+f}}
+    else{const a=Array.isArray(q.answer)?q.answer.map(str).filter(Boolean).join(', '):str(q.answer);if(a)o.ma=a;if(ty!=='fill'){const m=str(q.scheme);if(m)o.mk=m}}}
+   return o});
+  if(ty==='fill'&&!own&&S.wbx){let w=Array.isArray(sj.wordbox)?sj.wordbox.map(str).filter(Boolean):[];
+   if(!w.length&&A){w=s.qs.map(q=>q.ma||'').join(',').split(/\s*,\s*/).filter(Boolean);const o=qaiShufIx(w.length,w.join('|'));w=o.map(i=>w[i])}
+   if(w.length)s.wb=w.join(', ')}
   if(ty==='grp'){s.gtx=str(sj.passage||sj.stimulus||'');const r=sj.figure?qaiFig(sj.figure):null;if(r){s.gimg=r.url;s.giw=50;s.gfgs=sj.figure}}
   if(!['pas','match'].includes(ty))qs.forEach((q,k)=>{const r=q&&q.figure?qaiFig(q.figure):null;if(r&&s.qs[k]){s.qs[k].img=r.url;s.qs[k].iw=45;s.qs[k].fgs=q.figure}});
   p.secs.push(s)});
@@ -22959,6 +23019,7 @@ function qaiCSS(){if($('#qaiCss'))return;const st=document.createElement('style'
 .qai-note{color:var(--mut);font-size:12.5px}
 .qai-chk{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:11px;cursor:pointer;margin-top:12px}
 .qai-chk input{width:18px;height:18px;margin-top:4px;accent-color:var(--ac)}
+.qai-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;font-size:13.5px;color:var(--mut)}.qai-pref button{flex:none;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
 .qai-chat{display:flex;flex-direction:column;gap:11px;padding-bottom:6px}
 .qai-me{align-self:flex-end;max-width:92%;background:var(--ac);color:#fff;border-radius:16px 16px 4px 16px;padding:8px 13px;display:flex;flex-wrap:wrap;gap:5px}
 .qai-me i{font-style:normal;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 9px;font-size:13px}
@@ -22994,13 +23055,15 @@ html[data-mode=dark] .qai-pv{background:#0a0f19}
 .qai-hr{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.qai-hr button{flex:1 1 30%;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:700;cursor:pointer;font-size:13.5px}
 .qai-hr .p{background:var(--ac);border-color:var(--ac);color:#fff}.qai-dlg{position:fixed;inset:0;z-index:320;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
 .qai-dlg>div{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.qai-src{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;margin:0 0 12px;font-size:14px;line-height:1.5}.qai-src small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+.qai-pk{display:grid;gap:7px;max-height:48vh;overflow:auto}.qai-pi{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer;font-size:14px;line-height:1.5}.qai-pi.on{border-color:var(--ac);background:rgba(15,118,110,.08)}.qai-pi input{width:18px!important;height:18px;margin:3px 0 0!important;flex:none;accent-color:var(--ac)}.qai-pi small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .qai-dlg input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:inherit;font:inherit;margin-bottom:8px}
 .qai-pr{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;max-height:200px;overflow:auto;font-family:ui-monospace,Menlo,monospace}
 .qai-img{display:flex;gap:10px;align-items:center;margin-top:8px}.qai-img img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 `;document.head.appendChild(st)}
 
 function qaiOpen(){
- qaiCSS();qaiS=qaiNew();qaiCur=null;
+ qaiCSS();qaiS=qaiNew();qaiPrefApply(qaiS);qaiCur=null;
  let o=$('#qai');if(!o){o=document.createElement('div');o.id='qai';o.innerHTML=`<div class="qai-top"><button id="qaiB">←</button><b id="qaiT">✨ AI দিয়ে প্রশ্নপত্র</b><button id="qaiH" title="আগের প্রশ্নপত্র">🕘</button><button id="qaiK" title="AI কী">🔑</button></div><div class="qai-body" id="qaiBody"></div><div class="qai-bar hide" id="qaiBar"><div class="qai-sug" id="qaiSug"></div><div class="qai-in"><textarea id="qaiMsg" rows="1" placeholder="AI-কে বলো কী বদলাতে হবে… (যেমন: ৩য় প্রশ্ন সহজ করো)"></textarea><button class="qai-snd" id="qaiSend">➤</button></div></div>`;document.body.appendChild(o);
   o.addEventListener('click',qaiClick);o.addEventListener('input',qaiInput);o.addEventListener('change',qaiInput);
   $('#qaiB').onclick=qaiBack;$('#qaiK').onclick=qaiKeyDlg;$('#qaiH').onclick=qaiHist_;$('#qaiSend').onclick=()=>qaiRefine();
@@ -23016,6 +23079,7 @@ function qaiForm(){
  const rows=S.secs.map((s,i)=>`<div class="qai-sr"><select data-r="${i}:ty">${Object.keys(QAI.ty).map(t=>`<option value="${t}"${t===s.ty?' selected':''}>${QAI.ty[t][0]} ${QAI.ty[t][1]}</option>`).join('')}</select>${s.ty==='pas'?'<span></span><span></span><span></span>':`<input type="number" min="1" inputmode="numeric" data-r="${i}:n" value="${s.n}">${s.ty==='cq'?'<input disabled value="১০">':`<input type="number" min="1" inputmode="numeric" data-r="${i}:m" value="${s.m}">`}<input type="number" min="0" inputmode="numeric" data-r="${i}:ch" value="${s.ch||''}" placeholder="—">`}<button data-a="rm:${i}">✕</button></div>`).join('');
  b.innerHTML=`<div class="qai-tabs"><div class="${S.mode==='direct'?'on':''}" data-a="mode:direct">⚡ সরাসরি AI<small>অ্যাপের ভিতরেই</small></div><div class="${S.mode==='copy'?'on':''}" data-a="mode:copy">📋 প্রম্পট কপি<small>যেকোনো AI চ্যাটে পেস্ট</small></div></div>
  ${S.mode==='direct'?qaiKeyBar():''}
+ ${S.pref?'<div class="qai-pref"><span>💾 শেষবারের সেটিং বসানো আছে</span><button data-a="prf0">↺ নতুন করে</button></div>':''}
  <div class="qai-c">
   <label>প্রশ্নের ভাষা</label>${ch([['বাংলা'],['English']],en?1:0,'lang',x=>x[0])}
   <div class="qai-g2"><div><label>শ্রেণি</label><select data-k="ci">${QAI.cls.map((c,i)=>`<option value="${i}"${i===S.ci?' selected':''}>${c[0]}</option>`).join('')}<option value="-1"${S.ci<0?' selected':''}>অন্য…</option></select>${S.ci<0?`<input data-k="cx" value="${qaiE(S.cx)}" placeholder="যেমন: কিন্ডারগার্টেন" style="margin-top:6px">`:''}</div>
@@ -23034,6 +23098,8 @@ function qaiForm(){
   <label>📚 পাঠ্যাংশ থেকে প্রশ্ন (ঐচ্ছিক)</label><textarea data-k="src" rows="4" placeholder="বইয়ের কোনো অংশ বা নোট পেস্ট করো — প্রশ্ন শুধু এই লেখা থেকেই হবে…">${qaiE(S.src)}</textarea>
   <div class="qai-img"><button class="qai-big sec" style="margin:0;width:auto;padding:9px 14px" data-a="pick2">📷 বইয়ের পাতার ছবি</button>${S.simg?`<img src="data:image/jpeg;base64,${S.simg}"><button class="qai-big sec" style="margin:0;width:auto;padding:9px 14px" data-a="noimg2">✕</button>`:''}</div><input type="file" id="qaiFile2" accept="image/*" style="display:none">
   <label>কাঠিন্য</label>${ch([['সহজ'],['মাঝারি'],['কঠিন']],S.lv,'lv',x=>x[0])}
+  <label class="qai-chk"><input type="checkbox" data-k="ans"${S.ans!==false?' checked':''}><span><b>🔑 নমুনা উত্তর ও নম্বর-বণ্টনও দাও</b><br><span class="qai-note">সৃজনশীল, সংক্ষিপ্ত, শূন্যস্থান, সত্য/মিথ্যা ও মিলকরণের উত্তর আসবে — শিক্ষকের কপি ও উত্তরমালায় ছাপা যাবে।</span></span></label>
+  ${S.secs.some(z=>z.ty==='fill')?`<label class="qai-chk"><input type="checkbox" data-k="wbx"${S.wbx?' checked':''}><span><b>📦 শূন্যস্থানে শব্দবাক্স দাও</b><br><span class="qai-note">সব উত্তর-শব্দ ও ২টি অতিরিক্ত শব্দ এলোমেলো ক্রমে বিভাগের ওপরে বসবে।</span></span></label>`:''}
   <label>অতিরিক্ত নির্দেশনা (ঐচ্ছিক)</label><textarea data-k="x" rows="2" placeholder="যেমন: গল্পের মতো করে অঙ্ক দাও…">${qaiE(S.x)}</textarea>`}
  </div>
  <button class="qai-big" id="qaiGo" data-a="go">${S.mode==='direct'?'✨ প্রশ্নপত্র তৈরি করুন':'📋 প্রম্পট তৈরি করুন'}</button>
@@ -23052,6 +23118,7 @@ function qaiClick(e){
  if(a==='lang'){S.lang=+v?'en':'bn';return qaiForm()}
  if(a==='ii'||a==='ei'||a==='lv'){S[a]=+v;return qaiForm()}
  if(a==='mode'){S.mode=v;return qaiForm()}
+ if(a==='prf0'){try{LS.removeItem(QPK)}catch(e){}qaiS=Object.assign(qaiNew(),{mode:S.mode});return qaiForm()}
  if(a==='add'){S.secs.push({ty:'short',n:3,m:2,ch:0});return qaiForm()}
  if(a==='rm'){S.secs.splice(+v,1);return qaiForm()}
  if(a==='pre'){S.secs=QAI.pre[+v][1].map(x=>({ty:x[0],n:x[1],m:x[2],ch:x[3]}));S.full=qaiTot(S);return qaiForm()}
@@ -23064,6 +23131,7 @@ function qaiClick(e){
  if(a==='hdl')return qaiHDel(+v);
  if(a==='swp')return qaiSwpList(t);
  if(a==='sw'){const q=v.split('_');return qaiSwap(+q[0],+q[1])}
+ if(a==='mor'){const q=v.split('_');return qaiMoreDlg(+q[0],+q[1])}
  if(a==='setd')return qaiSetDlg();
  if(a==='go')return qaiGo();
  if(a==='full'){const pv=t.closest('.qai-pc').querySelector('.qai-pv');pv.classList.toggle('full');t.textContent=pv.classList.contains('full')?'⌃ ছোট করো':'⌄ পুরো পেপার দেখো';return}
@@ -23107,6 +23175,7 @@ function qaiChk(S){
  return''}
 async function qaiGo(re){
  const S=qaiS;if(qaiBusy)return;if(!re&&qaiChk(S))return;
+ qaiPrefSave(S);
  if(S.mode==='copy'){return qaiCopyView()}
  S.view='chat';S.chat=[];const en=S.lang==='en';
  const tags=S.own?['সাজানো (আগের প্রশ্নপত্র)',qaiClsName(S,false),qaiSubName(S,false)]:[qaiClsName(S,false),qaiSubName(S,false),QAI.exam[S.ei][0],'পূর্ণমান '+aiToBn(qaiTot(S)),['সহজ','মাঝারি','কঠিন'][S.lv],...S.secs.map(s=>QAI.ty[s.ty][1]+(s.ty==='pas'?'':' '+aiToBn(s.n)))];
@@ -23128,7 +23197,7 @@ async function qaiRun(fn,intro){
  qaiBusy=false}
 async function qaiPaper(p,msg){
  try{if(document.fonts)await document.fonts.load("14px 'Noto Sans Bengali'")}catch(e){}
- const r=qLayout(p),el=qaiAdd0(`<div>${qaiE(msg)}</div><div class="qai-pc"><div style="display:flex;gap:10px;align-items:center;padding:9px 12px"><span style="font-size:22px">📄</span><div><b>${qaiE(p.name)}</b><div class="qai-note">${aiToBn(p.secs.reduce((a,s)=>a+s.qs.length,0))}টি প্রশ্ন · ${p.h.full} নম্বর · ${aiToBn(r.n)} পৃষ্ঠা</div></div></div><div class="qai-pv"></div><div class="qai-ac"><button class="p" data-a="add2">＋ আমার পেপারে যোগ করুন</button><button data-a="full">⌄ পুরো পেপার দেখো</button></div><div class="qai-ac" style="padding-top:0"><button data-a="swp">🔄 প্রশ্ন বদলাও</button><button data-a="setd">🔀 ক/খ সেট বানাও</button></div><div class="qai-ql hide"></div></div>`,'pp');
+ const r=qLayout(p),el=qaiAdd0(`<div>${qaiE(msg)}</div><div class="qai-pc"><div style="display:flex;gap:10px;align-items:center;padding:9px 12px"><span style="font-size:22px">📄</span><div><b>${qaiE(p.name)}</b><div class="qai-note">${aiToBn(p.secs.reduce((a,s)=>a+s.qs.length,0))}টি প্রশ্ন · ${p.h.full} নম্বর · ${aiToBn(r.n)} পৃষ্ঠা</div></div></div><div class="qai-pv"></div><div class="qai-ac"><button class="p" data-a="add2">＋ আমার পেপারে যোগ করুন</button><button data-a="full">⌄ পুরো পেপার দেখো</button></div><div class="qai-ac" style="padding-top:0"><button data-a="swp">🔄 বদলাও / ➕ আরও প্রশ্ন</button><button data-a="setd">🔀 ক/খ সেট বানাও</button></div><div class="qai-ql hide"></div></div>`,'pp');
  const pv=el.querySelector('.qai-pv');const w=Math.max(200,pv.clientWidth-16),z=Math.min(1,w/r.PW);
  pv.innerHTML=r.pages.map(h=>`<div class="qai-pg" style="width:${r.PW*z}px;height:${r.PH*z}px"><div style="transform:scale(${z});transform-origin:0 0;width:${r.PW}px;height:${r.PH}px">${h}</div></div>`).join('');
  el._paper=p;qaiScroll()}
@@ -23381,9 +23450,9 @@ function qaiHist_(){
  const S=qaiS;if(qaiBusy)return;S.view='hist';const a=qaiHL(),b=$('#qaiBody');$('#qaiBar').classList.add('hide');$('#qaiT').textContent='🕘 আগের প্রশ্নপত্র';
  const dt=t=>{try{return new Date(t).toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return''}};
  b.innerHTML=a.length?a.map((e,i)=>`<div class="qai-c"><b>${qaiE(e.name||'প্রশ্নপত্র')}</b><div class="qai-note">${dt(e.ts)} · ${aiToBn(e.q||0)}টি প্রশ্ন · ${qaiE(String(e.m||''))} নম্বর${e.S&&e.S.own?' · সাজানো':''}${e.S&&e.S.lang==='en'?' · English':''}</div><div class="qai-hr"><button class="p" data-a="hop:${i}">👁 দেখো / যোগ করো</button><button data-a="hre:${i}">↻ এই সেটিংয়ে আবার</button><button data-a="hdl:${i}">🗑</button></div></div>`).join('')+'<p class="qai-note" style="text-align:center">শেষ ১২টি এই ডিভাইসে থাকে।</p>':'<div class="qai-c" style="text-align:center;padding:30px 14px"><div style="font-size:34px">🕘</div><b>এখনো কোনো প্রশ্নপত্র নেই</b><div class="qai-note">AI দিয়ে প্রশ্নপত্র বানালে এখানে জমা থাকবে।</div></div>'}
-function qaiHRe(i){const e=qaiHL()[i];if(!e)return;qaiS=Object.assign(qaiNew(),e.S,{img:null,simg:null,chat:[],hid:null,view:'form'});qaiCur=null;if(e.S&&e.S.own)toast('সেটিং বসেছে — প্রশ্নপত্রের ছবি আবার দিতে হবে');qaiForm()}
+function qaiHRe(i){const e=qaiHL()[i];if(!e)return;qaiS=Object.assign(qaiNew(),e.S,{img:null,simg:null,chat:[],hid:null,view:'form',pref:false});qaiCur=null;if(e.S&&e.S.own)toast('সেটিং বসেছে — প্রশ্নপত্রের ছবি আবার দিতে হবে');qaiForm()}
 async function qaiHOp(i){const e=qaiHL()[i];if(!e)return;if(!e.j)return toast('এটির শুধু সেটিং আছে — "আবার" চাপো');
- qaiS=Object.assign(qaiNew(),e.S,{img:null,simg:null,chat:[],hid:e.id,view:'chat'});qaiCur=e.j;qaiChatShow();
+ qaiS=Object.assign(qaiNew(),e.S,{img:null,simg:null,chat:[],hid:e.id,view:'chat',pref:false});qaiCur=e.j;qaiChatShow();
  try{await qaiFonts();await qaiPaper(qaiToPaper(e.j,qaiS),'আগের প্রশ্নপত্র। চাইলে নিচে লিখে বদলাতে পারো।')}catch(x){qaiAdd0('❌ '+qaiE(x.message),'er')}}
 function qaiHDel(i){const a=qaiHL();a.splice(i,1);try{LS.setItem(QH,JSON.stringify(a))}catch(e){}qaiHist_()}
 
@@ -23394,7 +23463,8 @@ function qaiSwpList(t){
  if(!ql.classList.contains('hide')){ql.classList.add('hide');return}
  const pl=x=>String(x||'').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,'$1/$2').replace(/\\sqrt\{([^}]*)\}/g,'√$1').replace(/[\\{}]/g,'').replace(/\s+/g,' ').trim();
  let h='';(qaiCur.sections||[]).forEach((sc,si)=>{const ty=String(sc.type||'').toLowerCase();if(ty==='pas'||ty==='match')return;const qs=sc.questions||[];if(!qs.length)return;
-  h+=`<div class="qai-qh">${qaiE(sc.title||QAI.ty[ty]?.[1]||'')}</div>`+qs.map((q,qi)=>{const tx=pl(q&&q.text!=null?q.text:q);return`<div class="qai-qr"><span>${aiToBn(qi+1)}। ${qaiE(tx.slice(0,70))}</span><button data-a="sw:${si}_${qi}" title="এই প্রশ্নটি বদলাও">🔄</button></div>`}).join('')});
+  h+=`<div class="qai-qh">${qaiE(sc.title||QAI.ty[ty]?.[1]||'')}</div>`+qs.map((q,qi)=>{const tx=pl(q&&q.text!=null?q.text:q);return`<div class="qai-qr"><span>${aiToBn(qi+1)}। ${qaiE(tx.slice(0,70))}</span><button data-a="mor:${si}_${qi}" title="এর মতো আরও প্রশ্ন">➕</button><button data-a="sw:${si}_${qi}" title="এই প্রশ্নটি বদলাও">🔄</button></div>`}).join('')});
+ if(h)h='<div class="qai-note" style="padding:6px 0 0">🔄 = এই প্রশ্ন বদলাও &nbsp;·&nbsp; ➕ = এর মতো আরও কয়েকটা</div>'+h;
  ql.innerHTML=h||'<div class="qai-note" style="padding:8px 0">বদলানোর মতো প্রশ্ন নেই</div>';ql.classList.remove('hide')}
 async function qaiSwap(si,qi){
  const S=qaiS;if(qaiBusy||!qaiCur)return;const sc=qaiCur.sections[si],q=sc&&sc.questions&&sc.questions[qi];if(!q)return;
@@ -23406,6 +23476,46 @@ async function qaiSwap(si,qi){
  await qaiRun(async()=>{const j=qaiParse(await qaiCall(sys,user,null)),nq=j.sections[0]&&j.sections[0].questions&&j.sections[0].questions[0];
   if(!nq||typeof nq!=='object')throw new Error('AI নতুন প্রশ্ন দেয়নি — আবার চেষ্টা করো');
   const c=JSON.parse(JSON.stringify(qaiCur));c.sections[si].questions[qi]=nq;return c},`${aiToBn(qi+1)} নং প্রশ্ন বদলে দিয়েছি।`)}
+
+/* ---- একই ধরনের আরও প্রশ্ন ---- */
+function qaiMoreDlg(si,qi){
+ const S=qaiS;if(qaiBusy||!qaiCur)return;const sc=qaiCur.sections[si],q=sc&&sc.questions&&sc.questions[qi];if(!q)return;
+ const en=S.lang==='en',ty=String(sc.type||'short').toLowerCase();
+ const pl=x=>String(x||'').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,'$1/$2').replace(/\\sqrt\{([^}]*)\}/g,'√$1').replace(/[\\{}]/g,'').replace(/\s+/g,' ').trim();
+ const src=pl(q&&q.text!=null?q.text:q).slice(0,160),d=document.createElement('div');d.className='qai-dlg';
+ const st={n:3,res:null,sel:[]};
+ const qt=x=>pl(x&&x.text!=null?x.text:x);
+ const draw=()=>{
+  if(!st.res){d.innerHTML=`<div><h3 style="margin:0 0 8px">➕ এর মতো আরও প্রশ্ন</h3>
+   <div class="qai-src"><small>নমুনা প্রশ্ন · ${qaiE(sc.title||QAI.ty[ty]?.[1]||'')}</small>${qaiE(src)}</div>
+   <label style="font-weight:600">কয়টি নতুন প্রশ্ন চাই?</label><div class="qai-ch" style="margin-bottom:6px">${[2,3,4,5].map(n=>`<span class="${st.n===n?'on':''}" data-n="${n}">${aiToBn(n)}টি</span>`).join('')}</div>
+   <p class="qai-note" style="margin:6px 0 12px">একই ধরন, একই মান ও কাঠিন্য — কিন্তু ভিন্ন বিষয়বস্তু। তৈরি হলে বেছে নিয়ে পেপারে যোগ করবে।</p>
+   <div style="display:flex;gap:8px"><button class="qai-big sec" id="qmC" style="margin:0">বাতিল</button><button class="qai-big" id="qmG" style="margin:0">✨ তৈরি করো</button></div></div>`;
+   d.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{st.n=+b.dataset.n;draw()});
+   d.querySelector('#qmC').onclick=()=>d.remove();
+   d.querySelector('#qmG').onclick=async()=>{const g=d.querySelector('#qmG');if(qaiBusy)return;g.disabled=true;g.textContent='⏳ তৈরি হচ্ছে…';
+    try{const k=aiKeys();if(!k.gemini&&!k.groq){d.remove();return qaiKeyDlg()}
+     qaiBusy=true;await qaiFonts();
+     const others=sc.questions.map(x=>x&&x.text!=null?x.text:x);
+     const sys=qaiRules(en)+'\nএই কাজে আউটপুট: {"sections":[{"type":"'+ty+'","questions":[ঠিক '+st.n+'টি নতুন প্রশ্ন — উপরের কাঠামোয়]}]}';
+     const user=`শ্রেণি: ${qaiClsName(S,false)}, বিষয়: ${qaiSubName(S,false)}${S.book?', বই/অধ্যায়: '+S.book:''}\nবিভাগ: ${sc.title||ty} (type: ${ty})${sc.marks?', প্রতি প্রশ্ন '+sc.marks+' নম্বর':''}${sc.passage?'\nউদ্দীপক (প্রশ্ন এর ভিত্তিতে হবে): '+sc.passage:''}\nনিচের নমুনা প্রশ্নের মতো (একই ধরন, একই মান ও কাঠিন্য, একই কাঠামো) কিন্তু ভিন্ন বিষয়বস্তু/সংখ্যা/প্রসঙ্গ নিয়ে ঠিক ${st.n}টি সম্পূর্ণ নতুন প্রশ্ন দাও।\nনমুনা: ${JSON.stringify(q)}\nএই বিভাগে আগে থেকে থাকা প্রশ্ন (এগুলোর পুনরাবৃত্তি করবে না): ${JSON.stringify(others)}`;
+     const j=qaiParse(await qaiCall(sys,user,null)),a=(j.sections[0]&&j.sections[0].questions||[]).filter(x=>x&&(typeof x==='object'||typeof x==='string')).slice(0,st.n);
+     if(!a.length)throw new Error('AI নতুন প্রশ্ন দেয়নি — আবার চেষ্টা করো');
+     st.res=a;st.sel=a.map(()=>true);draw()}
+    catch(e){g.disabled=false;g.textContent='✨ তৈরি করো';toast('❌ '+(e.message||'তৈরি হয়নি'))}finally{qaiBusy=false}};
+   return}
+  const n=st.sel.filter(Boolean).length;
+  d.innerHTML=`<div><h3 style="margin:0 0 4px">➕ নতুন প্রশ্ন বেছে নাও</h3><p class="qai-note" style="margin:0 0 8px">যেগুলো রাখবে সেগুলোতে টিক দাও — নমুনা প্রশ্নের ঠিক পরে বসবে।</p>
+   <div class="qai-pk">${st.res.map((x,i)=>{const o=x&&x.options;return`<label class="qai-pi${st.sel[i]?' on':''}"><input type="checkbox" data-i="${i}"${st.sel[i]?' checked':''}><span><b>${aiToBn(i+1)}।</b> ${qaiE(qt(x).slice(0,220))}${Array.isArray(o)?`<small>${o.slice(0,4).map((z,k)=>(en?'abcd':'কখগঘ')[k]+') '+qaiE(pl(z).slice(0,30))).join(' &nbsp; ')}${Number.isInteger(+x.answer)&&+x.answer>=0&&+x.answer<4?' &nbsp;· উত্তর: '+(en?'abcd':'কখগঘ')[+x.answer]:''}</small>`:''}</span></label>`}).join('')}</div>
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="qai-big sec" id="qmR" style="margin:0;width:auto;flex:none;padding:12px 16px">↻ আবার</button><button class="qai-big" id="qmA" style="margin:0;width:auto;flex:1"${n?'':' disabled'}>＋ ${aiToBn(n)}টি যোগ করো</button></div><button class="qai-big sec" id="qmC" style="margin:8px 0 0;padding:9px">বাতিল</button></div>`;
+  d.querySelectorAll('[data-i]').forEach(c=>c.onchange=()=>{st.sel[+c.dataset.i]=c.checked;draw()});
+  d.querySelector('#qmC').onclick=()=>d.remove();
+  d.querySelector('#qmR').onclick=()=>{st.res=null;draw()};
+  d.querySelector('#qmA').onclick=()=>{const pick=st.res.filter((_,i)=>st.sel[i]);if(!pick.length)return;
+   const c=JSON.parse(JSON.stringify(qaiCur));c.sections[si].questions.splice(qi+1,0,...pick.map(x=>JSON.parse(JSON.stringify(x))));d.remove();
+   $('#qaiChat').insertAdjacentHTML('beforeend',`<div class="qai-me">➕ ${qaiE(sc.title||'')} — ${aiToBn(qi+1)} নং প্রশ্নের মতো আরও ${aiToBn(pick.length)}টি</div>`);qaiScroll();
+   qaiRun(async()=>c,`${aiToBn(pick.length)}টি নতুন প্রশ্ন যোগ করেছি।`)}};
+ draw();document.body.appendChild(d)}
 
 /* ---- ক/খ সেট ---- */
 function qaiSetDlg(){
