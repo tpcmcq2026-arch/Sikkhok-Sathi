@@ -1591,7 +1591,7 @@ html[data-mode=dark] .qpvh{background:#0a0f19}
 .qb{padding-bottom:var(--qgq)}.qb.nopt{padding-top:0!important}.qb.sec{padding-top:calc(var(--qgq)*.9)}
 .qcs{display:flex;position:relative}
 .qcol{flex:1 1 0;min-width:0;overflow:hidden;height:100%}
-.qdv{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #888}.qsc{position:absolute;top:6px;z-index:2;background:#fff;color:#555;font-size:12px;line-height:1;padding:2px 0;transform:translateX(-50%) rotate(-90deg)}
+.qdv{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #888}.qdvs{position:absolute;top:6px;z-index:2;background:#fff;color:#555;font-size:12px;line-height:1;padding:2px 0;transform:translateX(-50%) rotate(-90deg)}
 .qft{position:absolute;left:0;right:0;text-align:center;font-size:11px;color:#666}
 .qbd{position:absolute;top:14px;left:14px;right:14px;bottom:14px;border:2px solid var(--qa)}.qbd.double{border:4px double var(--qa)}
 .qwm{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:#000;pointer-events:none}
@@ -19297,6 +19297,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v196',d:'ক্লাস/বিভাগের কার্ড ঘুরে যাওয়ার বাগ ঠিক',t:['প্রশ্নপত্রের “প্রশ্ন” ট্যাবে খোলা বিভাগের কার্ড কাত হয়ে সাদা ব্যান্ডে আসছিল — ✂ দাগের স্টাইলের সাথে নাম মিলে যাওয়ায়; এখন আলাদা নাম, ঠিক হয়েছে']},
 {v:'v195',d:'প্রশ্নপত্র: গণিত টুলবার ও ফর্ম',t:['এডিটরের টুলবারের নিচে নতুন সারি: a/b, √, xⁿ, Σ, ∫, +−×÷, △, Math Symbol — প্রতিটায় নিজস্ব ফর্ম ও লাইভ প্রিভিউ','ভগ্নাংশ: পূর্ণ সংখ্যা, বড় ব্র্যাকেট, ফাঁকা ঘর, জটিল (ভেতরে ভগ্নাংশ); পাওয়ার ও নিম্নলিপি ওপর-নিচে; সমষ্টি/গুণফল; ইন্টিগ্রাল (নির্দিষ্ট/অনির্দিষ্ট); ওপর-নিচে সাজানো যোগ-বিয়োগ-গুণ ও ভাগ','Math Symbol: ব্র্যাকেট জোড়া, ফাঁকা বক্স (ছোট-বড়, চওড়া), সব চিহ্ন গ্রুপ করে, খোঁজার ঘরসহ','AI প্রশ্নপত্র ও সাধারণ প্রশ্নপত্র — দুটোতেই কাজ করে; আগের সংকেত ও লেখা অপরিবর্তিত']},
 {v:'v194',d:'এক পেইজে ২টি রুটিন',t:['এডিটরে নতুন অংশ “📄 এক পেইজে ২টি রুটিন”: একই রুটিন দুইবার অথবা সেভ করা থেকে দুইটা আলাদা রুটিন','পেইজ অটো: আগে ল্যান্ডস্কেপে পাশাপাশি, না আঁটলে পোর্ট্রেটে উপর-নিচে (চাইলে নিজে ঠিক করা যায়)','মাঝে ডটেড কাটার দাগ (চাইলে লুকানো যায়); প্রিভিউ, PNG/JPG, PDF ও প্রিন্টে একই লেআউট']},
 {v:'v193',d:'পাশাপাশি শিফটে মাঝের ফাঁকা কলাম অন/অফ',t:['“সকাল-বিকেল আলাদা টেবিলে” বন্ধ থাকলে নতুন টিক “মাঝের ফাঁকা কলাম লুকাও” — টিক দিলে মাঝের কলাম সরে যায়, দ্বিতীয় শিফটের সময় ঠিকই থাকে']},
@@ -21191,7 +21192,7 @@ function qLayout0(p,opt){
   const showH=pi===0||c.hdrAll,chh=(showH&&!h2)?H0-hh:H0;
   const cs=dup?Array.from({length:C},()=>cols[0]):cols;
   const colh=cs.map((col,k)=>`<div class="qcol${opt.edit&&ind&&k===(p.cur||0)?' act':''}" data-ci="${k}" style="margin-right:0">${(showH&&h2&&colHd(k))?`<div>${ind?heads[k]:head}</div>`:''}${col.map((b,j)=>`<div class="qb ${b.cl||''}${j===0?' nopt':''}"${b.sq?` data-sq="${b.sq}"`:''}${b.st?` style="${b.st}"`:''}>${(false&&b.sq)?(b.sq.endsWith(':h')?'<i class="qgrip sg" title="ধরে টেনে পুরো বিভাগ সরাও (একাধিক সিলেক্ট থাকলে সবগুলো)">⠿ বিভাগ</i>':'<i class="qgrip" title="ধরে টেনে জায়গা বদলাও">⠿</i>'):''}${b.h}</div>`).join('')}</div>`).join(`<div style="flex:none;width:${G}px"></div>`);
-  let dv='';if(C>1&&c.colLine)for(let k=1;k<C;k++)dv+=`<div class="qdv" style="left:${k*(cw+G)-G/2}px"></div>`+(dup?`<span class="qsc" style="left:${k*(cw+G)-G/2}px">✂︎</span>`:'');
+  let dv='';if(C>1&&c.colLine)for(let k=1;k<C;k++)dv+=`<div class="qdv" style="left:${k*(cw+G)-G/2}px"></div>`+(dup?`<span class="qdvs" style="left:${k*(cw+G)-G/2}px">✂︎</span>`:'');
   const fls=(p.fl||[]).filter(f=>Math.min(f.pg||0,n-1)===pi).map(f=>qFl(f,PW,PH,opt.edit,ftn.get(f),c)).join('');
   return `<div class="qpg qpf" style="width:${PW}px;height:${PH}px;${vars}">${qWm(wmp)}${pcls}${gd}<div class="qpb" style="left:${ML}px;top:${MT}px;width:${W}px;height:${H0}px">${(showH&&!h2)?`<div>${head}</div>`:''}<div class="qcs" style="height:${chh}px">${colh}${dv}</div></div>${fls}${c.pgNo?`<div class="qft" style="bottom:${bd?5:Math.max(5,(MB-14)/2)}px">${esc(fh.exam||p.name)}${(!ind&&p.h.set)?' — '+esc(p.h.set)+qT(' সেট',' Set'):''} — ${qT('পৃষ্ঠা','Page')} ${qbn(pi+1)}/${qbn(n)}</div>`:''}</div>`;
  });
