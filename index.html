@@ -18115,6 +18115,7 @@ const shChips=(c,cur,attr,mo)=>{const bs=shList(c,mo);if(!c||c==='*'||bs.length<
 const inCls=(c,b)=>actv().filter(s=>(!c||c==='*'||s.c===c)&&(!b||b==='*'||bkey(s)===(b==='_'?'':b))).sort((a,b)=>((+en(String(a.r||''))||9999)-(+en(String(b.r||''))||9999))||a.n.localeCompare(b.n,'bn'));
 const clsAt=(s,m)=>{const pc=(s.pc||[]).slice().sort((a,b)=>a.y<b.y?-1:a.y>b.y?1:0);for(const e of pc){if(m<e.y)return e.c}return s.c};
 const inClsAt=(c,b,m)=>{let sh='*';if(b&&b.indexOf('\u0001')>=0){[b,sh]=b.split('\u0001')}return actv().filter(s=>(!c||c==='*'||clsAt(s,m)===c)&&(!b||b==='*'||bkey(s)===(b==='_'?'':b))&&(sh==='*'||(s.sh||'')===(sh==='_'?'':sh))).sort((a,b)=>((+en(String(a.r||''))||9999)-(+en(String(b.r||''))||9999))||a.n.localeCompare(b.n,'bn'))};
+const inAtt=(c,b,m)=>inClsAt(c,b,m).filter(s=>!s.s||!m||s.s<=m);
 const clsListAt=(m,l)=>{const o={};(l||actv()).forEach(s=>{const c=clsAt(s,m);o[c]=(o[c]||0)+1});return Object.keys(o).sort(cmpC).map(k=>[k,o[k]])};
 const bList=(c,mo)=>{const m={};actv().filter(s=>!c||c==='*'||(mo?clsAt(s,mo):s.c)===c).forEach(s=>{const k=bkey(s)||'_';m[k]=(m[k]||0)+1});return Object.keys(m).sort((a,b)=>a==='_'?1:b==='_'?-1:a.localeCompare(b,'bn')).map(k=>[k,m[k]])};
 const bChips=(c,cur,attr,mo)=>{const bs=bList(c,mo);if(!c||bs.length<2)return '';return `<div class="sm-chs"><button class="sm-ch${cur==='*'?' on':''}" ${attr}="*">সব ব্যাচ</button>${bs.map(([k,n])=>`<button class="sm-ch${cur===k?' on':''}" ${attr}="${E(k)}">${k==='_'?'ব্যাচ নেই':E(k)} <b>${bn(n)}</b></button>`).join('')}</div>`};
@@ -18297,8 +18298,8 @@ function promoSheet(){
 const isOff=d=>{const h=SM.hol[d];return h!==undefined?!!h:SM.cfg.off.includes(pIso(d).getDay())};
 const holWhy=d=>typeof SM.hol[d]==='string'?SM.hol[d]:(SM.cfg.off.includes(pIso(d).getDay())?'সাপ্তাহিক ছুটি':'');
 const takenOn=(d,ids)=>SM.att[d]&&ids.some(i=>SM.att[d][i]);
-const clsDays=(c,m,b)=>{const ids=inClsAt(c,b,m).map(s=>s.id);return Object.keys(SM.att).filter(d=>d.startsWith(m)&&takenOn(d,ids)).sort()};
-const missedDays=(c,b,m)=>{const T=todayS(),ids=inClsAt(c,b,m).map(s=>s.id),ds=Object.keys(SM.att).filter(d=>d.startsWith(m)&&takenOn(d,ids)).sort();if(!ds.length)return [];
+const clsDays=(c,m,b)=>{const ids=inAtt(c,b,m).map(s=>s.id);return Object.keys(SM.att).filter(d=>d.startsWith(m)&&takenOn(d,ids)).sort()};
+const missedDays=(c,b,m)=>{const T=todayS(),ids=inAtt(c,b,m).map(s=>s.id),ds=Object.keys(SM.att).filter(d=>d.startsWith(m)&&takenOn(d,ids)).sort();if(!ds.length)return [];
  const first=ds[0],a=m.split('-').map(Number),n=new Date(a[0],a[1],0).getDate(),out=[];
  for(let i=1;i<=n;i++){const d=m+'-'+pad(i);if(d<first)continue;if(d>T)break;if(!takenOn(d,ids)&&!isOff(d))out.push(d)}return out};
 const absStreak=(s,d)=>{const ds=Object.keys(SM.att).filter(x=>x<=d&&SM.att[x][s.id]).sort().reverse();let n=0;for(const x of ds){if(SM.att[x][s.id]==='a')n++;else break}return n};
@@ -18313,7 +18314,7 @@ function rA0(){
  `<div class="sm-chs">${cl.map(([c,n])=>`<button class="sm-ch${v.c===c?' on':''}" data-a="ac" data-c="${E(c)}">শ্রেণি ${E(bn(c))} <b>${bn(n)}</b></button>`).join('')}</div>`+bChips(v.c,v.b,'data-a="ab" data-b',mo)+shChips(v.c,v.sh,'data-a="ash" data-h',mo)+(v.tab?monthHTML():dayHTML());
 }
 function dayHTML(){
- const v=V.A,T=todayS(),d=v.d,list=inClsAt(v.c,bq(v),d.slice(0,7)),ids=list.map(s=>s.id),day=SM.att[d]||{},cnt={p:0,a:0,l:0,e:0,u:0};
+ const v=V.A,T=todayS(),d=v.d,list=inAtt(v.c,bq(v),d.slice(0,7)),ids=list.map(s=>s.id),day=SM.att[d]||{},cnt={p:0,a:0,l:0,e:0,u:0};
  list.forEach(s=>{const k=day[s.id];if(k)cnt[k]++;else cnt.u++});
  const marked=cnt.p+cnt.a+cnt.l,anyM=marked+cnt.e,pct=marked?Math.round((cnt.p+cnt.l)/marked*100):0,end=addD(d,3)>T?T:addD(d,3),days=[];for(let i=6;i>=0;i--)days.push(addD(end,-i));
  const allD=Object.keys(SM.att).filter(x=>takenOn(x,ids)).sort(),firstC=allD[0];
@@ -18330,7 +18331,7 @@ function dayHTML(){
 }
 function monthRows(){
  const v=V.A,days=clsDays(v.c,v.mo,bq(v)),n=days.length;
- const rows=inClsAt(v.c,bq(v),v.mo).map(s=>{const r=days.map(d=>(SM.att[d]||{})[s.id]||'');const p=r.filter(x=>x==='p').length,l=r.filter(x=>x==='l').length,a=r.filter(x=>x==='a').length,e=r.filter(x=>x==='e').length,mk=p+l+a;return {s,r,p,l,a,e,mk,pc:mk?Math.round((p+l)/mk*100):null,st:absStreak(s,days[n-1]||todayS())}});
+ const rows=inAtt(v.c,bq(v),v.mo).map(s=>{const r=days.map(d=>(SM.att[d]||{})[s.id]||'');const p=r.filter(x=>x==='p').length,l=r.filter(x=>x==='l').length,a=r.filter(x=>x==='a').length,e=r.filter(x=>x==='e').length,mk=p+l+a;return {s,r,p,l,a,e,mk,pc:mk?Math.round((p+l)/mk*100):null,st:absStreak(s,days[n-1]||todayS())}});
  if(v.sort==='low')rows.sort((x,y)=>(x.pc==null?101:x.pc)-(y.pc==null?101:y.pc));return {days,n,rows};
 }
 function monthHTML(){
@@ -18344,11 +18345,11 @@ function monthHTML(){
  rows.map(x=>`<div class="sm-row" data-a="ex" data-id="${x.s.id}" style="flex-wrap:wrap">${av(x.s)}<div class="sm-nm"><b>${E(x.s.n)}</b><small>${x.mk?`উপস্থিত ${bn(x.p+x.l)} · অনুপস্থিত ${bn(x.a)}${x.l?' · দেরি '+bn(x.l):''}${x.e?' · ছুটি '+bn(x.e):''} / ${bn(x.mk)} দিন`:(x.e?'এ মাসে অনুমোদিত ছুটি '+bn(x.e)+' দিন':'এ মাসে হাজিরা নেওয়া হয়নি')}</small>${x.st>=3?`<small style="color:#dc2626;font-weight:600">⚠ টানা ${bn(x.st)} দিন অনুপস্থিত</small>`:''}</div>${x.pc==null?'<span class="sm-pl n">—</span>':`<span class="sm-pl ${x.pc>=75?'g':x.pc>=60?'y':'r'}">${bn(x.pc)}%</span>`}<div style="flex-basis:100%"><div class="sm-bar"><i style="width:${x.pc||0}%;background:${col(x.pc||0)}"></i></div>${v.open===x.s.id?`<div class="sm-dg">${days.map((d,i)=>`<span class="${x.r[i]}" title="${dLabel(d)}">${bn(pIso(d).getDate())}</span>`).join('')}</div>`:''}</div></div>`).join('')+
  `<div class="sm-card" style="margin-top:14px"><div class="sm-two" style="margin:0"><button class="btn" data-a="mshare">📤 লেখা শেয়ার</button><button class="btn" data-a="mimg">🖼 ছবি বানাও</button></div></div>`:`<div class="sm-emp"><i>🗓</i><b>এ মাসে কোনো হাজিরা নেই</b>“দৈনিক হাজিরা” ট্যাবে গিয়ে হাজিরা নাও।</div>`}`;
 }
-const dayText=()=>{const v=V.A,day=SM.att[v.d]||{},list=inClsAt(v.c,bq(v),v.d.slice(0,7)),nm=k=>list.filter(s=>day[s.id]===k).map(s=>s.n);
+const dayText=()=>{const v=V.A,day=SM.att[v.d]||{},list=inAtt(v.c,bq(v),v.d.slice(0,7)),nm=k=>list.filter(s=>day[s.id]===k).map(s=>s.n);
  const p=nm('p'),a=nm('a'),l=nm('l'),e=nm('e');return `${inst()}\nহাজিরা — শ্রেণি ${bn(v.c)}${v.b!=='*'&&v.b!=='_'?' ('+v.b+')':''} — ${dLabel(v.d)} (${WDN[pIso(v.d).getDay()]})\n\nউপস্থিত: ${bn(p.length+l.length)}/${bn(list.length-e.length)}\n`+(a.length?`অনুপস্থিত (${bn(a.length)}): ${a.join(', ')}\n`:'')+(l.length?`দেরি (${bn(l.length)}): ${l.join(', ')}\n`:'')+(e.length?`অনুমোদিত ছুটি (${bn(e.length)}): ${e.join(', ')}\n`:'')};
 const monthText=()=>{const v=V.A,{n,rows}=monthRows();return `${inst()}\nহাজিরা রিপোর্ট — শ্রেণি ${bn(v.c)}${v.b!=='*'&&v.b!=='_'?' ('+v.b+')':''} — ${mLabel(v.mo)}\nক্লাস হয়েছে: ${bn(n)} দিন\n\n`+rows.map(x=>`${bn(x.s.r||'-')}. ${x.s.n} — ${x.mk?bn(x.p+x.l)+'/'+bn(x.mk)+' ('+bn(x.pc)+'%)':'—'}`).join('\n')};
 function absSheet(){
- const v=V.A,day=SM.att[v.d]||{},ab=inClsAt(v.c,bq(v),v.d.slice(0,7)).filter(s=>day[s.id]==='a');
+ const v=V.A,day=SM.att[v.d]||{},ab=inAtt(v.c,bq(v),v.d.slice(0,7)).filter(s=>day[s.id]==='a');
  sheet(`<h3>অনুপস্থিতদের জানাও</h3><p class="sub">প্রতিটা অভিভাবকের WhatsApp-এ আলাদা করে খুলবে। বার্তা বদলাতে ফি → সেটিংস।</p>
  ${ab.map(s=>`<div class="sm-hi" style="border-top:0"><span><b>${E(s.n)}</b><br><small style="color:var(--mut)">${s.p?E(bn(s.p)):'নম্বর নেই'}</small></span><button class="btn s p" style="color:#fff" data-s="${s.id}">${v.sent&&v.sent[v.d+s.id]?'✓ আবার':'পাঠাও'}</button></div>`).join('')}`,box=>{
   box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=SM.st.find(x=>x.id===b.dataset.s);v.sent=v.sent||{};v.sent[v.d+s.id]=1;b.textContent='✓ আবার';
@@ -19338,6 +19339,8 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v213',d:'২০২৬-১২-০৩',t:['হাজিরা: ভর্তির মাসের আগের দিন/মাসে ছাত্র তালিকায় আসে না, "সবাই উপস্থিত" তাকে ধরে না']},
+{v:'v212',d:'২০২৬-১২-০৩',t:['পরীক্ষার সিলেবাস এখন অগ্রগতি থেকে সম্পূর্ণ আলাদা — নিজস্ব বিষয় ও ইচ্ছামতো টপিক','মুছার বোতাম: অধ্যায়, বিষয়, টপিক','একসাথে অনেক বিষয় বাছা যায়']},
 {v:'v211',d:'📚 সিলেবাস — পরীক্ষা ট্যাবেই বিষয়-অধ্যায় যোগ, বিষয়ের তালিকা',t:['পরীক্ষা ট্যাবে সরাসরি বিষয় আর অধ্যায় (একসাথে অনেকও) যোগ করা যায় — অধ্যায় ওই পরীক্ষায় আগে থেকেই বাছা থাকে','বিষয় বাছাইয়ের তালিকা: বাংলা, বাংলা ১ম/২য়, ইংরেজি, ইংরেজি ১ম/২য়, গণিত, বিজ্ঞান']},
 {v:'v210',d:'📚 নতুন — সিলেবাস ও পড়ার অগ্রগতি',t:['হোমে নতুন "সিলেবাস" কার্ড — অগ্রগতি, শিক্ষক, পরীক্ষা: তিনটি ট্যাব','শ্রেণি → বিষয় → অধ্যায়; অধ্যায়ে বাকি → চলছে → শেষ চিহ্ন, ক্লাস সংখ্যা আর কোন পরীক্ষায় আসবে তা লেখা যায়','সাপ্তাহিক, ক্লাস টেস্ট, মাসিক, মক টেস্ট, মডেল টেস্ট, অর্ধবার্ষিক, বার্ষিক — পরীক্ষাভিত্তিক সিলেবাস ও বাকি অধ্যায়ের সতর্কতা','শিক্ষকভিত্তিক পিছিয়ে থাকার হিসাব (মাসিক পরিকল্পনা থেকে)','সিলেবাস ও শিক্ষক রিপোর্ট এক পাতায় PDF (সাদা-কালো) ও ছবি (রঙিন), Noto Sans Bengali ফন্টে']},
 {v:'v209',d:'💵 হিসাব — হাতে নগদ আর মাস বন্ধ (লক)',t:['হাতে নগদ: শুরুর টাকা লিখলে প্রতি মাসের শুরু-শেষ নগদ নিজে হিসাব হয়, পরের মাসে জমা যায়','মাস বন্ধ করলে ওই মাসের আয়, খরচ, বেতন বদলানো বা যোগ করা যায় না — আবার খোলা যায়','বন্ধ করার পর ফি খাতায় বদল হলে সতর্কতা দেখায়']},
@@ -20065,8 +20068,9 @@ function hsSlip(tid){const t=tcs().find(x=>x.id===tid);if(!t)return;const m=V.H.
 const SYX=[['w','সাপ্তাহিক পরীক্ষা'],['ct','ক্লাস টেস্ট'],['m','মাসিক পরীক্ষা'],['mk','মক টেস্ট'],['mt','মডেল টেস্ট'],['h','অর্ধবার্ষিক পরীক্ষা'],['y','বার্ষিক পরীক্ষা']],SYN=Object.fromEntries(SYX);
 const SYS=['বাংলা','বাংলা ১ম','বাংলা ২য়','ইংরেজি','ইংরেজি ১ম','ইংরেজি ২য়','গণিত','বিজ্ঞান'];
 V.Y={t:'p',c:'',s:'',x:'m'};VW.Y='#smY';
-const syF=()=>{const f=SM.syl&&typeof SM.syl==='object'&&!Array.isArray(SM.syl)?SM.syl:(SM.syl={});if(!f.cl||typeof f.cl!=='object'||Array.isArray(f.cl))f.cl={};if(!f.dt||typeof f.dt!=='object'||Array.isArray(f.dt))f.dt={};
- Object.keys(f.cl).forEach(c=>{if(!Array.isArray(f.cl[c]))f.cl[c]=[];f.cl[c].forEach(a=>{if(!Array.isArray(a.ch))a.ch=[];a.ch.forEach(h=>{if(!Array.isArray(h.e))h.e=[]})})});return f};
+const syF=()=>{const f=SM.syl&&typeof SM.syl==='object'&&!Array.isArray(SM.syl)?SM.syl:(SM.syl={});if(!f.cl||typeof f.cl!=='object'||Array.isArray(f.cl))f.cl={};if(!f.dt||typeof f.dt!=='object'||Array.isArray(f.dt))f.dt={};if(!f.ex||typeof f.ex!=='object'||Array.isArray(f.ex))f.ex={};
+ Object.keys(f.cl).forEach(c=>{if(!Array.isArray(f.cl[c]))f.cl[c]=[];f.cl[c].forEach(a=>{if(!Array.isArray(a.ch))a.ch=[]})});
+ Object.keys(f.ex).forEach(k=>{if(!Array.isArray(f.ex[k]))f.ex[k]=[];f.ex[k].forEach(a=>{if(!Array.isArray(a.tp))a.tp=[]})});return f};
 const syCls=()=>{const o=new Set(clsList().map(x=>x[0]));Object.keys(syF().cl).forEach(c=>o.add(c));return [...o].sort(cmpC)};
 const syCur=()=>{const l=syCls(),v=V.Y;if(!l.includes(v.c))v.c=l[0]||'';const L=syF().cl[v.c]||[];if(!L.find(a=>a.i===v.s))v.s=L[0]?L[0].i:'';return L};
 const syA=()=>(syF().cl[V.Y.c]||[]).find(a=>a.i===V.Y.s);
@@ -20088,8 +20092,8 @@ function syVP(){const L=syCur(),v=V.Y,a=syA();let h=syChips();
  if(!a)return h+syEmpty('📖','এই শ্রেণিতে এখনো কোনো বিষয় নেই','বিষয় যোগ করে শিক্ষক বেছে নাও, তারপর অধ্যায় লেখো।','<button class="btn p" data-a="sya">＋ বিষয় যোগ করো</button>');
  const n=a.ch.length,d=a.ch.filter(x=>x.s===2).length,w=a.ch.filter(x=>x.s===1).length,p=syPc(a),tn=syTn(a);
  h+=`<div class="hs-c"><div style="display:flex;align-items:center;gap:14px;padding:14px"><div class="sy-ring" style="background:conic-gradient(#16a34a ${p}%,var(--line) 0)"><b>${bn(p)}%</b></div><div style="min-width:0"><b style="font-size:16px;display:block">শ্রেণি ${E(bn(v.c))} — ${E(a.n)}</b><small style="display:block;color:var(--mut);margin-top:2px">👨‍🏫 ${tn?E(tn):'শিক্ষক ঠিক করা নেই'}</small><small style="display:block;color:var(--mut);margin-top:2px">${n?bn(n)+'টির মধ্যে <b>'+bn(d)+'টি শেষ</b>'+(n-d?', বাকি '+bn(n-d)+'টি':' 🎉'):'এখনো অধ্যায় নেই'}</small></div></div>${syPlanBox(a)}${n?`<div class="hs-bar" style="margin:2px 14px 12px"><i style="width:${d/n*100}%;background:#16a34a"></i><i style="width:${w/n*100}%;background:#f59e0b"></i></div>`:''}</div>`;
- h+=`<div class="hs-c">${n?a.ch.map((x,i)=>`<div class="sy-r${x.s===2?' d':''}"><span class="sy-n">${bn(i+1)}</span><div class="m" data-a="syed" data-b="${i}"><b>${E(x.n)}</b><small>🕒 ${bn(x.k||0)} ক্লাস ${x.e.length?x.e.map(e=>`<span class="sy-tg">${SYN[e]||''}</span>`).join(''):'<span class="sy-tg n">কোনো পরীক্ষায় নেই</span>'}<br>${x.s===2?'✓ শেষ'+(x.d?' — '+E(dLabel(x.d)):''):x.s===1?'চলছে':'এখনো শুরু হয়নি'}</small></div><button class="sy-s s${x.s}" data-a="syst" data-b="${i}">${['বাকি','চলছে','শেষ ✓'][x.s]}</button></div>`).join(''):'<div class="hs-e" style="border:0">এখনো অধ্যায় নেই — নিচের বোতাম দিয়ে যোগ করো</div>'}
- <div class="hs-ac"><button class="btn" data-a="syha">＋ অধ্যায়</button><button class="btn" data-a="syhb">📝 একসাথে অনেক</button><button class="btn" data-a="syi">⚙ বিষয়</button></div></div>`;
+ h+=`<div class="hs-c">${n?a.ch.map((x,i)=>`<div class="sy-r${x.s===2?' d':''}"><span class="sy-n">${bn(i+1)}</span><div class="m" data-a="syed" data-b="${i}"><b>${E(x.n)}</b><small>🕒 ${bn(x.k||0)} ক্লাস<br>${x.s===2?'✓ শেষ'+(x.d?' — '+E(dLabel(x.d)):''):x.s===1?'চলছে':'এখনো শুরু হয়নি'}</small></div><button class="sy-s s${x.s}" data-a="syst" data-b="${i}">${['বাকি','চলছে','শেষ ✓'][x.s]}</button><button class="sy-s" data-a="sydc" data-b="${i}" title="মুছো" style="margin-left:6px;color:#dc2626">🗑</button></div>`).join(''):'<div class="hs-e" style="border:0">এখনো অধ্যায় নেই — নিচের বোতাম দিয়ে যোগ করো</div>'}
+ <div class="hs-ac"><button class="btn" data-a="syha">＋ অধ্যায়</button><button class="btn" data-a="syhb">📝 একসাথে অনেক</button><button class="btn" data-a="syi">⚙ বিষয়</button><button class="btn" data-a="sydel" style="color:#dc2626">🗑 বিষয় মুছো</button></div></div>`;
  return h}
 function syVT(){const F=syF(),by={};Object.keys(F.cl).forEach(c=>F.cl[c].forEach(a=>{const k=a.t&&tcs().some(t=>t.id===a.t)?a.t:'';(by[k]=by[k]||[]).push({c,a,p:syPlan(a)})}));
  const ks=Object.keys(by);if(!ks.length)return syEmpty('👨‍🏫','এখনো কোনো বিষয় নেই','অগ্রগতি ট্যাবে বিষয় যোগ করে শিক্ষক বেছে নিলে এখানে সবার হিসাব আসবে।');
@@ -20098,14 +20102,12 @@ function syVT(){const F=syF(),by={};Object.keys(F.cl).forEach(c=>F.cl[c].forEach
  return `<div class="sm-tl"><div><b>${bn(ks.filter(k=>k).length)}</b><small>শিক্ষক</small></div><div><b style="color:${beh?'#dc2626':'#16a34a'}">${bn(beh)}</b><small>পিছিয়ে বিষয়</small></div><div><b>${bn(tl)}</b><small>মোট পিছনের অধ্যায়</small></div></div>`+
  ks.map(k=>{const t=k&&tcs().find(x=>x.id===k),l=lg(k);return `<div class="hs-c"><div class="hs-h"><b>👨‍🏫 ${t?E(t.n):'শিক্ষক ঠিক করা নেই'}</b>${l?`<span class="sy-bd r">মোট পিছিয়ে ${bn(l)}টি</span>`:`<span class="sy-bd g">সব ঠিক</span>`}</div>${by[k].map(x=>`<div class="sy-sr" data-a="sygo" data-c="${E(x.c)}" data-id="${x.a.i}"><div class="m"><b>শ্রেণি ${E(bn(x.c))} · ${E(x.a.n)}</b><small>${bn(x.p.dn)}/${bn(x.a.ch.length)} শেষ${x.p.exp!==null?' · পরিকল্পনা '+bn(x.p.exp):''}</small></div><div class="sy-pb"><i style="width:${syPc(x.a)}%"></i></div>${syBd(x.p)}</div>`).join('')}</div>`}).join('')+
  `<button class="btn p" data-a="syrp" data-v="t" style="width:100%">🖨 শিক্ষকভিত্তিক রিপোর্ট (PDF/ছবি)</button>`}
-function syVE(){const v=V.Y,L=syCur(),dt=syF().dt[v.c+'|'+v.x]||'';let h=syChips();
+function syVE(){const v=V.Y;syCur();const F=syF(),k=v.c+'|'+v.x,L=F.ex[k]||[],dt=F.dt[k]||'';let h=syChips();
  h+=`<div class="sm-chs sy-wr" style="padding-top:0">${SYX.map(e=>`<button class="sm-ch ${e[0]===v.x?'on':''}" data-a="syx" data-id="${e[0]}">${e[1]}</button>`).join('')}</div>`;
- if(!L.length)return h+syEmpty('📖','এই শ্রেণিতে এখনো কোনো বিষয় নেই','এখানেই বিষয় আর অধ্যায় যোগ করে পরীক্ষার সিলেবাস বানাতে পারো।','<button class="btn p" data-a="sya">＋ বিষয় যোগ করো</button>');
- const all=L.map(a=>({a,l:a.ch.filter(x=>x.e.includes(v.x))})),tot=all.reduce((t,x)=>t+x.l.length,0),rem=all.reduce((t,x)=>t+x.l.filter(c=>c.s!==2).length,0),dd=dt?-syDays(dt):null,near=rem>0&&dd!==null&&dd>=0&&dd<=30;
- h+=`<div class="hs-c"><div style="display:flex;align-items:center;gap:14px;padding:14px"><div class="sy-ring" style="background:conic-gradient(${near?'#dc2626':'#16a34a'} ${tot?Math.round((tot-rem)/tot*100):0}%,var(--line) 0)"><b style="font-size:14px">${bn(tot-rem)}/${bn(tot)}</b></div><div style="min-width:0;flex:1"><b style="font-size:16px;display:block">${SYN[v.x]} — শ্রেণি ${E(bn(v.c))}</b><small style="display:block;color:var(--mut);margin-top:2px">${dt?'📅 '+E(dLabel(dt))+' · '+(dd>0?'<b>'+bn(dd)+' দিন পরে</b>':dd===0?'<b>আজ</b>':'পরীক্ষা হয়ে গেছে'):'📅 তারিখ দেওয়া হয়নি'}</small><small style="display:block;color:var(--mut);margin-top:2px">${tot?bn(tot)+'টি অধ্যায় আসবে, পড়ানো হয়েছে '+bn(tot-rem)+'টি':'কোনো অধ্যায় যোগ হয়নি'}</small></div><button class="btn" data-a="syd" style="flex:none;padding:8px 12px;font-size:13px">📅 তারিখ</button></div>
- ${!tot?`<div class="sy-pl n">ℹ️ <span>এই পরীক্ষায় কোন অধ্যায় আসবে তা নিচের অধ্যায়ে চেপে বেছে নাও</span></div>`:rem?`<div class="sy-pl ${near?'r':'y'}">${near?'🔴':'⏳'} <span><b>${bn(rem)}টি অধ্যায় এখনো বাকি</b>${dd!==null&&dd>=0?' — পরীক্ষার '+bn(dd)+' দিন আগে':''}</span></div>`:`<div class="sy-pl g">🟢 <span><b>সব অধ্যায় পড়ানো হয়ে গেছে</b></span></div>`}</div>`;
- h+=all.map(x=>{const r=x.l.filter(c=>c.s!==2).length;return `<div class="hs-c"><div class="hs-h" style="padding-bottom:2px"><b>${E(x.a.n)}${syTn(x.a)?` <small style="color:var(--mut);font-weight:400">· ${E(syTn(x.a))}</small>`:''}</b>${x.l.length?(r?`<span class="sy-bd r">${bn(r)}টি বাকি</span>`:`<span class="sy-bd g">সব শেষ</span>`):''}</div><div style="padding:0 14px 8px;font-size:12px;color:var(--mut)">${x.l.length?bn(x.l.length)+'টি অধ্যায়':'এই পরীক্ষায় কোনো অধ্যায় নেই'}</div>${x.a.ch.length?`<div class="sy-cc">${x.a.ch.map(c=>`<button class="sy-cp s${c.s}${c.e.includes(v.x)?'':' off'}" data-a="syq" data-id="${x.a.i}" data-b="${c.i}"><i></i><span>${E(c.n)}</span></button>`).join('')}</div>`:'<div class="hs-e">এই বিষয়ে এখনো অধ্যায় নেই</div>'}<div class="hs-ac" style="padding-top:${x.a.ch.length?'0':'10px'};border-top:${x.a.ch.length?'0':'1px solid var(--line)'}"><button class="btn" data-a="syeh" data-id="${x.a.i}">＋ অধ্যায়</button><button class="btn" data-a="syeb" data-id="${x.a.i}">📝 একসাথে অনেক</button></div></div>`}).join('')+`<button class="btn" data-a="sya" style="width:100%;margin-bottom:12px">＋ বিষয় যোগ করো</button>`;
- h+=`<div class="hs-lg" style="padding:0 2px 10px"><span><u style="background:#16a34a"></u>শেষ</span><span><u style="background:#f59e0b"></u>চলছে</span><span><u style="background:#dc2626"></u>বাকি</span><span>ঝাপসা = এই পরীক্ষায় নেই (চাপলে যোগ হবে)</span></div>
+ const tot=L.reduce((t,a)=>t+a.tp.length,0),dd=dt?-syDays(dt):null;
+ h+=`<div class="hs-c"><div style="display:flex;align-items:center;gap:14px;padding:14px"><div class="sy-ring" style="background:conic-gradient(#0f766e 100%,var(--line) 0)"><b style="font-size:16px">${bn(L.length)}</b></div><div style="min-width:0;flex:1"><b style="font-size:16px;display:block">${SYN[v.x]} — শ্রেণি ${E(bn(v.c))}</b><small style="display:block;color:var(--mut);margin-top:2px">${dt?'📅 '+E(dLabel(dt))+' · '+(dd>0?'<b>'+bn(dd)+' দিন পরে</b>':dd===0?'<b>আজ</b>':'পরীক্ষা হয়ে গেছে'):'📅 তারিখ দেওয়া হয়নি'}</small><small style="display:block;color:var(--mut);margin-top:2px">${bn(L.length)}টি বিষয় · ${bn(tot)}টি টপিক</small></div><button class="btn" data-a="syd" style="flex:none;padding:8px 12px;font-size:13px">📅 তারিখ</button></div></div>`;
+ if(!L.length)return h+syEmpty('📝','এই পরীক্ষার সিলেবাস এখনো খালি','এখানের সিলেবাস অগ্রগতি থেকে সম্পূর্ণ আলাদা। বিষয় যোগ করে নিজের ইচ্ছামতো টপিক লেখো।','<button class="btn p" data-a="sxa">＋ বিষয় যোগ করো</button>');
+ h+=L.map(a=>`<div class="hs-c"><div class="hs-h"><b>${E(a.n)}</b><span style="display:flex;gap:8px;align-items:center"><small style="color:var(--mut)">${bn(a.tp.length)}টি টপিক</small><button class="btn" data-a="sexd" data-id="${a.i}" style="padding:4px 10px;color:#dc2626" title="বিষয় মুছো">🗑</button></span></div>${a.tp.length?a.tp.map((t,i)=>`<div class="sy-r"><span class="sy-n">${bn(i+1)}</span><div class="m" data-a="sted" data-id="${a.i}" data-b="${t.i}"><b>${E(t.n)}</b></div><button class="sy-s" data-a="stx" data-id="${a.i}" data-b="${t.i}" title="মুছো" style="color:#dc2626">🗑</button></div>`).join(''):'<div class="hs-e">এখনো টপিক নেই</div>'}<div class="hs-ac"><button class="btn" data-a="sta" data-id="${a.i}">＋ টপিক</button><button class="btn" data-a="stb" data-id="${a.i}">📝 একসাথে অনেক</button></div></div>`).join('')+`<button class="btn" data-a="sxa" style="width:100%;margin-bottom:12px">＋ বিষয় যোগ করো</button>
  <div class="sm-two"><button class="btn" data-a="sysh">📤 WhatsApp-এ পাঠাও</button><button class="btn p" data-a="syrp" data-v="e">🖨 সিলেবাস (PDF/ছবি)</button></div>`;
  return h}
 /* ---- ফর্ম ---- */
@@ -20114,63 +20116,87 @@ function syCa(){sheet(`<h3>＋ শ্রেণি যোগ</h3><p class="sub">�
 function sySub(edit){const F=syF(),v=V.Y,a=edit?syA():null;if(edit&&!a)return;const used=new Set((F.cl[v.c]||[]).map(x=>x.n));
  const ts=tSort(tAct()).concat(a&&a.t&&!tAct().some(t=>t.id===a.t)?tcs().filter(t=>t.id===a.t):[]);
  sheet(`<h3>${a?'⚙ বিষয়ের তথ্য':'＋ নতুন বিষয়'} — শ্রেণি ${E(bn(v.c))}</h3>
- <div class="sm-f"><label>বিষয়ের নাম *</label><input id="sb_n" value="${E(a?a.n:'')}" placeholder="যেমন: গণিত" autocomplete="off">${a?'':`<div class="sm-chs sy-wr" id="sb_c" style="margin-top:8px;padding-bottom:0">${SYS.filter(x=>!used.has(x)).map(x=>`<button type="button" class="sm-ch" data-v="${E(x)}">${E(x)}</button>`).join('')}</div>`}</div>
+ <div class="sm-f"><label>${a?'বিষয়ের নাম *':'বিষয় (যতগুলো ইচ্ছা চেপে বাছো)'}</label>${a?`<input id="sb_n" value="${E(a.n)}" autocomplete="off">`:`<div class="sm-chs sy-wr" id="sb_c" style="padding-bottom:2px">${SYS.filter(x=>!used.has(x)).map(x=>`<button type="button" class="sm-ch" data-v="${E(x)}">${E(x)}</button>`).join('')}</div><input id="sb_n" placeholder="অন্য বিষয় লিখতে চাইলে (একাধিক হলে কমা দিয়ে)" autocomplete="off" style="margin-top:8px">`}</div>
  <div class="sm-f"><label>কোন শিক্ষক পড়ান</label><select id="sb_t"><option value="">— ঠিক করা নেই —</option>${ts.map(t=>`<option value="${t.id}" ${a&&a.t===t.id?'selected':''}>${E(t.n)}${t.s?' ('+E(t.s)+')':''}</option>`).join('')}</select></div>
  <div class="sm-g2"><div class="sm-f"><label>মাসে কয়টা অধ্যায় (পরিকল্পনা)</label><input id="sb_p" inputmode="numeric" value="${a&&a.pm?bn(a.pm):''}" placeholder="যেমন: ২" autocomplete="off"></div><div class="sm-f"><label>পড়ানো শুরুর তারিখ</label><input id="sb_d" type="date" value="${E(a?hsOkD(a.st):todayS())}"></div></div>
  <p class="sub" style="font-size:12px;margin:0 0 4px">পরিকল্পনা দিলে পিছিয়ে পড়লে লাল চিহ্ন আর শিক্ষক ট্যাবে সতর্কতা দেখাবে। না দিলেও চলবে।</p>
  <div class="sm-btns"><button class="btn" id="sb_x">বাতিল</button><button class="btn p" id="sb_ok">${a?'সেভ করো':'যোগ করো'}</button></div>${a?`<button class="btn" id="sb_del" style="width:100%;margin-top:8px;color:#dc2626">🗑 বিষয় মুছে ফেলো</button>`:''}`,box=>{
   const Q=q=>box.querySelector(q),pick=()=>{const n=Q('#sb_n').value.trim();if(!Q('#sb_t').value&&n){const t=tAct().find(x=>String(x.s||'').trim()===n);if(t)Q('#sb_t').value=t.id}};
-  Q('#sb_x').onclick=closeSheet;Q('#sb_n').oninput=pick;
-  if(!a)Q('#sb_c').onclick=e=>{const b=e.target.closest('[data-v]');if(b){Q('#sb_n').value=b.dataset.v;pick()}};
-  Q('#sb_ok').onclick=()=>{const n=Q('#sb_n').value.trim();if(!n)return toast('বিষয়ের নাম লেখো');if((F.cl[v.c]||[]).some(x=>x.n===n&&(!a||x.i!==a.i)))return toast('এই নামে বিষয় আগেই আছে');
-   const o={n,t:Q('#sb_t').value,pm:hsAmt(Q('#sb_p').value),st:hsOkD(Q('#sb_d').value)};if(a)Object.assign(a,o);else{(F.cl[v.c]=F.cl[v.c]||[]).push(Object.assign({i:uid(),ch:[]},o));v.s=F.cl[v.c][F.cl[v.c].length-1].i}
-   smSave();closeSheet();rY();toast(a?'সেভ হয়েছে ✓':'বিষয় যোগ হয়েছে ✓')};
-  if(a)Q('#sb_del').onclick=()=>confirmBox(`<b>${E(a.n)}</b> আর এর ${bn(a.ch.length)}টি অধ্যায়ের সব হিসাব মুছবে?`,()=>{const sn=undoPrep();F.cl[v.c]=F.cl[v.c].filter(x=>x.i!==a.i);v.s='';smSave();closeSheet();rY();undoShow('বিষয় মুছে ফেলা হয়েছে',sn)},'মুছো');
-  if(!a)setTimeout(()=>Q('#sb_n').focus(),80)})}
-const syExChips=(id,set)=>`<div class="sm-chs sy-wr" id="${id}" style="padding-bottom:2px">${SYX.map(e=>`<button type="button" class="sm-ch ${set&&set.has(e[0])?'on':''}" data-v="${e[0]}">${e[1]}</button>`).join('')}</div>`;
-const syExGet=box=>[...box.querySelectorAll('.sm-ch.on[data-v]')].map(b=>b.dataset.v);
+  Q('#sb_x').onclick=closeSheet;if(a)Q('#sb_n').oninput=pick;
+  if(!a)Q('#sb_c').onclick=e=>{const b=e.target.closest('[data-v]');if(b)b.classList.toggle('on')};
+  Q('#sb_ok').onclick=()=>{const o={t:Q('#sb_t').value,pm:hsAmt(Q('#sb_p').value),st:hsOkD(Q('#sb_d').value)};
+   if(a){const n=Q('#sb_n').value.trim();if(!n)return toast('বিষয়ের নাম লেখো');if((F.cl[v.c]||[]).some(x=>x.n===n&&x.i!==a.i))return toast('এই নামে বিষয় আগেই আছে');Object.assign(a,o,{n});smSave();closeSheet();rY();return toast('সেভ হয়েছে ✓')}
+   const nm=[...box.querySelectorAll('#sb_c .sm-ch.on')].map(b=>b.dataset.v).concat(Q('#sb_n').value.split(/[,،\n]/).map(x=>x.trim())).filter(Boolean),seen=new Set(used),add=[];nm.forEach(n=>{if(!seen.has(n)){seen.add(n);add.push(n)}});
+   if(!add.length)return toast('অন্তত একটি নতুন বিষয় বাছো বা লেখো');
+   add.forEach(n=>{(F.cl[v.c]=F.cl[v.c]||[]).push(Object.assign({i:uid(),n,ch:[]},o))});v.s=F.cl[v.c][F.cl[v.c].length-1].i;
+   smSave();closeSheet();rY();toast(bn(add.length)+'টি বিষয় যোগ হয়েছে ✓')};
+  if(a)Q('#sb_del').onclick=()=>syDelSub(a);
+ })}
+function syDelSub(a){const F=syF(),v=V.Y;confirmBox(`<b>${E(a.n)}</b> আর এর ${bn(a.ch.length)}টি অধ্যায়ের সব হিসাব মুছবে?`,()=>{const sn=undoPrep();F.cl[v.c]=F.cl[v.c].filter(x=>x.i!==a.i);v.s='';smSave();closeSheet();rY();undoShow('বিষয় মুছে ফেলা হয়েছে',sn)},'মুছো')}
 function syChap(i,pre){const a=syA();if(!a)return;const x=i>=0?a.ch[i]:null;if(i>=0&&!x)return;
  sheet(`<h3>${x?'অধ্যায় বদলাও':'＋ নতুন অধ্যায়'} — ${E(a.n)}</h3>
  <div class="sm-f"><label>অধ্যায়ের নাম *</label><input id="sc_n" value="${E(x?x.n:'')}" placeholder="যেমন: বাস্তব সংখ্যা" autocomplete="off"></div>
  <div class="sm-f"><label>কয়টা ক্লাস লাগবে</label><input id="sc_k" inputmode="numeric" value="${bn(x?x.k||0:4)}" autocomplete="off"></div>
- <div class="sm-f"><label>কোন কোন পরীক্ষায় আসবে (চেপে বাছো)</label>${syExChips('sc_e',x?new Set(x.e):pre?new Set([pre]):null)}</div>
  <div class="sm-btns"><button class="btn" id="sc_x">বাতিল</button><button class="btn p" id="sc_ok">${x?'সেভ করো':'যোগ করো'}</button></div>${x?`<button class="btn" id="sc_del" style="width:100%;margin-top:8px;color:#dc2626">🗑 অধ্যায় মুছে ফেলো</button>`:''}`,box=>{
-  const Q=q=>box.querySelector(q);Q('#sc_x').onclick=closeSheet;box.querySelectorAll('#sc_e .sm-ch').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-  Q('#sc_ok').onclick=()=>{const n=Q('#sc_n').value.trim();if(!n)return toast('অধ্যায়ের নাম লেখো');const o={n,k:hsAmt(Q('#sc_k').value),e:syExGet(box)};if(x)Object.assign(x,o);else a.ch.push(Object.assign({i:uid(),s:0,d:''},o));smSave();closeSheet();rY();toast(x?'সেভ হয়েছে ✓':'অধ্যায় যোগ হয়েছে ✓')};
+  const Q=q=>box.querySelector(q);Q('#sc_x').onclick=closeSheet;
+  Q('#sc_ok').onclick=()=>{const n=Q('#sc_n').value.trim();if(!n)return toast('অধ্যায়ের নাম লেখো');const o={n,k:hsAmt(Q('#sc_k').value)};if(x)Object.assign(x,o);else a.ch.push(Object.assign({i:uid(),s:0,d:''},o));smSave();closeSheet();rY();toast(x?'সেভ হয়েছে ✓':'অধ্যায় যোগ হয়েছে ✓')};
   if(x)Q('#sc_del').onclick=()=>{const sn=undoPrep();a.ch.splice(i,1);smSave();closeSheet();rY();undoShow('অধ্যায় মুছে ফেলা হয়েছে',sn)};
   if(!x)setTimeout(()=>Q('#sc_n').focus(),80)})}
 function syBulk(pre){const a=syA();if(!a)return;
  sheet(`<h3>📝 একসাথে অনেক অধ্যায় — ${E(a.n)}</h3><p class="sub">প্রতি লাইনে একটি অধ্যায়। ক্লাস সংখ্যা দিতে চাইলে নামের পরে কমা দিয়ে লেখো। সংখ্যা না দিলে ৪ ক্লাস ধরা হবে।</p>
  <textarea id="sk_t" rows="8" placeholder="বাস্তব সংখ্যা, ৪&#10;সেট ও ফাংশন, ৫&#10;বীজগাণিতিক রাশি" style="width:100%;box-sizing:border-box;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;padding:12px;font:inherit;font-size:15px;line-height:1.7"></textarea>
- <div class="sm-f" style="margin-top:10px"><label>সবগুলো কোন পরীক্ষায় আসবে (ঐচ্ছিক)</label>${syExChips('sk_e',pre?new Set([pre]):null)}</div>
  <div class="sm-btns"><button class="btn" id="sk_x">বাতিল</button><button class="btn p" id="sk_ok">যোগ করো</button></div>`,box=>{
-  const Q=q=>box.querySelector(q);Q('#sk_x').onclick=closeSheet;box.querySelectorAll('#sk_e .sm-ch').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-  Q('#sk_ok').onclick=()=>{const ex=syExGet(box),have=new Set(a.ch.map(x=>x.n));let n=0;Q('#sk_t').value.split('\n').forEach(l=>{l=l.replace(/^\s*[\d০-৯]+\s*[.)।:\-]\s*/,'').trim();if(!l)return;let k=4;const m=l.match(/^(.*?)\s*[,|]\s*([০-৯\d]+)\s*$/);if(m){l=m[1].trim();k=hsAmt(m[2])||4}if(!l||have.has(l))return;have.add(l);a.ch.push({i:uid(),n:l,k,e:ex.slice(),s:0,d:''});n++});
+  const Q=q=>box.querySelector(q);Q('#sk_x').onclick=closeSheet;
+  Q('#sk_ok').onclick=()=>{const have=new Set(a.ch.map(x=>x.n));let n=0;Q('#sk_t').value.split('\n').forEach(l=>{l=l.replace(/^\s*[\d০-৯]+\s*[.)।:\-]\s*/,'').trim();if(!l)return;let k=4;const m=l.match(/^(.*?)\s*[,|]\s*([০-৯\d]+)\s*$/);if(m){l=m[1].trim();k=hsAmt(m[2])||4}if(!l||have.has(l))return;have.add(l);a.ch.push({i:uid(),n:l,k,s:0,d:''});n++});
    if(!n)return toast('নতুন কোনো অধ্যায় পাওয়া যায়নি');smSave();closeSheet();rY();toast(bn(n)+'টি অধ্যায় যোগ হয়েছে ✓')}})}
 function syDate(){const v=V.Y,k=v.c+'|'+v.x,F=syF(),cur=F.dt[k]||'';
- sheet(`<h3>📅 ${SYN[v.x]} — শ্রেণি ${E(bn(v.c))}</h3><p class="sub">পরীক্ষার তারিখ দিলে কতদিন বাকি আর কয়টা অধ্যায় বাকি তার সতর্কতা আসবে।</p><div class="sm-f"><label>পরীক্ষার তারিখ</label><input id="sd_d" type="date" value="${E(cur)}"></div><div class="sm-btns"><button class="btn" id="sd_x">বাতিল</button><button class="btn p" id="sd_ok">সেভ করো</button></div>${cur?`<button class="btn" id="sd_del" style="width:100%;margin-top:8px;color:#dc2626">তারিখ মুছে ফেলো</button>`:''}`,box=>{
+ sheet(`<h3>📅 ${SYN[v.x]} — শ্রেণি ${E(bn(v.c))}</h3><p class="sub">পরীক্ষার তারিখ দিলে কতদিন বাকি তা দেখাবে।</p><div class="sm-f"><label>পরীক্ষার তারিখ</label><input id="sd_d" type="date" value="${E(cur)}"></div><div class="sm-btns"><button class="btn" id="sd_x">বাতিল</button><button class="btn p" id="sd_ok">সেভ করো</button></div>${cur?`<button class="btn" id="sd_del" style="width:100%;margin-top:8px;color:#dc2626">তারিখ মুছে ফেলো</button>`:''}`,box=>{
   const Q=q=>box.querySelector(q);Q('#sd_x').onclick=closeSheet;
   Q('#sd_ok').onclick=()=>{const d=Q('#sd_d').value;if(!/^\d{4}-\d\d-\d\d$/.test(d))return toast('তারিখ বেছে নাও');F.dt[k]=d;smSave();closeSheet();rY();toast('তারিখ সেভ হয়েছে ✓')};
   if(cur)Q('#sd_del').onclick=()=>{delete F.dt[k];smSave();closeSheet();rY()}})}
 /* ---- শেয়ার ও রিপোর্ট ---- */
-function syText(c,x){const F=syF(),dt=F.dt[c+'|'+x]||'',L=[inst(),`📝 ${SYN[x]} — শ্রেণি ${bn(c)} সিলেবাস`];if(dt)L.push('📅 পরীক্ষা: '+dLabel(dt));(F.cl[c]||[]).forEach(a=>{const l=a.ch.filter(h=>h.e.includes(x));if(l.length){L.push('','📘 '+a.n);l.forEach((h,i)=>L.push(`${bn(i+1)}. ${h.n}`))}});return L.join('\n')}
+const syTa=(id,ph)=>`<textarea id="${id}" rows="8" placeholder="${ph}" style="width:100%;box-sizing:border-box;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;padding:12px;font:inherit;font-size:15px;line-height:1.7"></textarea>`;
+const syXk=()=>V.Y.c+'|'+V.Y.x,syXL=()=>syF().ex[syXk()]||[];
+function syExSub(){const F=syF(),v=V.Y,k=syXk(),used=new Set(syXL().map(x=>x.n));
+ sheet(`<h3>＋ বিষয় যোগ — ${E(SYN[v.x])}, শ্রেণি ${E(bn(v.c))}</h3><p class="sub">যতগুলো ইচ্ছা বিষয় চেপে বাছো। তালিকায় না থাকলে নিচে নিজে লেখো।</p>
+ <div class="sm-chs sy-wr" id="xb_c" style="padding-bottom:2px">${SYS.filter(x=>!used.has(x)).map(x=>`<button type="button" class="sm-ch" data-v="${E(x)}">${E(x)}</button>`).join('')}</div>
+ <div class="sm-f" style="margin-top:8px"><label>অন্য বিষয় (একাধিক হলে কমা দিয়ে)</label><input id="xb_n" autocomplete="off" placeholder="যেমন: ধর্ম, সমাজ"></div>
+ <div class="sm-btns"><button class="btn" id="xb_x">বাতিল</button><button class="btn p" id="xb_ok">যোগ করো</button></div>`,box=>{
+  const Q=q=>box.querySelector(q);Q('#xb_x').onclick=closeSheet;Q('#xb_c').onclick=e=>{const b=e.target.closest('[data-v]');if(b)b.classList.toggle('on')};
+  Q('#xb_ok').onclick=()=>{const nm=[...box.querySelectorAll('#xb_c .sm-ch.on')].map(b=>b.dataset.v).concat(Q('#xb_n').value.split(/[,،\n]/).map(x=>x.trim())).filter(Boolean),seen=new Set(used),add=[];nm.forEach(n=>{if(!seen.has(n)){seen.add(n);add.push(n)}});
+   if(!add.length)return toast('অন্তত একটি নতুন বিষয় বাছো বা লেখো');const L=F.ex[k]=F.ex[k]||[];add.forEach(n=>L.push({i:uid(),n,tp:[]}));smSave();closeSheet();rY();toast(bn(add.length)+'টি বিষয় যোগ হয়েছে ✓')}})}
+function syTop(sid,tid){const a=syXL().find(x=>x.i===sid);if(!a)return;const t=tid?a.tp.find(x=>x.i===tid):null;if(tid&&!t)return;
+ sheet(`<h3>${t?'টপিক বদলাও':'＋ নতুন টপিক'} — ${E(a.n)}</h3><div class="sm-f"><label>টপিক *</label><input id="tp_n" value="${E(t?t.n:'')}" placeholder="যা ইচ্ছা লেখো" autocomplete="off"></div><div class="sm-btns"><button class="btn" id="tp_x">বাতিল</button><button class="btn p" id="tp_ok">${t?'সেভ করো':'যোগ করো'}</button></div>${t?`<button class="btn" id="tp_del" style="width:100%;margin-top:8px;color:#dc2626">🗑 টপিক মুছে ফেলো</button>`:''}`,box=>{
+  const Q=q=>box.querySelector(q);Q('#tp_x').onclick=closeSheet;
+  Q('#tp_ok').onclick=()=>{const n=Q('#tp_n').value.trim();if(!n)return toast('টপিক লেখো');if(t)t.n=n;else a.tp.push({i:uid(),n});smSave();closeSheet();rY();toast(t?'সেভ হয়েছে ✓':'টপিক যোগ হয়েছে ✓')};
+  if(t)Q('#tp_del').onclick=()=>{const sn=undoPrep();a.tp=a.tp.filter(x=>x.i!==t.i);smSave();closeSheet();rY();undoShow('টপিক মুছে ফেলা হয়েছে',sn)};
+  setTimeout(()=>Q('#tp_n').focus(),80)})}
+function syTopBulk(sid){const a=syXL().find(x=>x.i===sid);if(!a)return;
+ sheet(`<h3>📝 একসাথে অনেক টপিক — ${E(a.n)}</h3><p class="sub">প্রতি লাইনে একটি টপিক। যা ইচ্ছা লিখতে পারো।</p>${syTa('tb_t','যেমন:&#10;পৃষ্ঠা ১২–২০&#10;সন্ধি ও সমাস&#10;অনুচ্ছেদ রচনা')}<div class="sm-btns"><button class="btn" id="tb_x">বাতিল</button><button class="btn p" id="tb_ok">যোগ করো</button></div>`,box=>{
+  const Q=q=>box.querySelector(q);Q('#tb_x').onclick=closeSheet;
+  Q('#tb_ok').onclick=()=>{const have=new Set(a.tp.map(x=>x.n));let n=0;Q('#tb_t').value.split('\n').forEach(l=>{l=l.replace(/^\s*[\d০-৯]+\s*[.)।:\-]\s*/,'').trim();if(!l||have.has(l))return;have.add(l);a.tp.push({i:uid(),n:l});n++});
+   if(!n)return toast('নতুন কোনো টপিক পাওয়া যায়নি');smSave();closeSheet();rY();toast(bn(n)+'টি টপিক যোগ হয়েছে ✓')};setTimeout(()=>Q('#tb_t').focus(),80)})}
+function syText(c,x){const F=syF(),k=c+'|'+x,dt=F.dt[k]||'',L=[inst(),`📝 ${SYN[x]} — শ্রেণি ${bn(c)} সিলেবাস`];if(dt)L.push('📅 পরীক্ষা: '+dLabel(dt));(F.ex[k]||[]).forEach(a=>{if(a.tp.length){L.push('','📘 '+a.n);a.tp.forEach((h,i)=>L.push(`${bn(i+1)}. ${h.n}`))}});return L.join('\n')}
 const syWrap=h=>`<div style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">${h}<div style="text-align:center;font-size:11px;color:#94a3b8;margin-top:12px">${E(dLabel(todayS()))}</div></div>`;
 const syCols=bl=>{const tot=bl.reduce((t,b)=>t+b.n,0),nc=tot<=24?1:tot<=50?2:3,cols=Array.from({length:nc},()=>({h:'',n:0}));bl.forEach(b=>{const c=cols.reduce((m,x)=>x.n<m.n?x:m,cols[0]);c.h+=b.h;c.n+=b.n});return `<div style="display:flex;gap:20px;align-items:flex-start">${cols.map(c=>`<div style="flex:1;min-width:0">${c.h}</div>`).join('')}</div>`};
-function syPgE(c,x){const F=syF(),bl=[];(F.cl[c]||[]).forEach(a=>{const l=a.ch.filter(h=>h.e.includes(x));if(!l.length)return;bl.push({n:l.length+2,h:`<div style="margin-bottom:14px"><div style="font-weight:700;font-size:15.5px;color:#0f766e;border-bottom:1.5px solid #0f766e;padding-bottom:2px;margin-bottom:4px">${E(a.n)}${syTn(a)?` <span style="font-weight:400;font-size:12px;color:#64748b">· ${E(syTn(a))}</span>`:''}</div><div style="font-size:14px;line-height:1.75">${l.map((h,i)=>`<div style="display:flex;gap:6px"><span style="flex:none;width:24px">${bn(i+1)}.</span><span style="min-width:0">${E(h.n)}</span></div>`).join('')}</div></div>`})});
- if(!bl.length)return null;const dt=F.dt[c+'|'+x];return [syWrap(imgHead(SYN[x]+' — শ্রেণি '+E(bn(c))+' সিলেবাস',dt?'পরীক্ষার তারিখ: '+E(dLabel(dt)):'')+syCols(bl))]}
+function syPgE(c,x){const F=syF(),k=c+'|'+x,bl=[];(F.ex[k]||[]).forEach(a=>{const l=a.tp;if(!l.length)return;bl.push({n:l.length+2,h:`<div style="margin-bottom:14px"><div style="font-weight:700;font-size:15.5px;color:#0f766e;border-bottom:1.5px solid #0f766e;padding-bottom:2px;margin-bottom:4px">${E(a.n)}</div><div style="font-size:14px;line-height:1.75">${l.map((h,i)=>`<div style="display:flex;gap:6px"><span style="flex:none;width:24px">${bn(i+1)}.</span><span style="min-width:0">${E(h.n)}</span></div>`).join('')}</div></div>`})});
+ if(!bl.length)return null;const dt=F.dt[k];return [syWrap(imgHead(SYN[x]+' — শ্রেণি '+E(bn(c))+' সিলেবাস',dt?'পরীক্ষার তারিখ: '+E(dLabel(dt)):'')+syCols(bl))]}
 function syPgT(){const F=syF(),by={};Object.keys(F.cl).forEach(c=>F.cl[c].forEach(a=>{const k=a.t&&tcs().some(t=>t.id===a.t)?a.t:'';(by[k]=by[k]||[]).push({c,a,p:syPlan(a)})}));const ks=Object.keys(by);if(!ks.length)return null;
  const lg=k=>by[k].reduce((t,x)=>t+Math.max(0,x.p.lag),0);ks.sort((x,y)=>lg(y)-lg(x));
  const bl=ks.map(k=>{const t=k&&tcs().find(x=>x.id===k),l=lg(k);return {n:by[k].length+2,h:`<div style="margin-bottom:14px"><div style="font-weight:700;font-size:15.5px;color:#0f766e;border-bottom:1.5px solid #0f766e;padding-bottom:2px;margin-bottom:4px">${t?E(t.n):'শিক্ষক ঠিক করা নেই'}${l?` <span style="font-weight:600;font-size:12.5px;color:#dc2626">· মোট পিছিয়ে ${bn(l)}টি</span>`:''}</div>${by[k].map(x=>`<div style="font-size:13.5px;line-height:1.75">শ্রেণি ${E(bn(x.c))} · ${E(x.a.n)} — ${bn(x.p.dn)}/${bn(x.a.ch.length)} শেষ${x.p.exp!==null?(x.p.lag>0?' <b style="color:#dc2626">(পিছিয়ে '+bn(x.p.lag)+'টি)</b>':x.p.lag<0?' (এগিয়ে '+bn(-x.p.lag)+'টি)':' (ঠিক আছে)'):''}</div>`).join('')}</div>`}});
  return [syWrap(imgHead('শিক্ষকভিত্তিক সিলেবাস অগ্রগতি',E(dLabel(todayS())))+syCols(bl))]}
-function syRpt(kind){const v=V.Y,pg=kind==='e'?syPgE(v.c,v.x):syPgT();if(!pg)return toast(kind==='e'?'এই পরীক্ষায় কোনো অধ্যায় যোগ হয়নি':'রিপোর্টে কিছু নেই');const nm=kind==='e'?'syllabus-'+v.c+'-'+v.x:'syllabus-teachers';
+function syRpt(kind){const v=V.Y,pg=kind==='e'?syPgE(v.c,v.x):syPgT();if(!pg)return toast(kind==='e'?'এই পরীক্ষায় কোনো টপিক যোগ হয়নি':'রিপোর্টে কিছু নেই');const nm=kind==='e'?'syllabus-'+v.c+'-'+v.x:'syllabus-teachers';
  sheet(`<h3>🖨 রিপোর্ট</h3><p class="sub">${kind==='e'?E(SYN[v.x])+' — শ্রেণি '+E(bn(v.c))+' সিলেবাস':'শিক্ষকভিত্তিক অগ্রগতি'} · এক পাতায়</p><div class="sm-two" style="margin:0"><button class="btn p" id="syr_p">📄 PDF (সাদা-কালো)</button><button class="btn" id="syr_i">🖼 ছবি (রঙিন)</button></div><p class="sub" style="font-size:12px;margin:10px 0 0">PDF প্রিন্টের জন্য সাদা-কালো। PDF বানাতে ইন্টারনেট লাগে। ছবি WhatsApp-এ পাঠানো যায়।</p>`,box=>{
   box.querySelector('#syr_p').onclick=async()=>{closeSheet();toast('তৈরি হচ্ছে…');await hsFont();spPdf(pg.map(hsBW),nm)};box.querySelector('#syr_i').onclick=async()=>{closeSheet();toast('তৈরি হচ্ছে…');await hsFont();shotMany(pg,nm)}})}
 wire('#smYb',{
  syp:t=>{V.Y.t=t.dataset.v;rY();scrollTo(0,0)},syc:t=>{V.Y.c=t.dataset.id;V.Y.s='';rY()},syca:syCa,sys:t=>{V.Y.s=t.dataset.id;rY()},sya:()=>sySub(0),syi:()=>sySub(1),syx:t=>{V.Y.x=t.dataset.id;rY()},
  syst:t=>{const a=syA(),x=a&&a.ch[+t.dataset.b];if(!x)return;x.s=(x.s+1)%3;x.d=x.s===2?todayS():'';smSave();rY();toast(x.s===2?'✓ শেষ — তারিখ বসেছে':x.s===1?'চলছে চিহ্ন দেওয়া হলো':'বাকিতে ফেরানো হলো')},
- syed:t=>syChap(+t.dataset.b),syeh:t=>{V.Y.s=t.dataset.id;syChap(-1,V.Y.x)},syeb:t=>{V.Y.s=t.dataset.id;syBulk(V.Y.x)},syha:()=>syChap(-1),syhb:()=>syBulk(),syd:syDate,
- syq:t=>{const a=(syF().cl[V.Y.c]||[]).find(x=>x.i===t.dataset.id),c=a&&a.ch.find(x=>x.i===t.dataset.b);if(!c)return;const k=V.Y.x;c.e=c.e.includes(k)?c.e.filter(z=>z!==k):c.e.concat(k);smSave();rY()},
- sygo:t=>{V.Y.t='p';V.Y.c=t.dataset.c;V.Y.s=t.dataset.id;rY();scrollTo(0,0)},syrp:t=>syRpt(t.dataset.v),
+ syed:t=>syChap(+t.dataset.b),sxa:syExSub,sta:t=>syTop(t.dataset.id),stb:t=>syTopBulk(t.dataset.id),sted:t=>syTop(t.dataset.id,t.dataset.b),
+ stx:t=>{const a=syXL().find(x=>x.i===t.dataset.id);if(!a)return;const sn=undoPrep();a.tp=a.tp.filter(x=>x.i!==t.dataset.b);smSave();rY();undoShow('টপিক মুছে ফেলা হয়েছে',sn)},
+ sexd:t=>{const k=syXk(),a=syXL().find(x=>x.i===t.dataset.id);if(!a)return;confirmBox(`<b>${E(a.n)}</b> আর এর ${bn(a.tp.length)}টি টপিক এই পরীক্ষার সিলেবাস থেকে মুছবে? (অগ্রগতিতে কিছু বদলাবে না)`,()=>{const sn=undoPrep();syF().ex[k]=syXL().filter(x=>x.i!==a.i);smSave();rY();undoShow('বিষয় মুছে ফেলা হয়েছে',sn)},'মুছো')},
+ sydc:t=>{const a=syA(),x=a&&a.ch[+t.dataset.b];if(!x)return;confirmBox(`অধ্যায় <b>${E(x.n)}</b> মুছবে?`,()=>{const sn=undoPrep();a.ch.splice(+t.dataset.b,1);smSave();rY();undoShow('অধ্যায় মুছে ফেলা হয়েছে',sn)},'মুছো')},
+ sydel:()=>{const a=syA();if(a)syDelSub(a)},syha:()=>syChap(-1),syhb:()=>syBulk(),syd:syDate,
+  sygo:t=>{V.Y.t='p';V.Y.c=t.dataset.c;V.Y.s=t.dataset.id;rY();scrollTo(0,0)},syrp:t=>syRpt(t.dataset.v),
  sysh:()=>window.open('https://wa.me/?text='+encodeURIComponent(syText(V.Y.c,V.Y.x)),'_blank')});
 
 wire('#smHb',{
@@ -20194,8 +20220,8 @@ wire('#smAb',{
  hol:()=>holSheet(V.A.d),hol2:()=>holSheet(todayS()),work:()=>{SM.hol[V.A.d]=0;smSave();rA()},goday:t=>{V.sum=0;V.A.d=t.dataset.d;V.A.tab=0;rA();scrollTo(0,0)},
  dp:()=>{V.A.d=addD(V.A.d,-1);rA()},dn:()=>{if(V.A.d<todayS()){V.A.d=addD(V.A.d,1);rA()}},dd:t=>{V.A.d=t.dataset.d;rA()},
  pick:()=>{const i=$('#smdp');try{i.showPicker()}catch(e){i.click()}},
- allp:()=>{const sn=undoPrep();setDay(inClsAt(V.A.c,bq(V.A),V.A.d.slice(0,7)),'p');rA();undoShow('সবাই উপস্থিত ধরা হয়েছে — অনুপস্থিতদের বদলাও',sn)},
- rst:()=>{const sn=undoPrep();setDay(inClsAt(V.A.c,bq(V.A),V.A.d.slice(0,7)),null);rA();undoShow('এই দিনের হাজিরা মুছে ফেলা হয়েছে',sn)},
+ allp:()=>{const sn=undoPrep();setDay(inAtt(V.A.c,bq(V.A),V.A.d.slice(0,7)),'p');rA();undoShow('সবাই উপস্থিত ধরা হয়েছে — অনুপস্থিতদের বদলাও',sn)},
+ rst:()=>{const sn=undoPrep();setDay(inAtt(V.A.c,bq(V.A),V.A.d.slice(0,7)),null);rA();undoShow('এই দিনের হাজিরা মুছে ফেলা হয়েছে',sn)},
  mk:t=>{const s=SM.st.find(x=>x.id===t.dataset.id),d=V.A.d,k=t.dataset.k,cur=(SM.att[d]||{})[s.id];setDay([s],cur===k?null:k);rA()},
  absn:absSheet,dshare:()=>window.open('https://wa.me/?text='+encodeURIComponent(dayText()),'_blank'),
  mp:()=>{V.A.mo=addM(V.A.mo,-1);V.A.open=null;rA()},mn:()=>{if(V.A.mo<ymOf(new Date())){V.A.mo=addM(V.A.mo,1);V.A.open=null;rA()}},
