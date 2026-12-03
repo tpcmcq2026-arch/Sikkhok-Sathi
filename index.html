@@ -19324,6 +19324,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v206',d:'💼 হিসাব — রিপোর্ট PDF/ছবি, অগ্রিম-বোনাস, ছাড়, আদায়ের হার',t:['আয়-ব্যয়, প্রতিটি বিক্রির আইটেম আর শিক্ষকের বেতনের রিপোর্ট PDF ও ছবি করা যায়','শিক্ষককে অগ্রিম বা বোনাস দেওয়া যায় — অগ্রিম বেতন থেকে কাটা যায়, বোনাস পাওনায় যোগ হয়','আয়-ব্যয়ে ফি আদায়ের হার (%) আর ছাড়/মওকুফের তালিকা','ক্রেতা বাছার সময় "সব বাছো" বোতাম']},
 {v:'v205',d:'💼 হিসাব — শিট/পরীক্ষার খরচ ও লাভ ভাগ, বেতনের নিয়ম',t:['বিক্রি ট্যাবে প্রতিটি আইটেমে ফটোকপি ইত্যাদি খরচ লেখা যায় — খরচ নিজে খরচের তালিকায় জুড়ে যায়','"আয়ে যোগ করো" চাপলে তবেই বিক্রির টাকা আয়ে যায় (খরচ বাদে লাভ হিসাব দেখিয়ে)','শিট বানানো শিক্ষকের সাথে লাভের ভাগ (যেমন ৫০%) — তার ভাগ আলাদা পাওনা হিসেবে থাকে, দিলে চিহ্ন দেওয়া যায়','পরীক্ষার ফিতে ভাগ না রাখলে সবটাই সেন্টারের আয়','বেতন ট্যাবে প্রতি শিক্ষকের জন্য "উপস্থিতি অনুযায়ী / পূর্ণ বেতন" নিয়ম']},
 {v:'v204',d:'💼 হিসাব — আয়-ব্যয়, বিক্রি, ভর্তি, শিক্ষক বেতন',t:['হোমে নতুন "হিসাব" কার্ড — ভেতরে ৪টা ট্যাব: আয়-ব্যয়, বিক্রি, ভর্তি, বেতন','আয়-ব্যয়: ফি আদায় ফি খাতা থেকে নিজে আসে; আয় ও খরচ হাতেও লেখা যায়; মাসের লাভ/ক্ষতি, গত মাসের সাথে তুলনা, গত মাসের খরচ কপি, বছরের হিসাব, WhatsApp শেয়ার','বিক্রি / পরীক্ষার ফি: শিট বা ফির আইটেম বানিয়ে শিক্ষার্থী বেছে ক্রেতার তালিকা; কে টাকা দিয়েছে আর কার বাকি — টাকা নিজে আয়ে জুড়ে যায়','ভর্তি: শিক্ষার্থীর ভর্তির মাস থেকে নিজে তালিকা; এ মাস/গত মাস/এ বছর ফিল্টার, ভর্তি ফি','শিক্ষক বেতন: শিক্ষকের তথ্যে "মাসিক বেতন"; QR/হাজিরা থেকে অনুপস্থিত দিন গুনে (মাসিক ÷ ৩০) × দিন কেটে বেতন; ছুটির দিনে কাটা হয় না; বেতন দিলে খরচে জুড়ে যায়, সবার বাকি বেতন একসাথে দেওয়া, বেতনের হিসাব WhatsApp-এ পাঠানো']},
 {v:'v203',d:'ভাগফল ঐচ্ছিক, পাশাপাশি অঙ্ক',t:['ভাজক ) ভাজ্য ( ধরনে ভাগফল এখন ঐচ্ছিক — "ভাগফল দেখাও" টিক দিলে তবেই আসে','যোগ-বিয়োগ-গুণ-ভাগে নতুন "পাশাপাশি" ধরন: ৪ + ৪, ৫ × ৬, শেষে চাইলে = বা = ?']},
@@ -19766,18 +19767,20 @@ function hsMonth(m){const F=hsF(),fe=hsFeeInc(m),sale=[],ix=[];let inc=fe.t;
 function hsIc(it){const nb=it.b.filter(b=>b.s===2&&!b.j),nx=it.x.filter(x=>!x.u),N=nb.reduce((t,b)=>t+hsBA(b),0),C=nx.reduce((t,x)=>t+(+x.a||0),0),pf=N-C,sh=it.sh&&+it.sh.p>0?it.sh:null,mk=sh&&pf>0?Math.round(pf*(+sh.p)/100):0;return {nb,nx,N,C,pf,sh,mk,ce:N-mk}}
 const hsUnposted=()=>hsF().it.reduce((t,it)=>t+hsIc(it).N,0);
 const hsMakerDue=()=>hsF().it.reduce((t,it)=>t+it.t.filter(x=>x.m&&!x.mp).reduce((u,x)=>u+(+x.m||0),0),0);
+function hsRate(m){let bill=0,col=0,rem=0,n=0;actv().filter(x=>(x.s||'')<=m).forEach(x=>{const d=monthDue(x,m);if(d>0){bill+=d;col+=Math.min(d,paidOf(x,m));const r=remOf(x,m);if(r>0){rem+=r;n++}}});return {bill,col,rem,n,pct:bill?Math.round(col/bill*100):0}}
+function hsDisL(m){const list=[];let tot=0;SM.st.forEach(x=>{const a=((SM.fee[m]||{})[x.id]||{}).x||[];a.forEach(y=>{if(y.k==='dis'&&+y.a>0){list.push({s:x,a:+y.a,t:String(y.t||'').trim(),n:String(y.n||'').trim()});tot+=+y.a}})});list.sort((p,q)=>q.a-p.a);return {list,tot,n:new Set(list.map(y=>y.s.id)).size}}
 const hsSaleDue=()=>hsF().it.reduce((t,it)=>t+it.b.filter(b=>b.s===1).reduce((u,b)=>u+hsBA(b),0),0);
 function hsAdm(){const r={};Object.keys(SM.fee).forEach(m=>{const o=SM.fee[m]||{};Object.keys(o).forEach(id=>{((o[id]||{}).x||[]).forEach(x=>{if(x.k==='chg'&&x.t==='ভর্তি ফি')r[id]=(r[id]||0)+(+x.a||0)})})});return r}
 function hsSal(t,m){const D=SM.cfg.hsd==='m'?hsDays(m).length:30,sal=+t.m||0,ds=hsDays(m),T=todayS(),at=tat();let p=0,a=0,e=0,u=0;const cells=[];
  ds.forEach(d=>{const k=(at[d]||{})[t.id]||'',off=isOff(d);let c;
   if(d>T)c='f';else if(k==='p'||k==='l'){c='p';p++}else if(k==='e'){c=off?'o':'e';if(!off)e++}else if(k==='a'){c=off?'o':'a';if(!off)a++}else if(off)c='o';else{c='u';u++}
   cells.push(c)});
- const ab=a+(SM.cfg.hsl?e:0),rate=D?sal/D:0,full=!!t.hf,ded=full?0:Math.min(sal,Math.round(rate*ab)),earn=Math.max(0,sal-ded),paid=hsF().sp.filter(x=>x.t===t.id&&x.m===m).reduce((s,x)=>s+(+x.a||0),0);
- return {sal,D,rate,p,a,e,u,ab,full,ded,earn,paid,rem:Math.max(0,earn-paid),cells}}
+ const ab=a+(SM.cfg.hsl?e:0),rate=D?sal/D:0,full=!!t.hf,ded=full?0:Math.min(sal,Math.round(rate*ab)),sp=hsF().sp.filter(x=>x.t===t.id&&x.m===m),bon=sp.filter(x=>x.k==='b').reduce((s,x)=>s+(+x.a||0),0),adv=sp.filter(x=>x.k==='a').reduce((s,x)=>s+(+x.a||0),0),earn=Math.max(0,sal-ded)+bon,paid=sp.reduce((s,x)=>s+(+x.a||0),0);
+ return {sal,D,rate,p,a,e,u,ab,full,ded,bon,adv,earn,paid,rem:Math.max(0,earn-paid),cells}}
 const hsTag=(t,k)=>`<span class="hs-tg${k?' '+k:''}">${t}</span>`;
 function hsText(m){const r=hsMonth(m),by=hsExpBy(r),L=[`${inst()}`,`💼 আয়-ব্যয় — ${mLabel(m)}`,'',`✅ আয়: ${money(r.inc)}`];
  if(r.fe.t)L.push(` • ফি আদায়: ${money(r.fe.t)}`);r.sale.forEach(x=>L.push(` • ${x.it.n}: ${money(x.a)}`));r.mi.forEach(x=>L.push(` • ${x.n||hsCat(HI,x.c)[2]}: ${money(x.a)}`));
- L.push('',`❌ খরচ: ${money(r.ex)}`);by.forEach(x=>L.push(` • ${x[1]}: ${money(x[2])}`));L.push('',(r.pf<0?'📉 ক্ষতি: ':'📈 লাভ: ')+money(Math.abs(r.pf)));return L.join('\n')}
+ L.push('',`❌ খরচ: ${money(r.ex)}`);by.forEach(x=>L.push(` • ${x[1]}: ${money(x[2])}`));const R=hsRate(m),D=hsDisL(m);if(R.bill>0)L.push('',`📈 ফি আদায়ের হার: ${bn(R.pct)}% (পাওনা ${money(R.bill)}, আদায় ${money(R.col)})`);if(D.tot>0)L.push(`🎁 ছাড়/মওকুফ: ${money(D.tot)} (${bn(D.n)} জন)`);L.push('',(r.pf<0?'📉 ক্ষতি: ':'📈 লাভ: ')+money(Math.abs(r.pf)));return L.join('\n')}
 function hsExpBy(r){const by={};r.sp.forEach(x=>by.sal=(by.sal||0)+(+x.a||0));r.ix.forEach(y=>by.itm=(by.itm||0)+(+y.x.a||0));r.me.forEach(x=>by[x.c]=(by[x.c]||0)+(+x.a||0));return Object.keys(by).map(k=>[k,k==='sal'?'শিক্ষকের বেতন':k==='itm'?'শিট / পরীক্ষার খরচ':hsCat(HX,k)[2],by[k]]).sort((a,b)=>b[2]-a[2])}
 function rH(){const v=V.H,b=$('#smHb'),cur=ymOf(new Date());if(!b)return;if(v.m>cur)v.m=cur;
  const nav=v.t==='a'||v.t==='c'?`<div class="sm-dh"><div><b>${mLabel(v.m)}</b><small>${v.t==='a'?'আয়-ব্যয়ের হিসাব':'শিক্ষকের বেতন'}</small></div><div style="display:flex;gap:6px"><button class="sm-nv" data-a="hp">‹</button><button class="sm-nv" data-a="hn" ${v.m>=cur?'disabled':''}>›</button></div></div>`:'';
@@ -19788,7 +19791,7 @@ function hsA(){const v=V.H,m=v.m,cur=ymOf(new Date()),r=hsMonth(m),pm=hsMonth(ad
  let inc='';if(r.fe.t)inc+=row('💰','ফি / বেতন আদায়',hsTag('ফি খাতা'),bn(r.fe.n)+'টি রশিদ',r.fe.t,0,'hgf');
  r.sale.forEach(x=>inc+=row(x.it.ic,E(x.it.n),hsTag(x.it.ic==='📝'?'পরীক্ষা':'বিক্রি'),bn(x.n)+' জনের টাকা'+(x.t.m?' · উঠেছে '+money(x.t.g)+', '+E(x.t.n||'শিক্ষক')+'-এর ভাগ −'+money(x.t.m):''),x.a,0,'hgs',x.it.i));
  r.mi.forEach(x=>inc+=row(hsCat(HI,x.c)[1],E(x.n||hsCat(HI,x.c)[2]),hsTag('হাতে','m'),dLabel(x.d),+x.a,0,'hei',x.i));
- let ex='';r.sp.forEach(x=>{const t=tcs().find(y=>y.id===x.t);ex+=row('🧑‍🏫','শিক্ষকের বেতন',hsTag('বেতন'),E((t?t.n:'শিক্ষক')+' · '+mLabel(x.m)+(x.n?' · '+x.n:'')),+x.a,1,'hgc')});
+ let ex='';r.sp.forEach(x=>{const t=tcs().find(y=>y.id===x.t);ex+=row('🧑‍🏫','শিক্ষকের বেতন',hsTag(x.k==='a'?'অগ্রিম':x.k==='b'?'বোনাস':'বেতন',x.k?'m':''),E((t?t.n:'শিক্ষক')+' · '+mLabel(x.m)+(x.n?' · '+x.n:'')),+x.a,1,'hgc')});
  r.ix.forEach(y=>ex+=row(y.it.ic,E(y.it.n),hsTag('খরচ','m'),E(dLabel(y.x.d)+' · '+(y.x.n||'ফটোকপি / খরচ')),+y.x.a,1,'hgs',y.it.i));
  r.me.forEach(x=>ex+=row(hsCat(HX,x.c)[1],E(hsCat(HX,x.c)[2]),hsTag('হাতে','m'),E(dLabel(x.d)+(x.n?' · '+x.n:'')),+x.a,1,'hee',x.i));
  return `<div class="sm-hero" ${loss?'style="--hd:#7f1d1d;--ac:#dc2626;--acr:220,38,38"':''}><small>${loss?'এ মাসের ক্ষতি':'এ মাসের লাভ'}</small><div class="sm-big">${money(Math.abs(r.pf))}</div><div class="sm-hs"><span>আয় ${money(r.inc)}</span><span>খরচ ${money(r.ex)}</span>${pm.inc||pm.ex?`<span>গত মাসে ${pm.pf<0?'ক্ষতি':'লাভ'} ${money(Math.abs(pm.pf))}</span>`:''}</div></div>
@@ -19799,8 +19802,12 @@ function hsA(){const v=V.H,m=v.m,cur=ymOf(new Date()),r=hsMonth(m),pm=hsMonth(ad
  ${hsMakerDue()>0?`<div class="sm-warn" data-a="hgs">✍️<b>শিট-লেখককে ভাগ দেওয়া বাকি ${money(hsMakerDue())}</b>›</div>`:''}
  <div class="hs-c"><div class="hs-h"><b>আয়</b><span class="hs-g">${money(r.inc)}</span></div>${inc||'<div class="hs-e">এ মাসে এখনো কোনো আয় নেই</div>'}</div>
  <div class="hs-c"><div class="hs-h"><b>খরচ</b><span class="hs-n">${money(r.ex)}</span></div>${r.ex?`<div class="hs-bar">${by.map(x=>`<i style="width:${x[2]/r.ex*100}%;background:${HCOL[x[0]]||'#94a3b8'}"></i>`).join('')}</div><div class="hs-lg">${by.map(x=>`<span><u style="background:${HCOL[x[0]]||'#94a3b8'}"></u>${x[1]} ${money(x[2])}</span>`).join('')}</div>`:''}${ex||'<div class="hs-e">এ মাসে এখনো কোনো খরচ নেই</div>'}</div>
+ ${hsRC(m,cur)}
  <div class="sm-two"><button class="btn" data-a="hcp">📋 গত মাসের খরচ কপি</button><button class="btn" data-a="hyr">📅 বছরের হিসাব</button></div>
- <button class="btn" data-a="hsh" style="width:100%">📤 এ মাসের হিসাব শেয়ার (WhatsApp)</button>`}
+ <div class="sm-two"><button class="btn" data-a="hsh">📤 WhatsApp-এ পাঠাও</button><button class="btn" data-a="hrp" data-v="a">🖨 রিপোর্ট (PDF/ছবি)</button></div>`}
+function hsRC(m,cur){if(m>cur)return '';const R=hsRate(m),D=hsDisL(m);let h='';
+ if(R.bill>0)h+=`<div class="hs-c"><div class="hs-r" data-a="hgf"><i>📈</i><div><b>ফি আদায়ের হার</b><small>পাওনা ${money(R.bill)} · আদায় ${money(R.col)}${R.rem?' · বাকি '+money(R.rem)+' ('+bn(R.n)+' জন)':''}</small></div><em class="${R.pct>=80?'hs-g':R.pct>=50?'':'hs-n'}" style="${R.pct>=50&&R.pct<80?'color:#b45309':''}">${bn(R.pct)}%</em></div><div class="hs-bar" style="margin:0 14px 12px"><i style="width:${R.pct}%;background:${R.pct>=80?'#16a34a':R.pct>=50?'#f59e0b':'#dc2626'}"></i></div></div>`;
+ if(D.tot>0)h+=`<div class="hs-c"><div class="hs-r" data-a="hds"><i>🎁</i><div><b>ছাড় ও মওকুফ</b><small>${bn(D.n)} জন শিক্ষার্থী — চাপলে তালিকা</small></div><em style="color:#b45309">${money(D.tot)}</em></div></div>`;return h}
 function hsS(){const F=hsF(),v=V.H;let du=0,dn=0;F.it.forEach(it=>{it.b.forEach(b=>{if(b.s===1){du+=hsBA(b);dn++}})});const up=hsUnposted();
  const sg=n=>n>0?'':'−',mn=n=>sg(n)+money(Math.abs(n));
  const cards=F.it.map(it=>{const c=hsIc(it),pd=it.b.filter(b=>b.s===2),dd=it.b.filter(b=>b.s===1),open=v.it===it.i,tot=pd.reduce((t,b)=>t+hsBA(b),0),tg=it.ic==='📝'?'পরীক্ষা':'';
@@ -19809,7 +19816,7 @@ function hsS(){const F=hsF(),v=V.H;let du=0,dn=0;F.it.forEach(it=>{it.b.forEach(
   ${open?`<div style="padding:4px 14px 2px;border-top:1px solid var(--line)"><div class="hs-kv"><span>উঠেছে (আয়ে যোগ হয়নি)</span><b>${money(c.N)}</b><span>খরচ (ফটোকপি ইত্যাদি)</span><b class="hs-n">${c.C?'−':''}${money(c.C)}</b><span>লাভ</span><b>${mn(c.pf)}</b>${c.sh?`<span>${E(c.sh.n||'শিক্ষক')}-এর ভাগ (${bn(c.sh.p)}%)</span><b>${money(c.mk)}</b><span>সেন্টারের ভাগ</span><b>${mn(c.pf-c.mk)}</b>`:''}</div></div>`:''}
   ${open?it.x.map(x=>`<div class="hs-bu"><span>🧾 ${E(x.n||'ফটোকপি / খরচ')}<small>${E(dLabel(x.d))}${x.u?' · আয়ে হিসাব হয়েছে':''}</small></span><b class="hs-n">−${money(x.a)}</b><button class="x" data-a="hxe" data-id="${it.i}" data-b="${x.i}" aria-label="খরচ বদলাও">✎</button></div>`).join(''):''}
   ${open?it.t.map(t=>`<div class="hs-bu"><span>✅ ${E(dLabel(t.d))} — আয়ে ${money(t.a)}<small>উঠেছে ${money(t.g)} · খরচ ${money(t.c)}${t.m?' · '+E(t.n||'শিক্ষক')+'-এর ভাগ '+money(t.m)+(t.mp?' (দেওয়া হয়েছে)':' (বাকি)'):''}</small></span><button class="x" style="color:var(--mut)" data-a="htr" data-id="${it.i}" data-b="${t.i}" aria-label="বিস্তারিত">⋯</button></div>`).join(''):''}
-  ${open?`<div class="hs-ac"><button class="btn" data-a="hba" data-id="${it.i}">＋ ক্রেতা</button><button class="btn" data-a="hxa" data-id="${it.i}">＋ খরচ</button><button class="btn p" data-a="hpo" data-id="${it.i}">✓ আয়ে যোগ করো</button></div><div class="hs-ac" style="padding-top:0;border-top:0"><button class="btn" data-a="hie" data-id="${it.i}">✎ বদলাও</button><button class="btn" data-a="hish" data-id="${it.i}">📤 তালিকা</button></div>`:''}</div>`}).join('');
+  ${open?`<div class="hs-ac"><button class="btn" data-a="hba" data-id="${it.i}">＋ ক্রেতা</button><button class="btn" data-a="hxa" data-id="${it.i}">＋ খরচ</button><button class="btn p" data-a="hpo" data-id="${it.i}">✓ আয়ে যোগ করো</button></div><div class="hs-ac" style="padding-top:0;border-top:0"><button class="btn" data-a="hie" data-id="${it.i}">✎ বদলাও</button><button class="btn" data-a="hish" data-id="${it.i}">📤 তালিকা</button><button class="btn" data-a="hrp" data-v="s" data-id="${it.i}">🖨 রিপোর্ট</button></div>`:''}</div>`}).join('');
  return `<div class="sm-tl"><div><b>${bn(F.it.length)}</b><small>আইটেম</small></div><div><b style="color:${up?'#b45309':'#16a34a'}">${money(up)}</b><small>আয়ে যোগ বাকি</small></div><div><b style="color:${du?'#dc2626':'#16a34a'}">${money(du)}</b><small>মোট বাকি${dn?' ('+bn(dn)+' জন)':''}</small></div></div>`+
  (cards||`<div class="sm-emp"><i>🛒</i><b>শিট, বই বা পরীক্ষার ফি</b>আইটেম বানাও, ক্রেতা বাছো, খরচ লেখো। শেষে "আয়ে যোগ করো" চাপলে খরচ বাদে হিসাব হয়ে আয়ে যাবে।<br><button class="btn p" data-a="hia">＋ নতুন আইটেম</button></div>`)+(F.it.length?`<button class="sm-fab" data-a="hia"><i>+</i>আইটেম</button>`:'')}
 function hsB(){const v=V.H,cur=ymOf(new Date()),yr=cur.slice(0,4),am=hsAdm();let L=SM.st.filter(s=>s.s);
@@ -19828,7 +19835,8 @@ function hsC(){const v=V.H,m=v.m,T=tAct(),S=tSort(T).map(t=>({t,s:hsSal(t,m)}));
  return `<div class="sm-tl"><div><b>${bn(T.length)}</b><small>শিক্ষক</small></div><div><b>${money(ts)}</b><small>পাবেন</small></div><div><b style="color:${tr?'#dc2626':'#16a34a'}">${money(tr)}</b><small>বাকি</small></div></div>
  <div class="sm-sw on" data-a="hrl" style="cursor:pointer"><span>⚙️ নিয়ম: একদিনের বেতন = মাসিক ÷ ${D} · অনুপস্থিত দিনের টাকা কাটা<br><small>চাপ দিয়ে বদলাও</small></span></div>
  ${S.map(({t,s})=>hsTC(t,s,m)).join('')}
- ${tr>0&&m<=ymOf(new Date())?`<button class="btn p" data-a="hpa" style="width:100%;margin-top:4px">💸 সবার বাকি বেতন একসাথে দাও (${money(tr)})</button>`:''}`}
+ ${tr>0&&m<=ymOf(new Date())?`<button class="btn p" data-a="hpa" style="width:100%;margin-top:4px">💸 সবার বাকি বেতন একসাথে দাও (${money(tr)})</button>`:''}
+ <button class="btn" data-a="hrp" data-v="c" style="width:100%;margin-top:8px">🖨 বেতনের রিপোর্ট (PDF/ছবি)</button>`}
 function hsTC(t,s,m){const pays=hsF().sp.filter(x=>x.t===t.id&&x.m===m);
  const pill=!s.sal?`<span class="sm-pl" style="background:rgba(245,158,11,.16);color:#b45309">বেতন নেই</span>`:s.rem?`<span class="sm-pl" style="background:rgba(245,158,11,.16);color:#b45309">বাকি ${money(s.rem)}</span>`:`<span class="sm-pl" style="background:rgba(34,197,94,.14);color:#15803d">পরিশোধিত ✓</span>`;
  const head=`<div class="hs-th" data-a="hte" data-id="${t.id}">${pAv(t)}<div class="sm-nm"><b>${E(t.n)}</b><small>${E([t.d,t.s].filter(Boolean).join(' · ')||'শিক্ষক')}</small></div>${pill}</div>`;
@@ -19836,8 +19844,8 @@ function hsTC(t,s,m){const pays=hsF().sp.filter(x=>x.t===t.id&&x.m===m);
  return `<div class="sm-card">${head}<div class="sm-seg" style="margin:12px 0 0"><button type="button" data-a="hsm" data-id="${t.id}" data-v="0" class="${s.full?'':'on'}">উপস্থিতি অনুযায়ী</button><button type="button" data-a="hsm" data-id="${t.id}" data-v="1" class="${s.full?'on':''}">পূর্ণ বেতন</button></div><div class="hs-dots">${s.cells.map(c=>`<i class="${c}"></i>`).join('')}</div>
  <div class="hs-leg"><span><i class="p"></i>উপস্থিত ${bn(s.p)}</span><span><i class="a"></i>অনুপস্থিত ${bn(s.a)}</span>${s.e?`<span><i class="e"></i>ছুটি ${bn(s.e)}</span>`:''}</div>
  ${s.u?`<div class="hs-un">⚠️ ${bn(s.u)} দিনের হাজিরা লেখা নেই — না এলে অনুপস্থিত দিন, নইলে বেতন বেশি আসবে</div>`:''}
- <div class="hs-kv"><span>মাসিক বেতন</span><b>${money(s.sal)}</b><span>একদিনের বেতন (÷${bn(s.D)})</span><b>৳${hsR(s.rate)}</b>${s.ab&&!s.full?`<span>কাটা (${bn(s.ab)} দিন × ৳${hsR(s.rate)})</span><b style="color:#dc2626">−${money(s.ded)}</b>`:''}${s.full?`<span>নিয়ম</span><b>পূর্ণ বেতন (কাটা নেই)</b>`:''}<span>পাবেন</span><b>${money(s.earn)}</b><span>দেওয়া হয়েছে</span><b style="color:#16a34a">${money(s.paid)}</b><span>বাকি</span><b style="color:${s.rem?'#dc2626':'#16a34a'}">${money(s.rem)}</b></div>
- ${pays.map(x=>`<div class="hs-bu" style="padding:7px 0"><span>${E(dLabel(x.d))}${x.n?' · '+E(x.n):''}</span><b>${money(x.a)}</b><button class="x" data-a="hpx" data-id="${x.i}" aria-label="মুছো">🗑</button></div>`).join('')}
+ <div class="hs-kv"><span>মাসিক বেতন</span><b>${money(s.sal)}</b><span>একদিনের বেতন (÷${bn(s.D)})</span><b>৳${hsR(s.rate)}</b>${s.ab&&!s.full?`<span>কাটা (${bn(s.ab)} দিন × ৳${hsR(s.rate)})</span><b style="color:#dc2626">−${money(s.ded)}</b>`:''}${s.full?`<span>নিয়ম</span><b>পূর্ণ বেতন (কাটা নেই)</b>`:''}${s.bon?`<span>বোনাস</span><b style="color:#16a34a">+${money(s.bon)}</b>`:''}<span>পাবেন</span><b>${money(s.earn)}</b><span>দেওয়া হয়েছে</span><b style="color:#16a34a">${money(s.paid)}</b><span>বাকি</span><b style="color:${s.rem?'#dc2626':'#16a34a'}">${money(s.rem)}</b></div>
+ ${pays.map(x=>`<div class="hs-bu" style="padding:7px 0"><span>${x.k==='a'?'<u style="text-decoration:none;color:#b45309">অগ্রিম</u> · ':x.k==='b'?'<u style="text-decoration:none;color:#16a34a">বোনাস</u> · ':''}${E(dLabel(x.d))}${x.n?' · '+E(x.n):''}</span><b>${money(x.a)}</b><button class="x" data-a="hpx" data-id="${x.i}" aria-label="মুছো">🗑</button></div>`).join('')}
  <div class="sm-two" style="margin:10px 0 0"><button class="btn ${s.rem?'p':''}" data-a="hpy" data-id="${t.id}">${s.rem?'💸 বেতন দাও':'＋ আরও দাও'}</button><button class="btn" data-a="hsl" data-id="${t.id}">🧾 হিসাব পাঠাও</button></div></div>`}
 
 const hsRefresh=()=>{const e=document.getElementById('smH');if(e&&!e.classList.contains('hide'))rH()};
@@ -19854,15 +19862,18 @@ function hsEntry(kind,id){const F=hsF(),L=kind==='in'?HI:HX,arr=kind==='in'?F.in
    if(x)Object.assign(x,{c:cat,a,d,n});else arr.push({i:uid(),c:cat,a,d,n});
    if(hsMo(d)<=ymOf(new Date()))V.H.m=hsMo(d);V.H.t='a';smSave();closeSheet();rH();toast(x?'সেভ হয়েছে ✓':(kind==='in'?'আয় যোগ হয়েছে ✓':'খরচ যোগ হয়েছে ✓'))};
   if(x)Q('#he_del').onclick=()=>{const sn=undoPrep(),k=arr.indexOf(x);if(k>=0)arr.splice(k,1);smSave();closeSheet();rH();undoShow('মুছে ফেলা হয়েছে',sn)}})}
-function hsPay(tid){const t=tcs().find(x=>x.id===tid);if(!t)return;const m=V.H.m,s=hsSal(t,m);
- sheet(`<h3>বেতন দাও</h3><p class="sub">${E(t.n)} · ${mLabel(m)}</p>
+function hsPay(tid){const t=tcs().find(x=>x.id===tid);if(!t)return;const m=V.H.m,s=hsSal(t,m);let k='';
+ const HN={'':['বেতন দাও','💸 বেতন দাও','যেমন: আংশিক, ঈদের আগে'],a:['অগ্রিম দাও','💸 অগ্রিম দাও','যেমন: জরুরি প্রয়োজনে অগ্রিম'],b:['বোনাস দাও','🎁 বোনাস দাও','যেমন: ঈদ বোনাস']};
+ sheet(`<h3 id="hp_h">বেতন দাও</h3><p class="sub">${E(t.n)} · ${mLabel(m)}</p>
+ <div class="sm-seg" id="hp_k" style="margin-bottom:10px"><button type="button" data-v="" class="on">বেতন</button><button type="button" data-v="a">অগ্রিম</button><button type="button" data-v="b">বোনাস</button></div>
  <div class="hs-kv" style="margin-top:0"><span>পাবেন</span><b>${money(s.earn)}</b><span>আগে দেওয়া হয়েছে</span><b style="color:#16a34a">${money(s.paid)}</b><span>বাকি</span><b style="color:${s.rem?'#dc2626':'#16a34a'}">${money(s.rem)}</b></div>
  <div class="sm-g2"><div class="sm-f"><label>এখন কত দিচ্ছ *</label><input id="hp_a" inputmode="numeric" value="${s.rem?E(bn(s.rem)):''}" placeholder="টাকা" autocomplete="off"></div><div class="sm-f"><label>তারিখ</label><input id="hp_d" type="date" value="${todayS()}" max="${todayS()}"></div></div>
- <div class="sm-f"><label>নোট (ঐচ্ছিক)</label><input id="hp_n" placeholder="যেমন: অগ্রিম, বোনাস, আংশিক" autocomplete="off"></div>
- <p class="sub" style="font-size:12px;margin:-4px 0 4px">বাকির চেয়ে কম দিলে বাকিটা বাকি থাকবে। এই টাকা এ মাসের খরচে নিজে জুড়ে যাবে।</p>
+ <div class="sm-f"><label>নোট (ঐচ্ছিক)</label><input id="hp_n" placeholder="যেমন: আংশিক, ঈদের আগে" autocomplete="off"></div>
+ <p class="sub" id="hp_i" style="font-size:12px;margin:-4px 0 4px"></p>
  <div class="sm-btns"><button class="btn" id="hp_x">বাতিল</button><button class="btn p" id="hp_ok">💸 বেতন দাও</button></div>`,box=>{
-  const Q=s=>box.querySelector(s);Q('#hp_x').onclick=closeSheet;
-  Q('#hp_ok').onclick=()=>{const a=hsAmt(Q('#hp_a').value);if(!a)return toast('টাকার পরিমাণ লেখো');const sn=undoPrep();hsF().sp.push({i:uid(),t:tid,m,a,d:hsTodayCap(Q('#hp_d').value),n:Q('#hp_n').value.trim()});smSave();closeSheet();rH();undoShow('✓ '+E(t.n)+' — '+money(a)+' বেতন দেওয়া হয়েছে',sn)}})}
+  const Q=q=>box.querySelector(q),info=()=>{Q('#hp_i').textContent=k==='b'?'বোনাস এ মাসের পাওনায় যোগ হয়ে একসাথে দেওয়া ধরা হবে, বাকি বাড়বে না। এটা এ মাসের খরচে জুড়ে যাবে।':k==='a'?'অগ্রিম এ মাসের বেতন থেকে কাটা যাবে — বাকি কমবে। এটা এ মাসের খরচে জুড়ে যাবে।':'বাকির চেয়ে কম দিলে বাকিটা বাকি থাকবে। এই টাকা এ মাসের খরচে নিজে জুড়ে যাবে।'};info();Q('#hp_x').onclick=closeSheet;
+  box.querySelectorAll('#hp_k button').forEach(b=>b.onclick=()=>{k=b.dataset.v;box.querySelectorAll('#hp_k button').forEach(y=>y.classList.toggle('on',y===b));Q('#hp_h').textContent=HN[k][0];Q('#hp_ok').textContent=HN[k][1];Q('#hp_n').placeholder=HN[k][2];Q('#hp_a').value=k===''&&s.rem?bn(s.rem):'';info()});
+  Q('#hp_ok').onclick=()=>{const a=hsAmt(Q('#hp_a').value);if(!a)return toast('টাকার পরিমাণ লেখো');const sn=undoPrep(),o={i:uid(),t:tid,m,a,d:hsTodayCap(Q('#hp_d').value),n:Q('#hp_n').value.trim()};if(k)o.k=k;hsF().sp.push(o);smSave();closeSheet();rH();undoShow('✓ '+E(t.n)+' — '+money(a)+(k==='a'?' অগ্রিম':k==='b'?' বোনাস':' বেতন')+' দেওয়া হয়েছে',sn)}})}
 function hsPayAll(){const m=V.H.m,L=tAct().map(t=>({t,s:hsSal(t,m)})).filter(x=>x.s.rem>0),tot=L.reduce((a,x)=>a+x.s.rem,0);if(!L.length)return toast('কারও বেতন বাকি নেই');
  confirmBox(`${bn(L.length)} জনের বাকি বেতন একসাথে দেবে?<br><b>${money(tot)}</b> · তারিখ আজকের<br><small style="color:var(--mut)">${L.map(x=>E(x.t.n)+' '+money(x.s.rem)).join(' · ')}</small>`,()=>{const sn=undoPrep();L.forEach(x=>hsF().sp.push({i:uid(),t:x.t.id,m,a:x.s.rem,d:todayS(),n:''}));smSave();rH();undoShow('✓ '+bn(L.length)+' জনের বেতন দেওয়া হয়েছে',sn)},'দাও')}
 function hsRule(){const exo=()=>{const D=SM.cfg.hsd==='m'?hsDays(V.H.m).length:30,r=2000/D,d=Math.round(r);return `উদাহরণ: ২০০০ টাকা বেতন, ১ দিন অনুপস্থিত → কাটা ৳${bn(d)}, পাবেন ৳${bn(2000-d)}  (২০০০ ÷ ${bn(D)} = ৳${hsR(r)})`};
@@ -19896,19 +19907,21 @@ function hsItemForm(id){const F=hsF(),it=id?F.it.find(x=>x.i===id):null;let ic=i
    if(it){Object.assign(it,{n,p,ic,sh});smSave();closeSheet();rH();toast('সেভ হয়েছে ✓')}else{const o={i:uid(),n,p,ic,b:[],x:[],t:[],sh};F.it.push(o);V.H.it=o.i;smSave();closeSheet();rH();hsBuyers(o.i)}};
   if(it)Q('#hi_del').onclick=()=>confirmBox(`<b>${E(it.n)}</b> আর এর ${bn(it.b.length)} জন ক্রেতা, খরচ ও আয়ের হিসাব মুছবে? আয়ে যোগ হওয়া টাকাও বাদ যাবে।`,()=>{const sn=undoPrep();F.it=F.it.filter(x=>x.i!==it.i);if(V.H.it===it.i)V.H.it=null;smSave();closeSheet();rH();undoShow('আইটেম মুছে ফেলা হয়েছে',sn)},'মুছো')})}
 function hsBuyers(id){const it=hsF().it.find(x=>x.i===id);if(!it)return;const have=new Set(it.b.map(b=>b.sid).filter(Boolean));
- const all=actv().filter(s=>!have.has(s.id)).sort((a,b)=>cmpC(a.c,b.c)||((+a.r||9999)-(+b.r||9999))||a.n.localeCompare(b.n,'bn')),cl=clsList(all),sel=new Set();let cf='*',q='';
+ const all=actv().filter(s=>!have.has(s.id)).sort((a,b)=>cmpC(a.c,b.c)||((+a.r||9999)-(+b.r||9999))||a.n.localeCompare(b.n,'bn')),cl=clsList(all),sel=new Set();let cf='*',q='',vis=[];
  sheet(`<h3>ক্রেতা যোগ — ${E(it.n)}</h3><p class="sub">প্রতিজন ${money(it.p)} · যারা নিয়েছে তাদের বাছো</p>
  ${all.length?`<div class="sm-srch" style="margin-bottom:8px"><i>🔍</i><input id="hb_q" placeholder="নাম বা রোল খুঁজুন" autocomplete="off"></div>
  <div class="sm-chs" id="hb_c"><button type="button" class="sm-ch on" data-c="*">সব <b>${bn(all.length)}</b></button>${cl.map(([c,n])=>`<button type="button" class="sm-ch" data-c="${E(c)}">শ্রেণি ${E(bn(c))} <b>${bn(n)}</b></button>`).join('')}</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;gap:8px"><small id="hb_cn" style="color:var(--mut)"></small><button type="button" class="btn" id="hb_all" style="padding:6px 14px;font-size:13px;border-radius:99px"></button></div>
  <div class="hs-pk" id="hb_l"></div>`:`<div class="sm-emp" style="padding:18px"><b>বাছার মতো শিক্ষার্থী নেই</b>সবাই আগেই যোগ হয়েছে, বা শিক্ষার্থী ট্যাবে নাম নেই। নিচে বাইরের নাম লিখতে পারো।</div>`}
  <div class="sm-f" style="margin-top:10px"><label>বাইরের কেউ হলে নাম লেখো (ঐচ্ছিক)</label><input id="hb_x" placeholder="যেমন: রাকিব (অন্য স্কুল)" autocomplete="off"></div>
  <div class="sm-sw on" id="hb_p"><span>টাকা দিয়েই নিয়েছে<br><small>বন্ধ করলে "বাকি" থাকবে, পরে টাকা দিলে চাপ দিয়ে বদলাও</small></span><u></u></div>
  <div class="sm-btns"><button class="btn" id="hb_n">বাতিল</button><button class="btn p" id="hb_ok">যোগ করো</button></div>`,box=>{
   const Q=s=>box.querySelector(s),ok=Q('#hb_ok'),upd=()=>{const n=sel.size+(Q('#hb_x').value.trim()?1:0);ok.textContent=n?'যোগ করো ('+bn(n)+')':'যোগ করো'};
   const draw=()=>{const l=Q('#hb_l');if(!l)return;const qq=en(q).trim().toLowerCase(),L=all.filter(s=>(cf==='*'||s.c===cf)&&(!qq||(s.n+' '+(s.r||'')).toLowerCase().includes(qq)));
+   vis=L;{const ab=Q('#hb_all'),al=L.length&&L.every(s=>sel.has(s.id));ab.textContent=al?'✕ সব বাদ দাও':'✓ সব বাছো';ab.disabled=!L.length;Q('#hb_cn').textContent=bn(L.length)+' জন দেখাচ্ছে'}
    l.innerHTML=L.length?L.map(s=>`<button type="button" class="hs-pr${sel.has(s.id)?' on':''}" data-id="${s.id}"><i>${sel.has(s.id)?'✓':''}</i><span>${E(s.n)}<small>শ্রেণি ${E(bn(s.c))}${s.r?' · রোল '+E(bn(s.r)):''}</small></span></button>`).join(''):'<div class="hs-e">কাউকে পাওয়া যায়নি</div>';upd()};
   if(Q('#hb_l')){Q('#hb_l').onclick=e=>{const b=e.target.closest('.hs-pr');if(!b)return;const k=b.dataset.id;if(sel.has(k))sel.delete(k);else sel.add(k);b.classList.toggle('on',sel.has(k));b.firstChild.textContent=sel.has(k)?'✓':'';upd()};
-   Q('#hb_q').oninput=e=>{q=e.target.value;draw()};Q('#hb_c').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cf=b.dataset.c;box.querySelectorAll('#hb_c .sm-ch').forEach(y=>y.classList.toggle('on',y===b));draw()};draw()}
+   Q('#hb_q').oninput=e=>{q=e.target.value;draw()};Q('#hb_c').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cf=b.dataset.c;box.querySelectorAll('#hb_c .sm-ch').forEach(y=>y.classList.toggle('on',y===b));draw()};Q('#hb_all').onclick=()=>{const al=vis.length&&vis.every(s=>sel.has(s.id));vis.forEach(s=>al?sel.delete(s.id):sel.add(s.id));draw()};draw()}
   Q('#hb_x').oninput=upd;Q('#hb_p').onclick=e=>e.currentTarget.classList.toggle('on');Q('#hb_n').onclick=closeSheet;
   ok.onclick=()=>{const ex=Q('#hb_x').value.trim(),paid=Q('#hb_p').classList.contains('on'),T=todayS();if(!sel.size&&!ex)return toast('কাউকে বাছো বা নাম লেখো');const sn=undoPrep();let k=0;
    const mk=(sid,n,c)=>({i:uid(),sid,n,c:c||'',s:paid?2:1,d:paid?T:'',a:it.p});
@@ -19944,6 +19957,50 @@ function hsTr(id,tid){const it=hsF().it.find(y=>y.i===id),t=it&&it.t.find(y=>y.i
   const Q=q=>box.querySelector(q);Q('#ht_x').onclick=closeSheet;
   if(t.m)Q('#ht_p').onclick=()=>{t.mp=t.mp?0:1;smSave();closeSheet();rH();toast(t.mp?'ভাগ দেওয়া হয়েছে ✓':'বাকি করা হলো')};
   Q('#ht_u').onclick=()=>confirmBox('এই আয়ের এন্ট্রি বাদ দেবে? টাকা আবার "আয়ে যোগ বাকি" তে ফিরবে, খরচ ঠিক থাকবে।',()=>{const sn=undoPrep();it.b.forEach(b=>{if(b.j===tid)delete b.j});it.x.forEach(x=>{if(x.u===tid)delete x.u});it.t=it.t.filter(y=>y.i!==tid);smSave();closeSheet();rH();undoShow('আয় থেকে বাদ দেওয়া হয়েছে',sn)},'বাদ দাও')})}
+function hsDisSheet(){const m=V.H.m,D=hsDisL(m);
+ sheet(`<h3>🎁 ছাড় ও মওকুফ</h3><p class="sub">${mLabel(m)} · ফি খাতায় দেওয়া ছাড়</p>
+ <div class="sm-tl"><div><b style="color:#b45309">${money(D.tot)}</b><small>মোট ছাড়</small></div><div><b>${bn(D.n)}</b><small>জন শিক্ষার্থী</small></div></div>
+ <div class="hs-pk" style="max-height:48vh">${D.list.length?D.list.map(x=>`<div class="hs-bu" style="border-top:1px solid var(--line)"><span>${E(x.s.n)}<small>${x.s.c?'শ্রেণি '+E(bn(x.s.c))+' · ':''}${E(x.t||'ছাড়')}${x.n?' · '+E(x.n):''}</small></span><b style="color:#b45309">${money(x.a)}</b></div>`).join(''):'<div class="hs-e">এ মাসে কোনো ছাড় নেই</div>'}</div>
+ <div class="sm-btns" style="margin-top:12px"><button class="btn" id="hd_x">বন্ধ করো</button><button class="btn p" id="hd_f">ফি খাতা খোলো</button></div>`,box=>{box.querySelector('#hd_x').onclick=closeSheet;box.querySelector('#hd_f').onclick=()=>{closeSheet();V.F.m=m<=ymOf(new Date())?m:ymOf(new Date());smOpen('F')}})}
+const hsTb=(head,rows,al,fs)=>`<table style="width:100%;border-collapse:collapse"><tr>${head.map((x,i)=>`<th style="padding:7px 8px;background:#0f766e;color:#fff;font-size:${fs||14}px;text-align:${(al&&al[i])||'left'}">${x}</th>`).join('')}</tr>${rows.map((r,i)=>{const t=!Array.isArray(r),c=t?r.c:r;return `<tr style="background:${t?'#e6f4f1':i%2?'#f6f8fb':'#fff'};font-weight:${t?700:400}">${c.map((x,j)=>`<td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:${fs||14}px;text-align:${(al&&al[j])||'left'}">${x}</td>`).join('')}</tr>`}).join('')}</table>`;
+function hsPages(title,sub,blocks,fs){const B=30,pg=[];let cur='',left=B;const flush=()=>{if(cur)pg.push(imgHead(title,sub)+cur);cur='';left=B};
+ blocks.forEach(b=>{if(b.raw){if(left<6)flush();cur+=b.raw;left-=5;return}
+  let rows=b.rows.slice();if(!rows.length)return;let first=true;
+  while(rows.length){if(left<5)flush();const k=Math.max(1,Math.min(rows.length,left-2)),part=rows.splice(0,k);cur+=`<div style="font-weight:700;font-size:16px;margin:14px 0 6px;color:#0f766e">${b.h}${first?'':' (চলছে)'}</div>`+hsTb(b.head,part,b.al,fs);left-=k+2;first=false}});
+ flush();return pg.map((h,i)=>h+`<div style="text-align:center;font-size:11px;color:#94a3b8;margin-top:14px">${bn(i+1)}/${bn(pg.length)} · ${E(dLabel(todayS()))}</div>`)}
+const hsKvBox=a=>`<div style="display:flex;gap:10px;margin:6px 0">${a.map(x=>`<div style="flex:1;border:1px solid #e2e8f0;border-radius:12px;padding:10px 6px;text-align:center"><div style="font-size:12px;color:#64748b">${x[0]}</div><div style="font-size:19px;font-weight:700;color:${x[2]||'#16213a'}">${x[1]}</div></div>`).join('')}</div>`;
+function hsPgA(m){const r=hsMonth(m),R=hsRate(m),D=hsDisL(m),ir=[],er=[];
+ if(r.fe.t)ir.push(['ফি / বেতন আদায় (ফি খাতা)',bn(r.fe.n)+'টি রশিদ',money(r.fe.t)]);
+ r.sale.forEach(x=>ir.push([E(x.it.n)+(x.t.m?' <small style="color:#64748b">(উঠেছে '+money(x.t.g)+', '+E(x.t.n||'শিক্ষক')+'-এর ভাগ '+money(x.t.m)+')</small>':''),x.it.ic==='📝'?'পরীক্ষা':'বিক্রি',money(x.a)]));
+ r.mi.forEach(x=>ir.push([E(x.n||hsCat(HI,x.c)[2])+' <small style="color:#64748b">'+E(dLabel(x.d))+'</small>','হাতে',money(x.a)]));
+ r.sp.forEach(x=>{const t=tcs().find(y=>y.id===x.t);er.push([E((t?t.n:'শিক্ষক')+' — '+mLabel(x.m)+(x.n?' ('+x.n+')':'')),x.k==='a'?'অগ্রিম':x.k==='b'?'বোনাস':'বেতন',money(x.a)])});
+ r.ix.forEach(y=>er.push([E(y.it.n+' — '+(y.x.n||'ফটোকপি / খরচ')),'শিট/পরীক্ষা',money(y.x.a)]));
+ r.me.forEach(x=>er.push([E(hsCat(HX,x.c)[2])+(x.n?' <small style="color:#64748b">'+E(x.n)+'</small>':'')+' <small style="color:#64748b">'+E(dLabel(x.d))+'</small>','হাতে',money(x.a)]));
+ const bl=[{raw:hsKvBox([['মোট আয়',money(r.inc),'#16a34a'],['মোট খরচ',money(r.ex),'#dc2626'],[r.pf<0?'ক্ষতি':'লাভ',money(Math.abs(r.pf)),r.pf<0?'#dc2626':'#0f766e']])},
+  {h:'আয়',head:['বিবরণ','ধরন','টাকা'],rows:ir.concat([{c:['মোট আয়','',money(r.inc)]}]),al:['','','right']},
+  {h:'খরচ',head:['বিবরণ','ধরন','টাকা'],rows:er.concat([{c:['মোট খরচ','',money(r.ex)]}]),al:['','','right']}];
+ if(R.bill>0)bl.push({raw:`<div style="margin-top:14px;font-size:14px;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px"><b>ফি আদায়ের হার: ${bn(R.pct)}%</b> — পাওনা ${money(R.bill)}, আদায় ${money(R.col)}${R.rem?', বাকি '+money(R.rem)+' ('+bn(R.n)+' জন)':''}</div>`});
+ if(D.tot>0)bl.push({h:'ছাড় ও মওকুফ — মোট '+money(D.tot),head:['শিক্ষার্থী','শ্রেণি','কারণ','টাকা'],rows:D.list.map(x=>[E(x.s.n),x.s.c?E(bn(x.s.c)):'',E((x.t||'ছাড়')+(x.n?' · '+x.n:'')),money(x.a)]),al:['','','','right']});
+ return hsPages('আয়-ব্যয়ের হিসাব',mLabel(m),bl)}
+function hsPgC(m){const T=tSort(tAct()).map(t=>({t,s:hsSal(t,m)})).filter(x=>x.s.sal>0);if(!T.length)return [];let a=0,b=0,c=0,d=0,e=0,f=0;
+ const rows=T.map(({t,s})=>{a+=s.sal;b+=s.ded;c+=s.bon;d+=s.earn;e+=s.paid;f+=s.rem;return [E(t.n),money(s.sal),s.full?'—':bn(s.ab)+' দিন',s.ded?'−'+money(s.ded):'—',s.bon?money(s.bon):'—',money(s.earn),money(s.paid),money(s.rem)]});
+ rows.push({c:['মোট',money(a),'',b?'−'+money(b):'—',c?money(c):'—',money(d),money(e),money(f)]});
+ return hsPages('শিক্ষকের বেতনের হিসাব',mLabel(m)+(SM.cfg.hsd==='m'?' · একদিনের বেতন = মাসিক ÷ মাসের দিন':' · একদিনের বেতন = মাসিক ÷ ৩০'),[{h:'বেতন তালিকা',head:['শিক্ষক','মাসিক','অনুপস্থিত','কাটা','বোনাস','পাবেন','দেওয়া','বাকি'],rows,al:['','right','right','right','right','right','right','right']}],12.5)}
+function hsPgS(it){const c=hsIc(it),pd=it.b.filter(b=>b.s===2),dd=it.b.filter(b=>b.s===1),tp=pd.reduce((t,b)=>t+hsBA(b),0),td=dd.reduce((t,b)=>t+hsBA(b),0),tc=it.x.reduce((t,x)=>t+(+x.a||0),0),ti=it.t.reduce((t,x)=>t+(+x.a||0),0),tm=it.t.reduce((t,x)=>t+(+x.m||0),0);
+ const nm=b=>{const x=b.sid?SM.st.find(y=>y.id===b.sid):null;return {n:x?x.n:b.n,c:x?x.c:b.c}};
+ const rows=it.b.map((b,i)=>{const o=nm(b);return [bn(i+1),E(o.n),o.c?E(bn(o.c)):'বাইরের',b.s===2?'<span style="color:#15803d">✓ দিয়েছে</span>':'<span style="color:#b45309">⏳ বাকি</span>',money(hsBA(b))]});
+ const bl=[{raw:hsKvBox([['ক্রেতা',bn(it.b.length)+' জন'],['টাকা উঠেছে',money(tp),'#16a34a'],['বাকি',money(td),td?'#b45309':'#16a34a']])},
+  {h:'ক্রেতার তালিকা (প্রতিজন '+money(it.p)+')',head:['#','নাম','শ্রেণি','অবস্থা','টাকা'],rows,al:['','','','','right']}];
+ if(it.x.length)bl.push({h:'খরচ',head:['তারিখ','বিবরণ','টাকা'],rows:it.x.map(x=>[E(dLabel(x.d)),E(x.n||'ফটোকপি / খরচ'),money(x.a)]).concat([{c:['','মোট খরচ',money(tc)]}]),al:['','','right']});
+ bl.push({raw:`<div style="margin-top:14px;font-size:14px;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;line-height:1.8">উঠেছে ${money(tp)} − খরচ ${money(tc)} = <b>লাভ ${(tp-tc<0?'−':'')+money(Math.abs(tp-tc))}</b>${it.sh&&it.sh.p>0?`<br>${E(it.sh.n||'শিক্ষক')}-এর ভাগ (${bn(it.sh.p)}%): ${money(tm)} · সেন্টারের আয়ে যোগ হয়েছে: ${money(ti)}`:ti?`<br>সেন্টারের আয়ে যোগ হয়েছে: ${money(ti)}`:''}</div>`});
+ return hsPages(it.ic+' '+E(it.n),'বিক্রি / আদায়ের হিসাব',bl)}
+function hsRpt(kind,id){const m=V.H.m;let pg,nm,sub;
+ if(kind==='a'){pg=hsPgA(m);nm='hisab-'+m;sub='আয়-ব্যয়ের হিসাব — '+mLabel(m)}
+ else if(kind==='c'){pg=hsPgC(m);nm='salary-'+m;sub='শিক্ষকের বেতন — '+mLabel(m)}
+ else{const it=hsF().it.find(y=>y.i===id);if(!it)return;pg=hsPgS(it);nm='sale-'+it.i.slice(0,6);sub=E(it.n)+' — ক্রেতা ও হিসাব'}
+ if(!pg||!pg.length)return toast(kind==='c'?'বেতন সেট করা শিক্ষক নেই':'রিপোর্টে কিছু নেই');
+ sheet(`<h3>🖨 রিপোর্ট</h3><p class="sub">${sub} · ${bn(pg.length)} পাতা</p><div class="sm-two" style="margin:0"><button class="btn p" id="hrp_p">📄 PDF</button><button class="btn" id="hrp_i">🖼 ছবি</button></div><p class="sub" style="font-size:12px;margin:10px 0 0">PDF বানাতে ইন্টারনেট লাগে। ছবি WhatsApp-এ পাঠানো যায়।</p>`,box=>{
+  box.querySelector('#hrp_p').onclick=()=>{closeSheet();spPdf(pg,nm)};box.querySelector('#hrp_i').onclick=()=>{closeSheet();shotMany(pg,nm)}})}
 function hsIShare(id){const it=hsF().it.find(x=>x.i===id);if(!it)return;const nm=b=>{const s=b.sid?SM.st.find(x=>x.id===b.sid):null;return s?s.n:b.n},pd=it.b.filter(b=>b.s===2),dd=it.b.filter(b=>b.s===1);
  const L=[inst(),`${it.ic} ${it.n} (প্রতিজন ${money(it.p)})`,''];
  L.push(`✅ টাকা দিয়েছে (${bn(pd.length)} জন):`);pd.forEach((b,i)=>L.push(bn(i+1)+'. '+nm(b)));if(!pd.length)L.push('—');
@@ -19951,14 +20008,14 @@ function hsIShare(id){const it=hsF().it.find(x=>x.i===id);if(!it)return;const nm
  L.push('',`মোট আদায় ${money(pd.reduce((t,b)=>t+hsBA(b),0))} · বাকি ${money(dd.reduce((t,b)=>t+hsBA(b),0))}`);window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank')}
 function hsSlip(tid){const t=tcs().find(x=>x.id===tid);if(!t)return;const m=V.H.m,s=hsSal(t,m);
  const L=[inst(),`🧾 বেতনের হিসাব — ${mLabel(m)}`,`নাম: ${t.n}`,'',`মাসিক বেতন: ${money(s.sal)}`,`উপস্থিত: ${bn(s.p)} দিন · অনুপস্থিত: ${bn(s.a)} দিন${s.e?' · ছুটি: '+bn(s.e)+' দিন':''}`];
- if(s.ab&&!s.full)L.push(`কাটা: ${bn(s.ab)} দিন × ৳${hsR(s.rate)} = ${money(s.ded)}`);L.push(`পাবেন: ${money(s.earn)}`,`দেওয়া হয়েছে: ${money(s.paid)}`,`বাকি: ${money(s.rem)}`);
+ if(s.ab&&!s.full)L.push(`কাটা: ${bn(s.ab)} দিন × ৳${hsR(s.rate)} = ${money(s.ded)}`);if(s.bon)L.push(`বোনাস: +${money(s.bon)}`);L.push(`পাবেন: ${money(s.earn)}`,`দেওয়া হয়েছে: ${money(s.paid)}`,`বাকি: ${money(s.rem)}`);
  const tx=L.join('\n');window.open(phn(t.p)?waUrl(t.p,tx):'https://wa.me/?text='+encodeURIComponent(tx),'_blank')}
 wire('#smHb',{
  hp:()=>{V.H.m=addM(V.H.m,-1);rH()},hn:()=>{if(V.H.m<ymOf(new Date())){V.H.m=addM(V.H.m,1);rH()}},
  ht:t=>{V.H.t=t.dataset.v;rH();scrollTo(0,0)},
  hin:()=>hsEntry('in'),hex:()=>hsEntry('ex'),hei:t=>hsEntry('in',t.dataset.id),hee:t=>hsEntry('ex',t.dataset.id),
  hgf:()=>{V.F.m=V.H.m<=ymOf(new Date())?V.H.m:ymOf(new Date());smOpen('F')},hgs:t=>{V.H.t='s';if(t&&t.dataset&&t.dataset.id)V.H.it=t.dataset.id;rH();scrollTo(0,0)},hgc:()=>{V.H.t='c';rH();scrollTo(0,0)},
- hcp:hsCopy,hyr:hsYear,hsh:()=>window.open('https://wa.me/?text='+encodeURIComponent(hsText(V.H.m)),'_blank'),
+ hcp:hsCopy,hds:hsDisSheet,hrp:t=>hsRpt(t.dataset.v,t.dataset.id),hyr:hsYear,hsh:()=>window.open('https://wa.me/?text='+encodeURIComponent(hsText(V.H.m)),'_blank'),
  hio:t=>{V.H.it=V.H.it===t.dataset.id?null:t.dataset.id;rH()},hia:()=>hsItemForm(),hie:t=>hsItemForm(t.dataset.id),hba:t=>hsBuyers(t.dataset.id),hxa:t=>hsCost(t.dataset.id),hxe:t=>hsCost(t.dataset.id,t.dataset.b),hpo:t=>hsPost(t.dataset.id),htr:t=>hsTr(t.dataset.id,t.dataset.b),hsm:t=>{const x=tcs().find(y=>y.id===t.dataset.id);if(!x)return;x.hf=t.dataset.v==='1'?1:0;smSave();rH()},hish:t=>hsIShare(t.dataset.id),
  hbs:t=>{const it=hsF().it.find(x=>x.i===t.dataset.id),b=it&&it.b.find(x=>x.i===t.dataset.b);if(!b)return;if(b.j)return toast('এটা আয়ে যোগ হয়ে গেছে — আগে আয় থেকে বাদ দাও');b.s=b.s===2?1:2;b.d=b.s===2?todayS():'';smSave();rH();toast(b.s===2?'টাকা পেয়েছো ✓ — আয়ে জুড়েছে':'বাকি করা হলো')},
  hbx:t=>{const it=hsF().it.find(x=>x.i===t.dataset.id);if(!it)return;if((it.b.find(x=>x.i===t.dataset.b)||{}).j)return toast('এটা আয়ে যোগ হয়ে গেছে — আগে আয় থেকে বাদ দাও');const sn=undoPrep();it.b=it.b.filter(x=>x.i!==t.dataset.b);smSave();rH();undoShow('ক্রেতা সরানো হয়েছে',sn)},
