@@ -19324,6 +19324,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v208',d:'🖨 হিসাবের রিপোর্টে Noto Sans Bengali ফন্ট',t:['হিসাবের PDF ও ছবির রিপোর্ট এখন Noto Sans Bengali ফন্টে — সংখ্যা সুন্দর দেখায়']},
 {v:'v207',d:'🖨 হিসাবের PDF সাদা-কালো, ছবি রঙিন',t:['হিসাবের রিপোর্টের PDF এখন সাদা-কালো (প্রিন্টের জন্য), ছবি আগের মতো রঙিন']},
 {v:'v206',d:'💼 হিসাব — রিপোর্ট PDF/ছবি, অগ্রিম-বোনাস, ছাড়, আদায়ের হার',t:['আয়-ব্যয়, প্রতিটি বিক্রির আইটেম আর শিক্ষকের বেতনের রিপোর্ট PDF ও ছবি করা যায়','শিক্ষককে অগ্রিম বা বোনাস দেওয়া যায় — অগ্রিম বেতন থেকে কাটা যায়, বোনাস পাওনায় যোগ হয়','আয়-ব্যয়ে ফি আদায়ের হার (%) আর ছাড়/মওকুফের তালিকা','ক্রেতা বাছার সময় "সব বাছো" বোতাম']},
 {v:'v205',d:'💼 হিসাব — শিট/পরীক্ষার খরচ ও লাভ ভাগ, বেতনের নিয়ম',t:['বিক্রি ট্যাবে প্রতিটি আইটেমে ফটোকপি ইত্যাদি খরচ লেখা যায় — খরচ নিজে খরচের তালিকায় জুড়ে যায়','"আয়ে যোগ করো" চাপলে তবেই বিক্রির টাকা আয়ে যায় (খরচ বাদে লাভ হিসাব দেখিয়ে)','শিট বানানো শিক্ষকের সাথে লাভের ভাগ (যেমন ৫০%) — তার ভাগ আলাদা পাওনা হিসেবে থাকে, দিলে চিহ্ন দেওয়া যায়','পরীক্ষার ফিতে ভাগ না রাখলে সবটাই সেন্টারের আয়','বেতন ট্যাবে প্রতি শিক্ষকের জন্য "উপস্থিতি অনুযায়ী / পূর্ণ বেতন" নিয়ম']},
@@ -19968,7 +19969,9 @@ function hsPages(title,sub,blocks,fs){const B=30,pg=[];let cur='',left=B;const f
  blocks.forEach(b=>{if(b.raw){if(left<6)flush();cur+=b.raw;left-=5;return}
   let rows=b.rows.slice();if(!rows.length)return;let first=true;
   while(rows.length){if(left<5)flush();const k=Math.max(1,Math.min(rows.length,left-2)),part=rows.splice(0,k);cur+=`<div style="font-weight:700;font-size:16px;margin:14px 0 6px;color:#0f766e">${b.h}${first?'':' (চলছে)'}</div>`+hsTb(b.head,part,b.al,fs);left-=k+2;first=false}});
- flush();return pg.map((h,i)=>h+`<div style="text-align:center;font-size:11px;color:#94a3b8;margin-top:14px">${bn(i+1)}/${bn(pg.length)} · ${E(dLabel(todayS()))}</div>`)}
+ flush();return pg.map((h,i)=>`<div style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">${h}<div style="text-align:center;font-size:11px;color:#94a3b8;margin-top:14px">${bn(i+1)}/${bn(pg.length)} · ${E(dLabel(todayS()))}</div></div>`)}
+const hsFont=()=>Promise.race([Promise.all(["400 16px 'Noto Sans Bengali'","700 16px 'Noto Sans Bengali'"].map(f=>document.fonts.load(f,'অআকখ০১২৩৪৫৬৭৮৯৳')))
+ .catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
 const hsKvBox=a=>`<div style="display:flex;gap:10px;margin:6px 0">${a.map(x=>`<div style="flex:1;border:1px solid #e2e8f0;border-radius:12px;padding:10px 6px;text-align:center"><div style="font-size:12px;color:#64748b">${x[0]}</div><div style="font-size:19px;font-weight:700;color:${x[2]||'#16213a'}">${x[1]}</div></div>`).join('')}</div>`;
 function hsPgA(m){const r=hsMonth(m),R=hsRate(m),D=hsDisL(m),ir=[],er=[];
  if(r.fe.t)ir.push(['ফি / বেতন আদায় (ফি খাতা)',bn(r.fe.n)+'টি রশিদ',money(r.fe.t)]);
@@ -20002,7 +20005,7 @@ function hsRpt(kind,id){const m=V.H.m;let pg,nm,sub;
  else{const it=hsF().it.find(y=>y.i===id);if(!it)return;pg=hsPgS(it);nm='sale-'+it.i.slice(0,6);sub=E(it.n)+' — ক্রেতা ও হিসাব'}
  if(!pg||!pg.length)return toast(kind==='c'?'বেতন সেট করা শিক্ষক নেই':'রিপোর্টে কিছু নেই');
  sheet(`<h3>🖨 রিপোর্ট</h3><p class="sub">${sub} · ${bn(pg.length)} পাতা</p><div class="sm-two" style="margin:0"><button class="btn p" id="hrp_p">📄 PDF (সাদা-কালো)</button><button class="btn" id="hrp_i">🖼 ছবি (রঙিন)</button></div><p class="sub" style="font-size:12px;margin:10px 0 0">PDF প্রিন্টের জন্য সাদা-কালো। PDF বানাতে ইন্টারনেট লাগে। ছবি WhatsApp-এ পাঠানো যায়।</p>`,box=>{
-  box.querySelector('#hrp_p').onclick=()=>{closeSheet();spPdf(pg.map(hsBW),nm)};box.querySelector('#hrp_i').onclick=()=>{closeSheet();shotMany(pg,nm)}})}
+  box.querySelector('#hrp_p').onclick=async()=>{closeSheet();toast('তৈরি হচ্ছে…');await hsFont();spPdf(pg.map(hsBW),nm)};box.querySelector('#hrp_i').onclick=async()=>{closeSheet();toast('তৈরি হচ্ছে…');await hsFont();shotMany(pg,nm)}})}
 function hsIShare(id){const it=hsF().it.find(x=>x.i===id);if(!it)return;const nm=b=>{const s=b.sid?SM.st.find(x=>x.id===b.sid):null;return s?s.n:b.n},pd=it.b.filter(b=>b.s===2),dd=it.b.filter(b=>b.s===1);
  const L=[inst(),`${it.ic} ${it.n} (প্রতিজন ${money(it.p)})`,''];
  L.push(`✅ টাকা দিয়েছে (${bn(pd.length)} জন):`);pd.forEach((b,i)=>L.push(bn(i+1)+'. '+nm(b)));if(!pd.length)L.push('—');
