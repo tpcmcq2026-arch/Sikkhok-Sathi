@@ -19324,6 +19324,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v207',d:'🖨 হিসাবের PDF সাদা-কালো, ছবি রঙিন',t:['হিসাবের রিপোর্টের PDF এখন সাদা-কালো (প্রিন্টের জন্য), ছবি আগের মতো রঙিন']},
 {v:'v206',d:'💼 হিসাব — রিপোর্ট PDF/ছবি, অগ্রিম-বোনাস, ছাড়, আদায়ের হার',t:['আয়-ব্যয়, প্রতিটি বিক্রির আইটেম আর শিক্ষকের বেতনের রিপোর্ট PDF ও ছবি করা যায়','শিক্ষককে অগ্রিম বা বোনাস দেওয়া যায় — অগ্রিম বেতন থেকে কাটা যায়, বোনাস পাওনায় যোগ হয়','আয়-ব্যয়ে ফি আদায়ের হার (%) আর ছাড়/মওকুফের তালিকা','ক্রেতা বাছার সময় "সব বাছো" বোতাম']},
 {v:'v205',d:'💼 হিসাব — শিট/পরীক্ষার খরচ ও লাভ ভাগ, বেতনের নিয়ম',t:['বিক্রি ট্যাবে প্রতিটি আইটেমে ফটোকপি ইত্যাদি খরচ লেখা যায় — খরচ নিজে খরচের তালিকায় জুড়ে যায়','"আয়ে যোগ করো" চাপলে তবেই বিক্রির টাকা আয়ে যায় (খরচ বাদে লাভ হিসাব দেখিয়ে)','শিট বানানো শিক্ষকের সাথে লাভের ভাগ (যেমন ৫০%) — তার ভাগ আলাদা পাওনা হিসেবে থাকে, দিলে চিহ্ন দেওয়া যায়','পরীক্ষার ফিতে ভাগ না রাখলে সবটাই সেন্টারের আয়','বেতন ট্যাবে প্রতি শিক্ষকের জন্য "উপস্থিতি অনুযায়ী / পূর্ণ বেতন" নিয়ম']},
 {v:'v204',d:'💼 হিসাব — আয়-ব্যয়, বিক্রি, ভর্তি, শিক্ষক বেতন',t:['হোমে নতুন "হিসাব" কার্ড — ভেতরে ৪টা ট্যাব: আয়-ব্যয়, বিক্রি, ভর্তি, বেতন','আয়-ব্যয়: ফি আদায় ফি খাতা থেকে নিজে আসে; আয় ও খরচ হাতেও লেখা যায়; মাসের লাভ/ক্ষতি, গত মাসের সাথে তুলনা, গত মাসের খরচ কপি, বছরের হিসাব, WhatsApp শেয়ার','বিক্রি / পরীক্ষার ফি: শিট বা ফির আইটেম বানিয়ে শিক্ষার্থী বেছে ক্রেতার তালিকা; কে টাকা দিয়েছে আর কার বাকি — টাকা নিজে আয়ে জুড়ে যায়','ভর্তি: শিক্ষার্থীর ভর্তির মাস থেকে নিজে তালিকা; এ মাস/গত মাস/এ বছর ফিল্টার, ভর্তি ফি','শিক্ষক বেতন: শিক্ষকের তথ্যে "মাসিক বেতন"; QR/হাজিরা থেকে অনুপস্থিত দিন গুনে (মাসিক ÷ ৩০) × দিন কেটে বেতন; ছুটির দিনে কাটা হয় না; বেতন দিলে খরচে জুড়ে যায়, সবার বাকি বেতন একসাথে দেওয়া, বেতনের হিসাব WhatsApp-এ পাঠানো']},
@@ -19994,13 +19995,14 @@ function hsPgS(it){const c=hsIc(it),pd=it.b.filter(b=>b.s===2),dd=it.b.filter(b=
  if(it.x.length)bl.push({h:'খরচ',head:['তারিখ','বিবরণ','টাকা'],rows:it.x.map(x=>[E(dLabel(x.d)),E(x.n||'ফটোকপি / খরচ'),money(x.a)]).concat([{c:['','মোট খরচ',money(tc)]}]),al:['','','right']});
  bl.push({raw:`<div style="margin-top:14px;font-size:14px;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;line-height:1.8">উঠেছে ${money(tp)} − খরচ ${money(tc)} = <b>লাভ ${(tp-tc<0?'−':'')+money(Math.abs(tp-tc))}</b>${it.sh&&it.sh.p>0?`<br>${E(it.sh.n||'শিক্ষক')}-এর ভাগ (${bn(it.sh.p)}%): ${money(tm)} · সেন্টারের আয়ে যোগ হয়েছে: ${money(ti)}`:ti?`<br>সেন্টারের আয়ে যোগ হয়েছে: ${money(ti)}`:''}</div>`});
  return hsPages(it.ic+' '+E(it.n),'বিক্রি / আদায়ের হিসাব',bl)}
+const hsBW=h=>h.replace(/background:#0f766e;color:#fff/g,'background:#e5e7eb;color:#000;border:1px solid #444').replace(/#0f766e|#16a34a|#15803d|#dc2626|#b45309/g,'#000').replace(/#64748b|#94a3b8/g,'#444').replace(/#e6f4f1/g,'#e5e7eb').replace(/#f6f8fb/g,'#f5f5f5').replace(/#e2e8f0/g,'#9ca3af');
 function hsRpt(kind,id){const m=V.H.m;let pg,nm,sub;
  if(kind==='a'){pg=hsPgA(m);nm='hisab-'+m;sub='আয়-ব্যয়ের হিসাব — '+mLabel(m)}
  else if(kind==='c'){pg=hsPgC(m);nm='salary-'+m;sub='শিক্ষকের বেতন — '+mLabel(m)}
  else{const it=hsF().it.find(y=>y.i===id);if(!it)return;pg=hsPgS(it);nm='sale-'+it.i.slice(0,6);sub=E(it.n)+' — ক্রেতা ও হিসাব'}
  if(!pg||!pg.length)return toast(kind==='c'?'বেতন সেট করা শিক্ষক নেই':'রিপোর্টে কিছু নেই');
- sheet(`<h3>🖨 রিপোর্ট</h3><p class="sub">${sub} · ${bn(pg.length)} পাতা</p><div class="sm-two" style="margin:0"><button class="btn p" id="hrp_p">📄 PDF</button><button class="btn" id="hrp_i">🖼 ছবি</button></div><p class="sub" style="font-size:12px;margin:10px 0 0">PDF বানাতে ইন্টারনেট লাগে। ছবি WhatsApp-এ পাঠানো যায়।</p>`,box=>{
-  box.querySelector('#hrp_p').onclick=()=>{closeSheet();spPdf(pg,nm)};box.querySelector('#hrp_i').onclick=()=>{closeSheet();shotMany(pg,nm)}})}
+ sheet(`<h3>🖨 রিপোর্ট</h3><p class="sub">${sub} · ${bn(pg.length)} পাতা</p><div class="sm-two" style="margin:0"><button class="btn p" id="hrp_p">📄 PDF (সাদা-কালো)</button><button class="btn" id="hrp_i">🖼 ছবি (রঙিন)</button></div><p class="sub" style="font-size:12px;margin:10px 0 0">PDF প্রিন্টের জন্য সাদা-কালো। PDF বানাতে ইন্টারনেট লাগে। ছবি WhatsApp-এ পাঠানো যায়।</p>`,box=>{
+  box.querySelector('#hrp_p').onclick=()=>{closeSheet();spPdf(pg.map(hsBW),nm)};box.querySelector('#hrp_i').onclick=()=>{closeSheet();shotMany(pg,nm)}})}
 function hsIShare(id){const it=hsF().it.find(x=>x.i===id);if(!it)return;const nm=b=>{const s=b.sid?SM.st.find(x=>x.id===b.sid):null;return s?s.n:b.n},pd=it.b.filter(b=>b.s===2),dd=it.b.filter(b=>b.s===1);
  const L=[inst(),`${it.ic} ${it.n} (প্রতিজন ${money(it.p)})`,''];
  L.push(`✅ টাকা দিয়েছে (${bn(pd.length)} জন):`);pd.forEach((b,i)=>L.push(bn(i+1)+'. '+nm(b)));if(!pd.length)L.push('—');
