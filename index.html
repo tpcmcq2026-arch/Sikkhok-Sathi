@@ -18166,9 +18166,9 @@ const SBJ=['গণিত','ইংরেজি','বিজ্ঞান'],SBD={'5'
 const sbTab=()=>{SM.cfg.sbr=SM.cfg.sbr&&typeof SM.cfg.sbr==='object'?SM.cfg.sbr:{};return SM.cfg.sbr};
 const sbRate=(c,n)=>{if(!n)return 0;const t=sbTab()[c]||SBD[c];return t?(+t[Math.min(n,3)-1]||0):0};
 function stSheet(id){
- const s=id?SM.st.find(x=>x.id===id):null,cls=clsList(SM.st),curY=ymOf(new Date()),cur=s?s.c:(V.S.c&&V.S.c!=='*'&&V.S.c!=='off'?V.S.c:(cls[0]||[''])[0]);
+ const s=id?SM.st.find(x=>x.id===id):null,cls=clsList(SM.st),curY=ymOf(new Date()),refY=s&&s.s&&s.s>curY?s.s:curY,cur=s?s.c:(V.S.c&&V.S.c!=='*'&&V.S.c!=='off'?V.S.c:(cls[0]||[''])[0]);
  const nextRoll=c=>Math.max(0,...actv().filter(x=>x.c===c).map(x=>+x.r||0))+1;
- const ov=s?hAt(s.fh,curY):null,ovA=ov&&ov.a!=null?+ov.a:null,isFree=ovA===0,stt=s?stStats(s):null;
+ const ov=s?hAt(s.fh,refY):null,ovA=ov&&ov.a!=null?+ov.a:null,isFree=ovA===0,stt=s?stStats(s):null;
  const bs=bList('*').filter(x=>x[0]!=='_');
  sheet(`<h3>${s?'শিক্ষার্থীর তথ্য':'নতুন শিক্ষার্থী'}</h3><p class="sub">${s?'বদলাও বা সরিয়ে দাও':'একবার লিখলেই সব জায়গায় আসবে'}</p>
  ${s?`<div class="sm-tl"><div><b>${stt.att==null?'—':bn(stt.att)+'%'}</b><small>এ মাসে উপস্থিতি</small></div><div><b style="color:${stt.due?'#dc2626':'#16a34a'}">${money(stt.due)}</b><small>মোট বাকি</small></div><div><b>${s.pc&&s.pc.length?E(bn(s.pc[s.pc.length-1].c)):'—'}</b><small>আগের শ্রেণি</small></div></div>`:''}
@@ -18195,7 +18195,7 @@ function stSheet(id){
  <div class="sm-f"><label>মাতার নাম</label><input id="sf_mn" value="${E(s?s.mn||'':'')}" autocomplete="off"></div>
  <div class="sm-g2"><div class="sm-f"><label>অভিভাবকের পেশা</label><input id="sf_gj" value="${E(s?s.gj||'':'')}"></div><div class="sm-f"><label>জরুরি নম্বর</label><input id="sf_em" type="tel" inputmode="tel" value="${E(s?s.em||'':'')}"></div></div>
  <div class="sm-f"><label>ঠিকানা</label><input id="sf_ad" value="${E(s?s.ad||'':'')}" autocomplete="off" placeholder="গ্রাম, ডাকঘর, উপজেলা"></div></div></details>
- <div class="sm-card" style="padding:12px;margin-bottom:12px"><div class="sm-g2"><div class="sm-f" style="margin:0"><label>ব্যক্তিগত মাসিক ফি</label><input id="sf_f" inputmode="numeric" value="${ovA>0?E(bn(ovA)):''}" placeholder="শ্রেণির ফি" ${isFree?'disabled':''}></div><div class="sm-f" style="margin:0"><label>কোন মাস থেকে</label><input id="sf_fm" type="month" value="${E(s?curY:ymOf(new Date()))}"></div></div>
+ <div class="sm-card" style="padding:12px;margin-bottom:12px"><div class="sm-g2"><div class="sm-f" style="margin:0"><label>ব্যক্তিগত মাসিক ফি</label><input id="sf_f" inputmode="numeric" value="${ovA>0?E(bn(ovA)):''}" placeholder="শ্রেণির ফি" ${isFree?'disabled':''}></div><div class="sm-f" style="margin:0"><label>কোন মাস থেকে</label><input id="sf_fm" type="month" value="${E(s?(ov&&ov.m?ov.m:refY):ymOf(new Date()))}"></div></div>
  <div class="sm-f" style="margin:10px 0 0"><label>কোন কোন বিষয় পড়ে (বাছলে ফি নিজে বসবে)</label><div class="sm-chs sy-wr" id="sf_sj" style="padding-bottom:2px">${SBJ.map(x=>`<button type="button" class="sm-ch${s&&(s.sj||[]).includes(x)?' on':''}" data-v="${x}">${x}</button>`).join('')}</div></div>
  <details id="sf_rt" style="margin-top:8px"><summary style="font-size:12.5px;cursor:pointer;color:var(--mut)">⚙ বিষয় অনুযায়ী ফির রেট</summary><div id="sf_rtb" style="margin-top:8px"></div></details>
  <div class="sm-sw${isFree?' on':''}" id="sf_free" style="margin:10px 0 0"><span>ফ্রি শিক্ষার্থী (ফি লাগবে না)</span><u></u></div><p class="sub" style="margin:8px 0 0;font-size:12px">ফাঁকা রাখলে শ্রেণির ফি চলবে। ফি বদলালে আগের মাসের হিসাব বদলাবে না।</p></div>
@@ -18249,8 +18249,8 @@ const AFC=Object.assign({},SM.cfg.af||{});let aft=null;const afsv=()=>{clearTime
    if(SM.st.some(x=>x.id!==(s&&s.id)&&x.c===c&&x.n===n&&x.a!==0))return toast('এই শ্রেণিতে এই নামে আগেই আছে');
    const r=en(q('#sf_r').value).replace(/\D/g,'')||(s&&s.c===c&&s.r?s.r:String(nextRoll(c))),since=q('#sf_s').value||ymOf(new Date());
    const o={id:s?s.id:uid(),sj:[...box.querySelectorAll('#sf_sj .on')].map(b=>b.dataset.v),n,e:q('#sf_e').value.trim(),sn:q('#sf_sn').value.trim(),sl:q('#sf_sl').value.trim(),be:q('#sf_be').value.trim(),sc:q('#sf_sc').value.trim(),se:q('#sf_se').value.trim(),ge:q('#sf_ge').value.trim(),c,r,b:q('#sf_b').value.trim(),sh:q('#sf_sh').value.trim(),g:q('#sf_g').value.trim(),p:q('#sf_p').value.trim(),s:since,o:q('#sf_o').value.trim(),fn:q('#sf_fn').value.trim(),dob:q('#sf_dob').value.trim(),bg:q('#sf_bg').value.trim(),sx:q('#sf_sx').value,rl:q('#sf_rl').value.trim(),mn:q('#sf_mn').value.trim(),gj:q('#sf_gj').value.trim(),em:q('#sf_em').value.trim(),ad:q('#sf_ad').value.trim(),a:s?s.a:1,fh:s?(s.fh||[]):[],pc:s?(s.pc||[]):[]};if(phs.v!==undefined)phSet(o.id,phs.v);
-   const nv=free?0:(+en(q('#sf_f').value).replace(/\D/g,'')||null),ovn=s?(()=>{const e=hAt(s.fh,curY);return e&&e.a!=null?+e.a:null})():null;
-   if(nv!==ovn){const from=(q('#sf_fm').value)||(s?curY:since);o.fh=setHist(o.fh,from,nv)}
+   const nv=free?0:(+en(q('#sf_f').value).replace(/\D/g,'')||null),ovn=s?(()=>{const e=hAt(s.fh,refY);return e&&e.a!=null?+e.a:null})():null;
+   if(nv!==ovn){const from=(q('#sf_fm').value)||(s?refY:since);o.fh=setHist(o.fh,from,nv)}
    if(s){const oc=s.c;if(oc!==c){o.pc=(o.pc||[]).concat([{c:oc,y:ymOf(new Date())}])}Object.assign(s,o);syncRos([c,oc])}else{SM.st.push(o);syncRos(c);try{LS.setItem(SDK,JSON.stringify({c:bn(c),sh:o.sh,b:o.b,be:o.be,sc:o.sc,se:o.se,rl:o.rl,ad:o.ad}))}catch(e){}}
    smSave();closeSheet();rS();toast(s?'সংরক্ষিত ✓':'যোগ হয়েছে ✓')};
   if(s){
@@ -19359,6 +19359,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v218',d:'২০২৬-১২-০৫',t:['ভর্তির মাস ভবিষ্যতের হলে (যেমন জানুয়ারি) পরে ছাত্র খুললে ব্যক্তিগত ফি ও "কোন মাস থেকে" আর হারায় না']},
 {v:'v217',d:'২০২৬-১২-০৪',t:['বিষয়ভিত্তিক ফি: শ্রেণি ৯-১০ সব ১০০০, শ্রেণি ৪ সব ৫০০ যোগ হলো']},
 {v:'v216',d:'২০২৬-১২-০৪',t:['ব্যক্তিগত ফি: গণিত/ইংরেজি/বিজ্ঞান বাছলে শ্রেণি অনুযায়ী ফি নিজে বসে (৫-৭: ১টি ৫০০, ২টি ৬০০; ৮: ১টি ৫০০, ২-৩টি ৭০০) — রেট বদলানো যায়','ছাত্রের তালিকায় বিষয় দেখায়']},
 {v:'v215',d:'২০২৬-১২-০৩',t:['শিক্ষার্থী ফরমে "ছোট নাম" (বাংলা ও ইংরেজি) — লম্বা নামের ছাত্রের নাম শুধু রেজাল্ট ট্যাবে ছোট হয়ে বসে, বাকি সব জায়গায় (প্রবেশপত্র, রিপোর্ট সহ) পুরো নাম']},
