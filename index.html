@@ -1376,7 +1376,7 @@ html[data-mode=dark] .sy-bd.r{color:#ff9b8f}html[data-mode=dark] .sy-bd.g{color:
 .gs-k{width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;flex:none;font-size:14px;color:transparent}.gs-g.d .gs-k{background:#22c55e;border-color:#22c55e;color:#fff}.gs-g small{display:block;color:var(--mut);font-size:12.5px}
 .gs-note{color:var(--mut);font-size:12.5px;margin:10px 0 6px;line-height:1.5}.gs-stars{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gs-tot{margin-left:auto;font-size:14px;color:var(--mut)}
 .gs-st{width:48px;height:48px;border-radius:12px;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:26px;filter:grayscale(1);opacity:.45;background:transparent;padding:0}.gs-st.on{filter:none;opacity:1;border:1.5px solid #f5b942}button.gs-st{cursor:pointer}
-.gs-f{border-radius:12px;padding:9px 12px;margin-top:12px;font-size:13.5px;border:1px solid var(--line);color:var(--mut)}.gs-f.ok{border-color:#22c55e;background:rgba(34,197,94,.1);color:#16a34a}.gs-f.bad{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1);color:#ef4444}
+.gs-f{border-radius:12px;padding:9px 12px;margin-top:12px;font-size:13.5px;border:1px solid var(--line);color:var(--mut)}.gs-f.ok{border-color:#22c55e;background:rgba(34,197,94,.1);color:#16a34a}.gs-f.warn{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.1);color:#d97706}.gs-f.bad{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1);color:#ef4444}
 .gs-bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:12px}.gs-bar i{display:block;height:100%;background:#22c55e;transition:width .2s}
 .gs-v{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin-bottom:8px}.gs-v>i{font-style:normal;color:var(--mut);font-size:13px;text-align:center}
 .gs-v input,.gs-e input,.gs-q{width:100%;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font-size:15px}.gs-v input:focus,.gs-e input:focus,.gs-q:focus{outline:2px solid var(--ac);border-color:transparent}
@@ -1385,6 +1385,7 @@ html[data-mode=dark] .sy-bd.r{color:#ff9b8f}html[data-mode=dark] .sy-bd.g{color:
 .gs-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.gs-r:last-child{border-bottom:0}.gs-rn small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .gs-m{display:flex;gap:2px}.gs-m span{display:inline-block;width:22px;text-align:center;font-weight:700}.gs-r .ok,.gs-rn .ok{color:#16a34a}.gs-r .no,.gs-rn .no{color:#ef4444}.gs-rs{text-align:right;min-width:54px;white-space:nowrap}.gs-rs small{display:block;font-size:12px}
 .gs-top{background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:14.5px;line-height:1.6}
+.gs-tri{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}.gs-tri small{display:block;color:var(--mut);font-size:12.5px}.gs-trb{display:flex;gap:6px}.gs-trb .btn{padding:6px 10px;font-size:13px}
 .gs-chip{display:inline-block;padding:3px 10px;margin:3px 4px 0 0;border-radius:16px;border:1px solid var(--line);font-size:13.5px}.gs-chip.hit{background:rgba(239,68,68,.12);border-color:#ef4444;color:#ef4444;font-weight:700}
 .sm-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
 .sm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}.sm-two .btn,.sm-act .btn{padding:11px 8px;border-radius:14px;white-space:normal;line-height:1.35;min-width:0}.sm-two.one{grid-template-columns:1fr}
@@ -18116,7 +18117,7 @@ function undoShow(label,snap){
  el.querySelector('button').onclick=()=>{const sn=UND&&UND.snap;if(!sn)return;try{SM=JSON.parse(sn)}catch(e){return}undoClear();smFlush();closeSheet();refresh();try{syncRos(clsList().map(x=>x[0]))}catch(e){}smHome();toast('ফিরিয়ে আনা হয়েছে ✓')};
  undT=setTimeout(undoClear,9000)}
 function miniUndo(label,fn){undoClear();const el=document.createElement('div');el.className='sm-snack';el.innerHTML='<span></span><button type="button">↩ ফিরিয়ে আনো</button><i></i>';el.querySelector('span').textContent=label;document.body.appendChild(el);el.querySelector('button').onclick=()=>{undoClear();fn();toast('ফিরিয়ে আনা হয়েছে ✓')};undT=setTimeout(undoClear,9000)}
-const refresh=()=>{for(const k of ['S','A','F','D','H','Y']){if(!$(VW[k]).classList.contains('hide')){render(k);return}}};
+const refresh=()=>{for(const k of ['S','A','F','D','H','Y','G']){if(!$(VW[k]).classList.contains('hide')){render(k);return}}};
 addEventListener('pagehide',()=>{clearTimeout(svT);smFlush()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(svT);smFlush()}});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const inst=()=>{try{return (PF().inst||DEF.inst)}catch(e){return DEF.inst}};
@@ -18144,6 +18145,7 @@ const phn=p=>{let d=en(p).replace(/\D/g,'');if(!d)return '';if(d.startsWith('880
 const waUrl=(p,t)=>'https://wa.me/'+phn(p)+'?text='+encodeURIComponent(t);
 const smsSig=()=>String(SM.cfg.sg||'TPC').trim()||'TPC';
 const smsOn=s=>!!(s&&s.mm==='s');
+const smN=s=>s?(smsOn(s)&&s.sn&&String(s.sn).trim()?String(s.sn).trim():s.n):'';
 const smsOnP=p=>{const n=phn(p);return !!n&&SM.st.some(s=>s.a!==0&&s.mm==='s'&&phn(s.p)===n)};
 const smsMob=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const smsUrl=(p,t)=>'sms:+'+phn(p)+(t?(/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t):'');
@@ -18182,7 +18184,9 @@ const gsPad=o=>{if(!Array.isArray(o.g))o.g=[0,0,0];if(!Array.isArray(o.v))o.v=[]
 function gsGet(id,ws,mk){const W=gsD().w,k=id+'|'+ws;let o=W[k];if(!o){if(!mk)return null;o=W[k]={g:[0,0,0],b:0,v:[],e:[]}}return gsPad(o)}
 const gsRd=(id,ws)=>gsGet(id,ws,false)||gsPad({g:[0,0,0],b:0,v:[],e:[]});
 const gsSt=o=>o?o.g.filter(Boolean).length+(o.b?1:0):0;
-const gsFine=(id,ws)=>{const o=gsGet(id,ws,false);return o&&ws<gsCur()&&o.g.some(x=>!x)?GSF:0};
+const gsFin=ws=>addD(ws,4)<todayS();
+const gsFine=(id,ws)=>{const o=gsGet(id,ws,false);return o&&gsFin(ws)&&o.g.some(x=>!x)?GSF:0};
+const gsPend=(id,ws)=>{const o=gsGet(id,ws,false);return o&&!gsFin(ws)&&o.g.some(x=>!x)?GSF:0};
 const gsN=w=>String(w||'').toLowerCase().replace(/[^a-z]/g,'');
 const gsStem=w=>{for(const x of ['ing','ed','es','s']){if(w.length>=x.length+2&&w.endsWith(x))return w.slice(0,-x.length)}return w};
 const gsList=(ws,c)=>{const ym=ymOf(pIso(addD(ws,4)));return inCls(c).filter(s=>!s.s||s.s<=ym).sort((a,b)=>cmpC(a.c,b.c))};
@@ -18200,13 +18204,13 @@ function gsChk(id,ws,i){const o=gsGet(id,ws,false);if(!o)return null;const w=gsN
 function gsBadges(){const id=V.G.id,ws=gsWk();for(let i=0;i<10;i++){const el=$('#gsb'+i);if(!el)continue;const c=gsChk(id,ws,i);el.className='gs-bd'+(c?' '+c.k:'');el.textContent=c?c.t:''}
  const o=gsRd(id,ws),n=o.v.filter(x=>gsN(x.w)).length,a=$('#gs_cnt'),b=$('#gs_bar');if(a)a.textContent=bn(n)+'/১০';if(b)b.style.width=n*10+'%'}
 function gsE2(){const el=$('#gs_e2');if(!el)return;const o=gsRd(V.G.id,gsWk());
- el.innerHTML=o.e.map((x,i)=>{const w=gsN(x.w),sw=gsStem(w),dup=w&&o.e.some((y,j)=>j!==i&&gsN(y.w)===w),miss=w&&[x.s1,x.s2].some(s=>s&&s.trim()&&!gsN(s).includes(sw.length>=2?sw:w));
-  return `<div class="gs-e"><input data-gew="${i}" placeholder="${bn(i+1)} নং শব্দ — যেকোনো ইংরেজি শব্দ" value="${E(x.w)}" autocapitalize="none" autocomplete="off" spellcheck="false">
-  <div class="sg"><input data-gef="s1" data-i="${i}" placeholder="বাক্য ১ (English)" value="${E(x.s1)}" autocomplete="off"><input data-gef="m1" data-i="${i}" placeholder="বাংলা অর্থ" value="${E(x.m1)}"><input data-gef="s2" data-i="${i}" placeholder="বাক্য ২ (English)" value="${E(x.s2)}" autocomplete="off"><input data-gef="m2" data-i="${i}" placeholder="বাংলা অর্থ" value="${E(x.m2)}"></div>
-  ${dup?'<div class="gs-bd r" style="margin-top:6px">⚠ এই শব্দ আরেকটি ঘরেও আছে</div>':''}${miss?'<div class="gs-bd y" style="margin-top:6px">বাক্যে "'+E(x.w)+'" শব্দটি দেখা যাচ্ছে না</div>':''}</div>`}).join('')}
+ el.innerHTML=o.e.map((x,i)=>`<div class="gs-e"><input data-gew="${i}" enterkeyhint="next" placeholder="${bn(i+1)} নং শব্দ — যেকোনো ইংরেজি শব্দ" value="${E(x.w)}" autocapitalize="none" autocomplete="off" spellcheck="false">
+  <div class="sg"><input data-gef="s1" data-i="${i}" enterkeyhint="next" placeholder="বাক্য ১ (English)" value="${E(x.s1)}" autocomplete="off"><input data-gef="m1" data-i="${i}" enterkeyhint="next" placeholder="বাংলা অর্থ" value="${E(x.m1)}" autocomplete="off"><input data-gef="s2" data-i="${i}" enterkeyhint="next" placeholder="বাক্য ২ (English)" value="${E(x.s2)}" autocomplete="off"><input data-gef="m2" data-i="${i}" enterkeyhint="next" placeholder="বাংলা অর্থ" value="${E(x.m2)}" autocomplete="off"></div><div id="gsew${i}"></div></div>`).join('');gsE2W()}
+function gsE2W(){const o=gsRd(V.G.id,gsWk());o.e.forEach((x,i)=>{const el=$('#gsew'+i);if(!el)return;const w=gsN(x.w),sw=gsStem(w),dup=w&&o.e.some((y,j)=>j!==i&&gsN(y.w)===w),miss=w&&[x.s1,x.s2].some(t=>t&&t.trim()&&!gsN(t).includes(sw.length>=2?sw:w));
+  el.innerHTML=(dup?'<div class="gs-bd r" style="margin-top:6px">⚠ এই শব্দ আরেকটি ঘরেও আছে</div>':'')+(miss?'<div class="gs-bd y" style="margin-top:6px">বাক্যে "'+E(x.w)+'" শব্দটি দেখা যাচ্ছে না</div>':'')})}
 function gsNav(){const ws=gsWk(),cur=gsCur();return `<div class="gs-nav"><button class="sm-nv" data-a="gwp">‹</button><div class="gs-wk"><b>${gsWl(ws)}${ws===cur?' · চলতি':''}</b><small>${gsRng(ws)} · শনি–বুধ</small></div><button class="sm-nv" data-a="gwn" ${ws>=cur?'disabled':''}>›</button><button class="sm-nv" data-a="gcfg" title="১ম সপ্তাহ">⚙</button></div>`}
 function gsFineBox(id,ws,o){const left=o.g.filter(x=>!x).length;
- if(ws>=gsCur())return left?`<div class="gs-f">${bn(left)}টি লক্ষ্য বাকি — সপ্তাহ শেষে একটিও বাকি থাকলে ${money(GSF)} জরিমানা</div>`:`<div class="gs-f ok">সব লক্ষ্য পূরণ ✓</div>`;
+ if(!gsFin(ws))return left?`<div class="gs-f warn">⚠ ${bn(left)}টি লক্ষ্য বাকি — এভাবে সপ্তাহ শেষ হলে ${money(GSF)} জরিমানা হবে</div>`:`<div class="gs-f ok">সব লক্ষ্য পূরণ ✓ — জরিমানা নেই</div>`;
  return left?`<div class="gs-f bad">⚠ ${bn(left)}টি লক্ষ্য অপূর্ণ — জরিমানা ${money(GSF)}</div>`:`<div class="gs-f ok">সব লক্ষ্য পূরণ ✓ — জরিমানা নেই</div>`}
 function gsPick(ws){const ec=gsEc(),list=gsList(ws,ec);let s=list.find(x=>x.id===V.G.id);if(!s){s=list[0]||null;V.G.id=s?s.id:null}
  return {ec,list,s,h:chips(clsList(actv()),ec,'data-a="gc" data-c',false)+(list.length?`<div class="gs-pk"><button class="sm-nv" data-a="gsp">‹</button><select id="gs_st">${list.map(x=>`<option value="${E(x.id)}" ${x.id===V.G.id?'selected':''}>${x.r?E(bn(x.r))+'. ':''}${E(x.n)}</option>`).join('')}</select><button class="sm-nv" data-a="gsn">›</button></div>`:'')}}
@@ -18216,34 +18220,57 @@ function gsTabW(ws){const p=gsPick(ws);if(!p.s)return p.h+`<div class="sm-emp"><
  GSN.map((g,i)=>`<div class="gs-g${o.g[i]?' d':''}" data-a="gg" data-i="${i}"><span class="gs-k">✓</span><div><b>${g[0]}</b><small>${g[1]}</small></div></div>`).join('')+
  `<div class="gs-note">পূরণ করা প্রতিটি লক্ষ্যে ১টি স্টার নিজে থেকে বসে। ৪র্থ স্টার তুমি দেবে (চাপলে বসে/উঠে যায়):</div><div class="gs-stars">`+[1,2,3].map(k=>`<span class="gs-st${c>=k?' on':''}">⭐</span>`).join('')+`<button type="button" class="gs-st${t>c?' on':''}" data-a="gb">⭐</button><div class="gs-tot">মোট <b>${bn(t)}</b>/৪</div></div>`+gsFineBox(p.s.id,ws,o)+`</div>`+
  `<div class="sm-card"><div class="gs-h"><b>ইংরেজি-১ · ১০টি নতুন শব্দ</b><span class="gs-pill" id="gs_cnt">${bn(n)}/১০</span></div><div class="gs-bar"><i id="gs_bar" style="width:${n*10}%"></i></div>`+
- o.v.slice(0,10).map((x,i)=>`<div class="gs-v"><i>${bn(i+1)}</i><input data-gv="${i}" placeholder="English" value="${E(x.w)}" autocapitalize="none" autocomplete="off" spellcheck="false"><input data-gm="${i}" placeholder="বাংলা অর্থ" value="${E(x.m)}" autocomplete="off"><div class="gs-bd" id="gsb${i}"></div></div>`).join('')+
- `<div class="gs-note">আগের যেকোনো সপ্তাহে লেখা শব্দ আবার লিখলে সাথে সাথে লাল সতর্কতা আসবে।</div></div>`+
- `<div class="sm-card"><div class="gs-h"><b>ইংরেজি-২ · ৩টি শব্দ, প্রতিটির ২টি বাক্য</b></div><div id="gs_e2"></div></div>`}
-function gsRows(ws,c){return gsList(ws,c).map(s=>{const o=gsGet(s.id,ws,false);return {s,o,t:gsSt(o),f:gsFine(s.id,ws),miss:o?GSN.map(x=>x[0]).filter((_,i)=>!o.g[i]):null}})}
-function gsFirst(ws,c){const rows=gsRows(ws,c),top=gsTop(rows),mo=gsMon(ymOf(pIso(ws))),ms=gsList(ws,c).map(s=>({s,t:(mo[s.id]||{s:0}).s})),mt=gsTop(ms);
- return {w:top.length?{n:gsNames(top),t:top[0].t}:null,m:mt.length?{n:gsNames(mt),t:mt[0].t,l:mLabel(ymOf(pIso(ws)))}:null}}
+ o.v.slice(0,10).map((x,i)=>`<div class="gs-v"><i>${bn(i+1)}</i><input data-gv="${i}" enterkeyhint="next" placeholder="English" value="${E(x.w)}" autocapitalize="none" autocomplete="off" spellcheck="false"><input data-gm="${i}" enterkeyhint="next" placeholder="বাংলা অর্থ" value="${E(x.m)}" autocomplete="off"><div class="gs-bd" id="gsb${i}"></div></div>`).join('')+
+ `<button class="btn" data-a="gtr" data-k="v" style="width:100%">🌐 খালি অর্থগুলো নিজে থেকে বসাও</button><div class="gs-note">আগের যেকোনো সপ্তাহে লেখা শব্দ আবার লিখলে সাথে সাথে লাল সতর্কতা আসবে। ইংরেজি লিখে ঘর ছাড়লে অর্থ নিজে থেকে বসবে (ইন্টারনেট লাগে), তুমি লিখলে সেটাই থাকবে।</div></div>`+
+ `<div class="sm-card"><div class="gs-h"><b>ইংরেজি-২ · ৩টি শব্দ, প্রতিটির ২টি বাক্য</b></div><div id="gs_e2"></div><button class="btn" data-a="gtr" data-k="e" style="width:100%">🌐 খালি অর্থগুলো নিজে থেকে বসাও</button></div>`}
+function gsRows(ws,c){return gsList(ws,c).map(s=>{const o=gsGet(s.id,ws,false);return {s,o,t:gsSt(o),f:gsFine(s.id,ws),p:gsPend(s.id,ws),miss:o?GSN.map(x=>x[0]).filter((_,i)=>!o.g[i]):null}})}
+const gsRq=ym=>((gsD().rq||{})[ym]===3?3:4);
+const gsTopW=rows=>gsTop(rows.filter(r=>r.o&&!r.f&&!r.p));
+function gsMonE(ym,list){const mo=gsMon(ym),need=gsRq(ym)*4;return list.map(s=>{const r=mo[s.id]||{s:0,f:0};return {s,t:r.s,f:r.f,need,ok:r.f===0&&r.s>=need}})}
+function gsFirst(ws,c){const rows=gsRows(ws,c),top=gsTopW(rows),ym=ymOf(pIso(ws)),me=gsMonE(ym,gsList(ws,c)).filter(r=>r.ok),mt=gsTop(me);
+ return {w:top.length?{n:gsNames(top),t:top[0].t}:null,m:mt.length?{n:gsNames(mt),t:mt[0].t,l:mLabel(ym)}:null}}
 function gsTabR(ws){const c=V.G.c,cl=clsList(actv()),rows=gsRows(ws,c),f=gsFirst(ws,c);
  const ch=chips(cl,c,'data-a="gc" data-c',true);
  if(!rows.length)return ch+`<div class="sm-emp"><i>📋</i><b>কোনো শিক্ষার্থী নেই</b></div>`;
  const tS=rows.reduce((a,r)=>a+r.t,0),tF=rows.reduce((a,r)=>a+r.f,0);
- return ch+(f.w||f.m?`<div class="gs-top">${f.w?`<div>🏆 এই সপ্তাহে ১ম: <b>${E(f.w.n)}</b> — ${bn(f.w.t)} ⭐</div>`:''}${f.m?`<div>👑 ${E(f.m.l)} মাসে এ পর্যন্ত ১ম: <b>${E(f.m.n)}</b> — ${bn(f.m.t)} ⭐</div>`:''}</div>`:'')+
+ return ch+(f.w||f.m?`<div class="gs-top">${f.w?`<div>🏆 এই সপ্তাহে ১ম: <b>${E(f.w.n)}</b> — ${bn(f.w.t)} ⭐</div>`:''}${f.m?`<div>👑 ${E(f.m.l)} মাসের Student of the Month: <b>${E(f.m.n)}</b> — ${bn(f.m.t)} ⭐</div>`:''}</div>`:'')+
  `<div class="sm-two"><button class="btn p" data-a="gx" data-k="pdf">📄 PDF (সাদা-কালো)</button><button class="btn" data-a="gx" data-k="img">🖼 ছবি (রঙিন)</button></div>`+
- `<div class="sm-card" style="padding:4px 14px">`+rows.map(r=>`<div class="gs-r" data-a="gopen" data-id="${E(r.s.id)}"><div class="gs-rn"><b>${E(r.s.n)}</b><small>শ্রেণি ${E(bn(r.s.c))}${r.s.r?' · রোল '+E(bn(r.s.r)):''}${r.o?(r.miss.length?' · <span class="no">করেনি: '+r.miss.join(', ')+'</span>':' · <span class="ok">সব পূরণ</span>'):' · রেকর্ড নেই'}</small></div><div class="gs-m">${r.o?r.o.g.map(x=>`<span class="${x?'ok':'no'}">${x?'✓':'✗'}</span>`).join(''):'<span>—</span>'}</div><div class="gs-rs"><b>${bn(r.t)}</b> ⭐${r.f?`<small class="no">${money(r.f)}</small>`:''}</div></div>`).join('')+`</div>`+
- `<div class="gs-note" style="text-align:center">মোট স্টার ${bn(tS)} ⭐ · জরিমানা ${tF?money(tF):'নেই'}</div>`}
-function gsTabS(ws){const c=V.G.c,cl=clsList(actv()),cur=ymOf(new Date());let mm=V.G.m||ymOf(pIso(ws));if(mm>cur)mm=cur;V.G.m=mm;const mo=gsMon(mm);
- const rows=gsList(gsCur(),c).filter(s=>!s.s||s.s<=mm).map(s=>({s,t:(mo[s.id]||{s:0}).s,f:(mo[s.id]||{f:0}).f})).sort((a,b)=>b.t-a.t||cmpC(a.s.c,b.s.c)||a.s.n.localeCompare(b.s.n,'bn'));
- const top=gsTop(rows),topIds=new Set(top.map(x=>x.s.id));
+ `<div class="sm-card" style="padding:4px 14px">`+rows.map(r=>`<div class="gs-r" data-a="gopen" data-id="${E(r.s.id)}"><div class="gs-rn"><b>${E(r.s.n)}</b><small>শ্রেণি ${E(bn(r.s.c))}${r.s.r?' · রোল '+E(bn(r.s.r)):''}${r.o?(r.miss.length?' · <span class="no">করেনি: '+r.miss.join(', ')+'</span>':' · <span class="ok">সব পূরণ</span>'):' · রেকর্ড নেই'}</small></div><div class="gs-m">${r.o?r.o.g.map(x=>`<span class="${x?'ok':'no'}">${x?'✓':'✗'}</span>`).join(''):'<span>—</span>'}</div><div class="gs-rs"><b>${bn(r.t)}</b> ⭐${r.f?`<small class="no">জরিমানা ${money(r.f)}</small>`:r.p?`<small style="color:#d97706">জরিমানা ${money(r.p)}*</small>`:''}</div></div>`).join('')+`</div>`+
+ `<div class="gs-note" style="text-align:center">মোট স্টার ${bn(tS)} ⭐ · জরিমানা ${tF?money(tF):'নেই'}${rows.some(r=>r.p)?'<br>* সপ্তাহ এখনো শেষ হয়নি — এভাবে শেষ হলে এই জরিমানা হবে (মোটে ধরা হয়নি)':''}</div>`}
+function gsTabS(ws){const c=V.G.c,cl=clsList(actv()),cur=ymOf(new Date());let mm=V.G.m||ymOf(pIso(ws));if(mm>cur)mm=cur;V.G.m=mm;
+ const rq=gsRq(mm),need=rq*4,rows=gsMonE(mm,gsList(gsCur(),c).filter(s=>!s.s||s.s<=mm)).sort((a,b)=>(b.ok-a.ok)||b.t-a.t||cmpC(a.s.c,b.s.c)||a.s.n.localeCompare(b.s.n,'bn')),top=gsTop(rows.filter(r=>r.ok)),topIds=new Set(top.map(x=>x.s.id));
  return chips(cl,c,'data-a="gc" data-c',true)+`<div class="gs-nav"><button class="sm-nv" data-a="gmp">‹</button><div class="gs-wk"><b>${mLabel(mm)}</b><small>Student of the Month · স্টার তালিকা</small></div><button class="sm-nv" data-a="gmn" ${mm>=cur?'disabled':''}>›</button></div>`+
- (top.length?`<div class="gs-top">👑 ১ম: <b>${E(gsNames(top))}</b> — ${bn(top[0].t)} ⭐</div>`:'')+
- (rows.length?`<div class="sm-card" style="padding:4px 14px">`+rows.map((r,i)=>`<div class="gs-r"><div class="gs-rn"><b>${bn(i+1)}. ${E(r.s.n)} ${topIds.has(r.s.id)?'👑':''}</b><small>শ্রেণি ${E(bn(r.s.c))}${r.f?' · জরিমানা '+money(r.f):''}</small></div>${topIds.has(r.s.id)?`<button class="btn" style="padding:6px 10px;font-size:13px" data-a="gcert" data-id="${E(r.s.id)}">🏆 সার্টিফিকেট</button>`:'<span></span>'}<div class="gs-rs"><b>${bn(r.t)}</b> ⭐</div></div>`).join('')+`</div>`:`<div class="sm-emp"><i>⭐</i><b>কোনো শিক্ষার্থী নেই</b></div>`)}
+ `<div class="sm-card"><div class="gs-h"><b>এই মাসে কয় সপ্তাহের পূর্ণ স্টার লাগবে?</b></div><div class="sm-tabs" style="margin-bottom:8px">${[[3,'৩ সপ্তাহ · ১২ ⭐'],[4,'৪ সপ্তাহ · ১৬ ⭐']].map(x=>`<button data-a="greq" data-v="${x[0]}" class="${rq===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="gs-note" style="margin:0">যোগ্য হতে: মাসে একবারও জরিমানা হবে না + মোট ${bn(need)} স্টার পেতে হবে।</div></div>`+
+ (top.length?`<div class="gs-top">👑 Student of the Month: <b>${E(gsNames(top))}</b> — ${bn(top[0].t)} ⭐</div>`:`<div class="gs-f">এই মাসে এখনো কেউ যোগ্য নয় (জরিমানা ছাড়া ${bn(need)} স্টার লাগবে)</div>`)+
+ (rows.length?`<div class="sm-card" style="padding:4px 14px">`+rows.map((r,i)=>`<div class="gs-r"><div class="gs-rn"><b>${bn(i+1)}. ${E(r.s.n)} ${topIds.has(r.s.id)?'👑':''}</b><small>শ্রেণি ${E(bn(r.s.c))} · ${r.ok?'<span class="ok">✅ যোগ্য</span>':r.f?'<span class="no">জরিমানা হয়েছে — যোগ্য নয়</span>':'আরও '+bn(Math.max(0,need-r.t))+' স্টার দরকার'}${r.f&&r.ok===false&&false?'':''}</small></div>${topIds.has(r.s.id)?`<button class="btn" style="padding:6px 10px;font-size:13px" data-a="gcert" data-id="${E(r.s.id)}">🏆 সার্টিফিকেট</button>`:'<span></span>'}<div class="gs-rs"><b>${bn(r.t)}</b>/${bn(need)} ⭐${r.f?`<small class="no">জরিমানা ${money(r.f)}</small>`:''}</div></div>`).join('')+`</div>`:`<div class="sm-emp"><i>⭐</i><b>কোনো শিক্ষার্থী নেই</b></div>`)}
 function gsKRes(){const el=$('#gs_kr');if(!el)return;const id=V.G.id,q=gsN(V.G.q),sq=gsStem(q),W=gsD().w,wk=[];
  for(const k in W){const j=k.lastIndexOf('|');if(k.slice(0,j)===id)wk.push(k.slice(j+1))}wk.sort().reverse();let h='',hit=[];
  wk.forEach(w=>{const ws=gsPad(W[id+'|'+w]).v.filter(x=>x.w.trim());if(!ws.length)return;h+=`<div class="sm-card"><div class="gs-h"><b>${gsWl(w)}</b><span class="gs-pill">${gsRng(w)}</span></div>`+ws.map(x=>{const n=gsN(x.w),m=q&&(n===q||gsStem(n)===sq);if(m)hit.push(w);return `<span class="gs-chip${m?' hit':''}">${E(x.w)}${x.m?' · '+E(x.m):''}</span>`}).join('')+'</div>'});
  el.innerHTML=(q?hit.length?`<div class="gs-f bad">⚠ আগেই লেখা হয়েছে: ${[...new Set(hit)].map(gsWl).join(', ')}</div>`:`<div class="gs-f ok">✓ নতুন শব্দ — এই শিক্ষার্থী আগে লেখেনি</div>`:'')+(h||'<div class="sm-emp"><i>🔍</i><b>এখনো কোনো শব্দ লেখা হয়নি</b></div>')}
 function gsTabK(ws){const p=gsPick(ws);if(!p.s)return p.h+`<div class="sm-emp"><i>👥</i><b>কোনো শিক্ষার্থী নেই</b></div>`;return p.h+`<div class="sm-card"><div class="gs-h"><b>শব্দ খোঁজো</b></div><input class="gs-q" id="gs_q" placeholder="ইংরেজি শব্দ লেখো — ${E(p.s.n)} আগে লিখেছে কিনা দেখো" value="${E(V.G.q)}" autocomplete="off" autocapitalize="none" spellcheck="false"></div><div id="gs_kr"></div>`}
+function gsKeys(kind,ws){const W=gsD().w,v=V.G,out=[],ids=new Set(SM.st.filter(s=>v.c==='*'||s.c===v.c).map(s=>s.id)),mm=v.m||ymOf(pIso(ws));
+ for(const k in W){const j=k.lastIndexOf('|'),id=k.slice(0,j),w=k.slice(j+1);
+  if(kind==='w'){if(id===v.id&&w===ws)out.push(k)}
+  else if(kind==='r'){if(w===ws&&(v.c==='*'||ids.has(id)))out.push(k)}
+  else if(ymOf(pIso(w))===mm&&(v.c==='*'||ids.has(id)))out.push(k)}
+ return out}
+function gsDelBtn(ws){const k=V.G.t==='w'?'w':V.G.t==='r'?'r':V.G.t==='s'?'m':'';if(!k)return'';const n=gsKeys(k,ws).length;if(!n)return'';const v=V.G,mm=v.m||ymOf(pIso(ws)),cl=v.c==='*'?'সব শ্রেণির':'শ্রেণি '+bn(v.c)+'-এর';
+ const lb=k==='w'?'এই ছাত্রের এই সপ্তাহের রেকর্ড মুছো':k==='r'?gsWl(ws)+'-এর '+cl+' সব রেকর্ড মুছো':mLabel(mm)+' মাসের '+cl+' সব রেকর্ড মুছো';
+ return `<button class="btn" data-a="gdel" data-k="${k}" style="width:100%;margin-top:6px;color:var(--red)">🗑 ${lb}</button>`}
+function gsDelDo(k){const ws=gsWk(),v=V.G,ks=gsKeys(k,ws);if(!ks.length)return;const mm=v.m||ymOf(pIso(ws)),cl=v.c==='*'?'সব শ্রেণির':'শ্রেণি '+bn(v.c)+'-এর';
+ const what=k==='w'?'এই ছাত্রের '+gsWl(ws)+'-এর রেকর্ড':k==='r'?gsWl(ws)+'-এর '+cl+' সব রেকর্ড':mLabel(mm)+' মাসের '+cl+' সব রেকর্ড';
+ confirmBox('🗑 '+what+' ('+bn(ks.length)+'টি) ট্র্যাশে পাঠাবে?<br><small style="color:var(--mut)">লক্ষ্য, স্টার, জরিমানা, শব্দ ও বাক্য — সব তালিকা থেকে সরে যাবে (ওই শব্দগুলো আর "আগে লেখা হয়েছে" বলে ধরা পড়বে না)। ট্র্যাশে ৩০ দিন থাকবে — ফিরিয়ে আনা বা চিরতরে মুছে ফেলা যাবে।</small>',()=>{const sn=undoPrep(),d={};ks.forEach(x=>{d[x]=gsD().w[x];delete gsD().w[x]});gsTrash().unshift({id:uid(),at:Date.now(),lb:what,d});smSave();rG();undoShow('ট্র্যাশে পাঠানো হয়েছে',sn)},'ট্র্যাশে পাঠাও')}
+const gsTrash=()=>{const g=gsD();if(!Array.isArray(g.tr))g.tr=[];const t=Date.now()-30*864e5;g.tr=g.tr.filter(x=>x&&x.d&&x.at>t);return g.tr};
+function gsTrashSheet(){const tr=gsTrash(),W=()=>gsD().w;
+ sheet(`<h3>🗑 গোল স্টার ট্র্যাশ</h3><p class="sub">মুছে ফেলা রেকর্ড ৩০ দিন এখানে থাকে। ফিরিয়ে আনা বা চিরতরে মুছে ফেলা যায়।</p>`+(tr.length?tr.map(x=>{const d=new Date(x.at);return `<div class="gs-tri"><div><b>${E(x.lb)}</b><small>${bn(Object.keys(x.d).length)}টি রেকর্ড · ${bn(d.getDate())} ${MO[d.getMonth()]} মুছেছে</small></div><div class="gs-trb"><button class="btn" data-ti="${E(x.id)}" data-tk="r">↩ ফিরিয়ে আনো</button><button class="btn" data-ti="${E(x.id)}" data-tk="d" style="color:var(--red)">❌ চিরতরে মুছো</button></div></div>`}).join('')+`<div class="sm-btns"><button class="btn" id="gt_e" style="color:var(--red)">ট্র্যাশ খালি করো</button><button class="btn p" id="gt_x">বন্ধ</button></div>`:`<div class="sm-emp"><i>🗑</i><b>ট্র্যাশ খালি</b></div><div class="sm-btns"><button class="btn p" id="gt_x">বন্ধ</button></div>`),box=>{
+  box.querySelector('#gt_x').onclick=closeSheet;
+  const e=box.querySelector('#gt_e');if(e)e.onclick=()=>confirmBox('ট্র্যাশের সব ('+bn(tr.length)+'টি) রেকর্ড চিরতরে মুছে যাবে। আর ফিরিয়ে আনা যাবে না।',()=>{const sn=undoPrep();gsD().tr=[];smSave();gsTrashSheet();rG();undoShow('ট্র্যাশ খালি করা হয়েছে',sn)},'চিরতরে মুছো');
+  box.querySelectorAll('[data-ti]').forEach(bt=>bt.onclick=()=>{const g=gsD(),x=gsTrash().find(y=>y.id===bt.dataset.ti);if(!x)return;
+   if(bt.dataset.tk==='r'){let n=0,sk=0;for(const k in x.d){if(W()[k])sk++;else{W()[k]=x.d[k];n++}}g.tr=gsTrash().filter(y=>y!==x);smSave();gsTrashSheet();rG();toast('ফিরিয়ে আনা হয়েছে ('+bn(n)+'টি)'+(sk?' · '+bn(sk)+'টি আগে থেকেই ছিল, বাদ':''))}
+   else confirmBox('"'+x.lb+'" চিরতরে মুছে যাবে। আর ফিরিয়ে আনা যাবে না।',()=>{const sn=undoPrep();g.tr=gsTrash().filter(y=>y!==x);smSave();gsTrashSheet();rG();undoShow('চিরতরে মুছে ফেলা হয়েছে',sn)},'চিরতরে মুছো')})})}
 function rG(){const b=$('#smGb');if(!b)return;const v=V.G,ws=gsWk(),y=window.scrollY,sc=[...b.querySelectorAll('.sm-chs')].map(e=>e.scrollLeft);
  const tabs=`<div class="sm-tabs">${[['w','✏️ সপ্তাহ'],['r','📋 রিপোর্ট'],['s','⭐ স্টার'],['k','🔍 শব্দ']].map(x=>`<button data-a="gt" data-v="${x[0]}" class="${v.t===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>`;
- b.innerHTML=tabs+(v.t==='s'?'':gsNav())+({w:gsTabW,r:gsTabR,s:gsTabS,k:gsTabK})[v.t](ws);
+ b.innerHTML=tabs+(v.t==='s'?'':gsNav())+({w:gsTabW,r:gsTabR,s:gsTabS,k:gsTabK})[v.t](ws);b.insertAdjacentHTML('beforeend',gsDelBtn(ws)+(gsTrash().length?`<button class="btn" data-a="gtrash" style="width:100%;margin-top:6px">🗑 ট্র্যাশ (${bn(gsTrash().length)})</button>`:''));
  b.querySelectorAll('.sm-chs').forEach((e,i)=>{if(sc[i])e.scrollLeft=sc[i]});
  if(v.t==='w'){gsBadges();gsE2()}if(v.t==='k')gsKRes();window.scrollTo(0,y)}
 /* --- ছাপা/ছবি --- */
@@ -18255,11 +18282,11 @@ function gsRepPages(ws,c,col){const P=gsPageCss(col),rows=gsRows(ws,c),f=gsFirst
  let idx=0;
  return pg.map((rs,pi)=>{const last=pi===N-1;
   const head=pi===0?`<div style="text-align:center;margin-bottom:10px"><div style="font-size:28px;font-weight:700;color:${P.h}">${E(inst())}</div><div style="font-size:20px;font-weight:700;margin-top:2px">উইকলি গোল স্টার — সাপ্তাহিক রিপোর্ট</div><div style="font-size:14.5px;margin-top:3px">${gsWl(ws)} · ${gsRng(ws)} · ${cn}</div></div>`+
-   (f.w||f.m?`<div style="border:1.5px solid ${P.ln};background:${P.tp};border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:15px;line-height:1.6">${f.w?`<div>★ এই সপ্তাহে ১ম: <b>${E(f.w.n)}</b> — ${bn(f.w.t)} স্টার</div>`:''}${f.m?`<div>★ ${E(f.m.l)} মাসে এ পর্যন্ত ১ম: <b>${E(f.m.n)}</b> — ${bn(f.m.t)} স্টার</div>`:''}</div>`:''):
+   (f.w||f.m?`<div style="border:1.5px solid ${P.ln};background:${P.tp};border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:15px;line-height:1.6">${f.w?`<div>★ এই সপ্তাহে ১ম: <b>${E(f.w.n)}</b> — ${bn(f.w.t)} স্টার</div>`:''}${f.m?`<div>★ ${E(f.m.l)} মাসের Student of the Month: <b>${E(f.m.n)}</b> — ${bn(f.m.t)} স্টার</div>`:''}</div>`:''):
    `<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;color:${P.h}"><b>${E(inst())} — গোল স্টার রিপোর্ট</b><span>${gsWl(ws)} · ${gsRng(ws)}</span></div>`;
-  const body=rs.map(r=>{idx++;const o=r.o;return `<tr style="height:36px;background:${idx%2?'#fff':P.alt}"><td style="${td};text-align:center">${bn(r.s.r||idx)}</td><td style="${td}"><div style="max-height:32px;overflow:hidden;line-height:1.15;font-weight:700;font-size:${r.s.n.length>26?12:13.5}px">${E(r.s.n)}</div></td><td style="${td};text-align:center">${E(bn(r.s.c))}</td>${o?o.g.map(x=>`<td style="${td};text-align:center;font-size:17px;font-weight:700;color:${x?P.ok:P.no}">${x?'✓':'✗'}</td>`).join(''):`<td colspan="3" style="${td};text-align:center;color:#777">রেকর্ড নেই</td>`}<td style="${td};text-align:center;color:${P.st};font-weight:700">${o?bn(r.t)+' ★':'—'}</td><td style="${td};text-align:center;color:${r.f?P.no:'#000'}">${r.f?money(r.f):'—'}</td><td style="${td};font-size:12px"><div style="max-height:32px;overflow:hidden;line-height:1.15">${o?(r.miss.length?'করেনি: <b>'+r.miss.join(', ')+'</b>':'সব পূরণ'):''}</div></td></tr>`}).join('');
+  const body=rs.map(r=>{idx++;const o=r.o;return `<tr style="height:36px;background:${idx%2?'#fff':P.alt}"><td style="${td};text-align:center">${bn(r.s.r||idx)}</td><td style="${td}"><div style="max-height:32px;overflow:hidden;line-height:1.15;font-weight:700;font-size:${r.s.n.length>26?12:13.5}px">${E(r.s.n)}</div></td><td style="${td};text-align:center">${E(bn(r.s.c))}</td>${o?o.g.map(x=>`<td style="${td};text-align:center;font-size:17px;font-weight:700;color:${x?P.ok:P.no}">${x?'✓':'✗'}</td>`).join(''):`<td colspan="3" style="${td};text-align:center;color:#777">রেকর্ড নেই</td>`}<td style="${td};text-align:center;color:${P.st};font-weight:700">${o?bn(r.t)+' ★':'—'}</td><td style="${td};text-align:center;color:${r.f||r.p?P.no:'#000'}">${r.f?money(r.f):r.p?money(r.p)+'*':'—'}</td><td style="${td};font-size:12px"><div style="max-height:32px;overflow:hidden;line-height:1.15">${o?(r.miss.length?'করেনি: <b>'+r.miss.join(', ')+'</b>':'সব পূরণ'):''}</div></td></tr>`}).join('');
   const tot=last?`<tr style="height:34px"><td colspan="6" style="${td};text-align:right"><b>মোট</b></td><td style="${td};text-align:center"><b>${bn(tS)} ★</b></td><td style="${td};text-align:center"><b>${tF?money(tF):'—'}</b></td><td style="${td}"></td></tr>`:'';
-  const foot=last?`<div style="margin-top:10px;font-size:12px;color:#444;line-height:1.6">✓ = পূরণ &nbsp; ✗ = পূরণ হয়নি &nbsp;·&nbsp; প্রতিটি পূরণ করা লক্ষ্যে ১ স্টার, ৪র্থ স্টার শিক্ষক দেন &nbsp;·&nbsp; যেকোনো একটি লক্ষ্য অপূর্ণ থাকলে ${money(GSF)} জরিমানা</div>`:'';
+  const foot=last?`<div style="margin-top:10px;font-size:12px;color:#444;line-height:1.6">✓ = পূরণ &nbsp; ✗ = পূরণ হয়নি &nbsp;·&nbsp; প্রতিটি পূরণ করা লক্ষ্যে ১ স্টার, ৪র্থ স্টার শিক্ষক দেন &nbsp;·&nbsp; যেকোনো একটি লক্ষ্য অপূর্ণ থাকলে ${money(GSF)} জরিমানা${rows.some(r=>r.p)?'<br>* সপ্তাহ এখনো শেষ হয়নি — এভাবে শেষ হলে এই জরিমানা হবে (মোটে ধরা হয়নি)':''}</div>`:'';
   return `<div style="width:794px;height:1123px;box-sizing:border-box;padding:28px;background:#fff;color:#000;position:relative;overflow:hidden">${head}<table style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:36px"><col style="width:186px"><col style="width:54px"><col style="width:56px"><col style="width:56px"><col style="width:56px"><col style="width:62px"><col style="width:66px"><col></colgroup><tr><th style="${th}">রোল</th><th style="${th}">শিক্ষার্থী</th><th style="${th}">শ্রেণি</th><th style="${th}">গণিত</th><th style="${th}">ইংরেজি-১</th><th style="${th}">ইংরেজি-২</th><th style="${th}">স্টার</th><th style="${th}">জরিমানা</th><th style="${th}">মন্তব্য</th></tr>${body}${tot}</table>${foot}${N>1?`<div style="position:absolute;bottom:14px;right:28px;font-size:12px;color:#555">পাতা ${bn(pi+1)}/${bn(N)}</div>`:''}</div>`})}
 const GSCCSS=`.gsc{width:1123px;height:794px;position:relative;background:#fff;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#0a3558}.gsc .bg{position:absolute;left:0;top:0;width:1123px;height:794px}.gsc>div{position:absolute;left:0;right:0;text-align:center}
 .gsc .t1{top:34px;font:600 52px 'Cinzel',Georgia,serif;letter-spacing:9px;color:#f3d57f}.gsc .t2{top:102px;font:500 20px 'Cinzel',Georgia,serif;letter-spacing:7px;color:#f3d57f}.gsc .t3{top:265px;font-size:15px;font-weight:600;letter-spacing:5px}.gsc .t4{top:302px;font-size:13px;font-weight:600;letter-spacing:4px;color:#555}
@@ -18296,6 +18323,36 @@ function gsCertSheet(id){const s=SM.st.find(x=>x.id===id);if(!s)return;const ws=
  <div class="sm-two"><button class="btn p" id="gc_i">🖼 ছবি (রঙিন)</button><button class="btn" id="gc_p">📄 PDF</button></div><div class="sm-btns"><button class="btn" id="gc_x">বন্ধ</button></div>`,box=>{
   const Q=q=>box.querySelector(q),go=k=>{const nm=Q('#gc_n').value.trim();if(!nm)return toast('ইংরেজি নাম লেখো');const h=gsCertHtml(nm,Q('#gc_c').value.trim(),Q('#gc_m').value.trim(),t);gsOut([h],1123,794,k,'Certificate-'+nm.replace(/[^A-Za-z0-9]+/g,'-'),true)};
   Q('#gc_x').onclick=closeSheet;Q('#gc_i').onclick=()=>go('img');Q('#gc_p').onclick=()=>go('pdf')})}
+/* --- Gemini দিয়ে বাংলা অর্থ (প্রশ্নপত্রের Gemini কী ব্যবহার হয়) --- */
+const GSM=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.1-flash-lite'];let gsErrT=0;
+const gsKey=()=>{try{return String((J('trsm_qai',{})||{}).gemini||'').trim()}catch(e){return''}};
+async function gsGem(items){const key=gsKey();if(!key)throw new Error('nokey');let last='';
+ const sys='You translate English school text to Bengali for students of class 5-9. Input is a JSON array of {id,kind,text}. kind "w" = a single English word or phrase: give its most common simple Bengali meaning (one or at most two short meanings separated by comma; no explanation). kind "s" = an English sentence: give a natural, simple Bengali translation. Reply ONLY with a JSON object mapping each id to the Bengali text.';
+ for(const m of GSM){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let r;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({system_instruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:JSON.stringify(items.map(x=>({id:x.id,kind:x.kind,text:x.text})))}]}],generationConfig:{temperature:.2,maxOutputTokens:2000,responseMimeType:'application/json'}})})}finally{clearTimeout(tm)}
+   const d=await r.json();if(!r.ok){last=(d.error&&d.error.message)||('Gemini '+r.status);if([400,401,403].includes(r.status))break;continue}
+   const t=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').replace(/^```(?:json)?|```$/g,'').trim();
+   const o=JSON.parse(t);if(o&&typeof o==='object')return o}catch(e){last=e.name==='AbortError'?'সময় শেষ':(e.message||'নেট সমস্যা')}}
+ throw new Error(last||'Gemini error')}
+function gsTrErr(e,manual){if(e&&e.message==='nokey')return toast('Gemini কী নেই — প্রশ্নপত্র অংশে 🔑 থেকে কী দাও');if(manual||Date.now()-gsErrT>60000){gsErrT=Date.now();toast('অর্থ আনা যায়নি — নেট দেখো বা হাতে লেখো')}}
+/* কাজ: {id,ws,ref:{t:'v',i}|{t:'e',i,f}, text} */
+const gsGetRef=(o,r)=>r.t==='v'?{en:o.v[r.i].w,m:o.v[r.i].m,a:o.v[r.i].a,set:(m)=>{o.v[r.i].m=m;o.v[r.i].a=1},clr:()=>{o.v[r.i].m='';o.v[r.i].a=0}}:{en:o.e[r.i][r.f],m:o.e[r.i][r.f==='s1'?'m1':'m2'],a:o.e[r.i][r.f==='s1'?'a1':'a2'],set:(m)=>{const k=r.f==='s1'?'m1':'m2';o.e[r.i][k]=m;o.e[r.i][r.f==='s1'?'a1':'a2']=1},clr:()=>{const k=r.f==='s1'?'m1':'m2';o.e[r.i][k]='';o.e[r.i][r.f==='s1'?'a1':'a2']=0}};
+const gsMEl=r=>r.t==='v'?$('#smGb [data-gm="'+r.i+'"]'):$('#smGb [data-gef="'+(r.f==='s1'?'m1':'m2')+'"][data-i="'+r.i+'"]');
+async function gsTr(id,ws,refs,manual){const o=gsGet(id,ws,true),jobs=[];
+ refs.forEach(r=>{const g=gsGetRef(o,r),en=String(g.en||'').trim();if(g.a&&!manual){g.clr();const el=V.G.id===id&&gsWk()===ws&&gsMEl(r);if(el)el.value=''}if(!en||String(g.m||'').trim())return;jobs.push({r,en,k:(r.t==='v'?'v':r.f)+r.i})});
+ smSave();if(!jobs.length){if(manual)toast('সব অর্থ আগে থেকেই আছে');return}
+ const same=()=>V.G.id===id&&gsWk()===ws,els=jobs.map(j=>same()?gsMEl(j.r):null);els.forEach(e=>{if(e)e.placeholder='অর্থ আসছে…'});
+ try{const res=await gsGem(jobs.map(j=>({id:j.k,kind:j.r.t==='v'?'w':'s',text:j.en})));const o2=gsGet(id,ws,true);let n=0;
+  jobs.forEach(j=>{const g=gsGetRef(o2,j.r),m=String(res[j.k]==null?'':res[j.k]).trim();if(!m||String(g.en||'').trim()!==j.en||String(g.m||'').trim())return;g.set(m);n++;const el=same()?gsMEl(j.r):null;if(el)el.value=m});
+  smSave();if(manual&&!n)toast('অর্থ পাওয়া যায়নি')}
+ catch(e){gsTrErr(e,manual)}
+ finally{jobs.forEach(j=>{const el=same()?gsMEl(j.r):null;if(el)el.placeholder='বাংলা অর্থ'})}}
+function gsAuto(t){const v=V.G,d=t.dataset;if(!v.id)return;const ws=gsWk();
+ if(d.gv!==undefined)gsTr(v.id,ws,[{t:'v',i:+d.gv}],false);
+ else if(d.gef==='s1'||d.gef==='s2')gsTr(v.id,ws,[{t:'e',i:+d.i,f:d.gef}],false)}
+function gsTrAll(k){const v=V.G;if(!v.id)return;const o=gsRd(v.id,gsWk()),refs=[];
+ if(k==='v')o.v.forEach((x,i)=>{if(x.w.trim()&&!String(x.m||'').trim())refs.push({t:'v',i})});
+ else o.e.forEach((x,i)=>{['s1','s2'].forEach(f=>{if(String(x[f]||'').trim()&&!String(x[f==='s1'?'m1':'m2']||'').trim())refs.push({t:'e',i,f})})});
+ if(!refs.length)return toast('অর্থ বসানোর মতো খালি ঘর নেই');gsTr(v.id,gsWk(),refs,true)}
 function gsCfg(){const w0=gsW0();sheet(`<h3>⚙ ১ম সপ্তাহ</h3><p class="sub">কোন সপ্তাহকে "১ নং সপ্তাহ" ধরা হবে, সেখান থেকে সপ্তাহ গোনা হবে।</p><div class="sm-f"><label>১ম সপ্তাহের যেকোনো তারিখ</label><input id="gw_d" type="date" value="${E(w0)}"></div><div class="sm-btns"><button class="btn" id="gw_x">বাতিল</button><button class="btn p" id="gw_ok">সেভ করো</button></div>`,box=>{
  box.querySelector('#gw_x').onclick=closeSheet;box.querySelector('#gw_ok').onclick=()=>{const d=box.querySelector('#gw_d').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast('তারিখ বেছে নাও');gsD().w0=gsWs(d);smSave();closeSheet();rG()}})}
 
@@ -18339,7 +18396,7 @@ function stSheet(id){
  ${phHTML()}
  <div class="sm-f"><label>নাম *</label><input id="sf_n" value="${E(s?s.n:'')}" autocomplete="off" placeholder="শিক্ষার্থীর নাম"></div>
  <div class="sm-f"><label>ইংরেজি নাম (ঐচ্ছিক)</label><input id="sf_e" value="${E(s?s.e||'':'')}" autocomplete="off" placeholder="যেমন: Rahim Uddin" style="direction:ltr"><p class="sub" style="margin:6px 2px 0;font-size:12px">ইংরেজি মোডে প্রবেশপত্র ও রিপোর্টে এই নাম বসবে। রেজাল্ট শিটে ইংরেজি নাম থাকলে সেখান থেকে রেজাল্ট মেলাতেও কাজে লাগবে।</p></div>
- <div class="sm-card" style="padding:10px 12px;margin-bottom:12px"><b style="font-size:13px">✂️ নাম বড় হলে — রেজাল্টে ছোট নাম</b><p class="sub" style="margin:4px 0 8px;font-size:12px">ফাঁকা রাখলে পুরো নামই বসবে। এখানে লিখলে শুধু রেজাল্ট ট্যাবে এই নাম আসবে; বাকি সব জায়গায় (প্রবেশপত্র, রিপোর্ট সহ) পুরো নাম।</p>
+ <div class="sm-card" style="padding:10px 12px;margin-bottom:12px"><b style="font-size:13px">✂️ নাম বড় হলে — রেজাল্টে ছোট নাম</b><p class="sub" style="margin:4px 0 8px;font-size:12px">ফাঁকা রাখলে পুরো নামই বসবে। এখানে লিখলে রেজাল্ট ট্যাবে এবং SMS বার্তায় (যে শিক্ষার্থীর মোড SMS) এই ছোট নাম আসবে — SMS-এর অক্ষর কমে। বাকি সব জায়গায় (WhatsApp, প্রবেশপত্র, রিপোর্ট সহ) পুরো নাম।</p>
  <div class="sm-f"><label>রেজাল্টে যে নাম দেখাবে (ঐচ্ছিক)</label><input id="sf_sn" value="${E(s?s.sn||'':'')}" autocomplete="off" placeholder="যেমন: আব্দুল্লাহ আল মামুন"></div>
  <div class="sm-f" style="margin-bottom:0"><label>রেজাল্টে ইংরেজি নাম (ঐচ্ছিক)</label><input id="sf_sl" value="${E(s?s.sl||'':'')}" autocomplete="off" placeholder="যেমন: Abdullah Al Mamun" style="direction:ltr"></div></div>
  <div class="sm-g2"><div class="sm-f"><label>শ্রেণি *</label><input id="sf_c" value="${E(bn(cur||''))}" autocomplete="off" placeholder="যেমন: ৮"></div><div class="sm-f"><label>রোল</label><input id="sf_r" inputmode="numeric" value="${E(s&&s.r?bn(s.r):'')}" placeholder="অটো"></div></div>
@@ -18540,7 +18597,7 @@ function absSheet(){
  sheet(`<h3>অনুপস্থিতদের জানাও</h3><p class="sub">প্রতিটা অভিভাবকের WhatsApp-এ আলাদা করে খুলবে। বার্তা বদলাতে ফি → সেটিংস।</p>
  ${ab.map(s=>`<div class="sm-hi" style="border-top:0"><span><b>${E(s.n)}</b><br><small style="color:var(--mut)">${s.p?E(bn(s.p)):'নম্বর নেই'}</small></span><button class="btn s p" style="color:#fff" data-s="${s.id}">${v.sent&&v.sent[v.d+s.id]?'✓ আবার':'পাঠাও'}</button></div>`).join('')}`,box=>{
   box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=SM.st.find(x=>x.id===b.dataset.s);v.sent=v.sent||{};v.sent[v.d+s.id]=1;b.textContent='✓ আবার';
-   openWa(s.p,smsOn(s)?fill(smsT('abs'),{'নাম':s.n,'দিন':dRelS(v.d),'তারিখ':dRelS(v.d),'প্রতিষ্ঠান':smsSig()}):fill(SM.cfg.m_abs||DEFM.abs,{'নাম':s.n,'অভিভাবক':s.g||'অভিভাবক','শ্রেণি':bn(s.c),'তারিখ':dLabel(v.d),'প্রতিষ্ঠান':inst()}))})})}
+   openWa(s.p,smsOn(s)?fill(smsT('abs'),{'নাম':smN(s),'দিন':dRelS(v.d),'তারিখ':dRelS(v.d),'প্রতিষ্ঠান':smsSig()}):fill(SM.cfg.m_abs||DEFM.abs,{'নাম':s.n,'অভিভাবক':s.g||'অভিভাবক','শ্রেণি':bn(s.c),'তারিখ':dLabel(v.d),'প্রতিষ্ঠান':inst()}))})})}
 function holSheet(d){
  const hol=SM.hol[d],wd=pIso(d).getDay(),weekly=SM.cfg.off.includes(wd),explicit=typeof hol==='string',forced=hol===0,mh=Object.keys(SM.hol).filter(x=>typeof SM.hol[x]==='string'&&x.startsWith(d.slice(0,7))).sort();
  sheet(`<h3>ছুটি</h3><p class="sub">${dLabel(d)} · ${WDN[wd]}</p>
@@ -18598,9 +18655,9 @@ function rF(){
   return `<div class="sm-row" data-a="pay" data-id="${s.id}">${av(s)}<div class="sm-nm"><b>${E(s.n)}</b><small>শ্রেণি ${E(bn(clsAt(s,m)))}${E(shL(s))} · রোল ${s.r?E(bn(s.r)):'—'}${s.b?' · '+E(s.b):''} · ${due?money(due):'—'}${ch?` <span style="color:#d97706">(+${money(ch)})</span>`:''}${ds?` <span style="color:#16a34a">(−${money(ds)} ছাড়)</span>`:''}${db?` · <span style="color:#dc2626">আগের ${money(db)}</span>`:''}</small></div>${k==='paid'?'<span class="sm-pl g">✓ পরিশোধ</span>':k==='part'?`<span class="sm-pl y">${money(p)}/${money(due)}</span>`:k==='due'?`<span class="sm-pl r">বাকি ${money(due-p)}</span>`:k==='free'?'<span class="sm-pl n">ফ্রি / মওকুফ</span>':'<span class="sm-pl n">ফি নেই</span>'}</div>`}).join(''):`<div class="sm-emp"><i>${v.f==='paid'?'💤':'🎉'}</i><b>${v.f==='due'?'কারও বাকি নেই!':'এখানে কেউ নেই'}</b></div>`)+
  `<div class="sm-card" style="margin-top:14px"><div class="sm-two" style="margin:0 0 8px"><button class="btn p" data-a="rem">💬 বাকিদের তাগাদা${c.due+c.part?' ('+bn(c.due+c.part)+')':''}</button><button class="btn" data-a="bulk">➕ নতুন ফি / পরীক্ষার ফি</button></div><div class="sm-two" style="margin:0 0 8px"><button class="btn" data-a="cfg">⚙️ ফি ও বার্তা সেটিংস</button><button class="btn" data-a="fshare">📤 লেখা শেয়ার</button></div><div class="sm-two" style="margin:0"><button class="btn" data-a="fimg">🖼 রিপোর্ট ছবি</button><button class="btn" data-a="gl">👥 গ্রুপ তালিকা</button></div><div class="sm-two" style="margin:8px 0 0"><button class="btn" data-a="rsq">🧾 রশিদ খোঁজা</button><button class="btn" data-a="ftr">🗑 ফি ট্র্যাশ${(SM.ftr||[]).length?' ('+bn(SM.ftr.length)+')':''}</button></div></div>`;
 }
-const remMsg=(s,m)=>fill(smsOn(s)?smsT('fee'):(SM.cfg.m_fee||DEFM.fee),{'নাম':s.n,'অভিভাবক':s.g||'অভিভাবক','শ্রেণি':bn(clsAt(s,m)),'মাস':MO[+m.split('-')[1]-1],'টাকা':money(totDue(s,m)),'প্রতিষ্ঠান':smsOn(s)?smsSig():inst()});
+const remMsg=(s,m)=>fill(smsOn(s)?smsT('fee'):(SM.cfg.m_fee||DEFM.fee),{'নাম':smN(s),'অভিভাবক':s.g||'অভিভাবক','শ্রেণি':bn(clsAt(s,m)),'মাস':MO[+m.split('-')[1]-1],'টাকা':money(totDue(s,m)),'প্রতিষ্ঠান':smsOn(s)?smsSig():inst()});
 function lines(s,m){const f=feeOf(s,m),r=[];if(f||feeRaw(s,m)===0)r.push(['মাসিক ফি',f?money(f):'ফ্রি',0]);adjL(s,m).forEach(x=>r.push([(x.k==='dis'?'ছাড়: ':'')+x.t+(x.n?' ('+x.n+')':''),(x.k==='dis'?'−':'+')+money(x.a),x]));return r}
-function rcptText(s,m,p){const rem=remOf(s,m);if(smsOn(s))return `${s.n}: ${mLabel(m)} মাসে${p?' '+money(p.a)+' জমা পেয়েছি।':''} ${rem?'বাকি '+money(rem)+'।':'বাকি নেই।'} — ${smsSig()}`;return `${inst()}\n🧾 ফি / বেতনের রশিদ${p&&p.no?' (নং '+rno(p.no)+')':''}\n\nনাম: ${s.n}\nশ্রেণি: ${bn(clsAt(s,m))}${s.r?' | রোল: '+bn(s.r):''}\nমাস: ${mLabel(m)}\n`+lines(s,m).map(l=>`${l[0]}: ${l[1]}`).join('\n')+`\nমোট প্রদেয়: ${money(monthDue(s,m))}\n`+(p?`এবার জমা: ${money(p.a)} (${dLabel(p.d)}${p.k?', '+p.k:''})\n`:'')+`এ মাসে মোট জমা: ${money(paidOf(s,m))}\n`+(rem?`বাকি: ${money(rem)}\n`:'বাকি: নেই ✓\n')+'\nধন্যবাদ।'}
+function rcptText(s,m,p){const rem=remOf(s,m);if(smsOn(s))return `${smN(s)}: ${mLabel(m)} মাসে${p?' '+money(p.a)+' জমা পেয়েছি।':''} ${rem?'বাকি '+money(rem)+'।':'বাকি নেই।'} — ${smsSig()}`;return `${inst()}\n🧾 ফি / বেতনের রশিদ${p&&p.no?' (নং '+rno(p.no)+')':''}\n\nনাম: ${s.n}\nশ্রেণি: ${bn(clsAt(s,m))}${s.r?' | রোল: '+bn(s.r):''}\nমাস: ${mLabel(m)}\n`+lines(s,m).map(l=>`${l[0]}: ${l[1]}`).join('\n')+`\nমোট প্রদেয়: ${money(monthDue(s,m))}\n`+(p?`এবার জমা: ${money(p.a)} (${dLabel(p.d)}${p.k?', '+p.k:''})\n`:'')+`এ মাসে মোট জমা: ${money(paidOf(s,m))}\n`+(rem?`বাকি: ${money(rem)}\n`:'বাকি: নেই ✓\n')+'\nধন্যবাদ।'}
 /* ---------- ফি রশিদ (১০টি ডিজাইন) ---------- */
 const RCD=[['cl','ক্লাসিক বর্ডার'],['md','মডার্ন ব্যান্ড'],['cp','কুপন / টিকেট'],['mn','মিনিমাল'],['ct','সার্টিফিকেট'],['bk','ব্যাংক স্লিপ'],['dk','ডার্ক প্রিমিয়াম'],['sd','সাইড স্ট্রাইপ'],['pos','থার্মাল স্লিপ'],['wv','ওয়েভ হেডার']];
 const RCC=['#0f766e','#000000','#1d4ed8','#7c3aed','#be185d','#c2410c','#15803d','#0e7490','#1f2937'];
@@ -18678,7 +18735,7 @@ gd:(d,p)=>`<div style="background:#16120a;border:2px solid #d4af37;border-radius
  <div style="font-size:16px;line-height:1.9"><div style="display:flex;justify-content:space-between"><span style="color:#b99a4b">নাম</span><b>${E(d.nm)}</b></div><div style="display:flex;justify-content:space-between"><span style="color:#b99a4b">শ্রেণি</span><b>${E(d.cl)}${rcId(d)}</b></div>${d.ln.map(l=>`<div style="display:flex;justify-content:space-between;border-top:1px solid #3a2f14"><span>${E(l[0])}</span><b>${l[1]}</b></div>`).join('')}<div style="display:flex;justify-content:space-between;border-top:1px solid #8a7230"><span style="color:#b99a4b">বাকি</span><b style="color:${d.done?'#86efac':'#fca5a5'}">${d.done?'নেই ✓':d.remS}</b></div></div>${rcSg('#b99a4b')}</div></div>`};
 Object.assign(RCF,RCN);RCD.push(['pw','রশিদ বই'],['gc','ধন্যবাদ কার্ড'],['ck','ব্যাংক চেক'],['st','ডাকটিকিট'],['gd','সোনালি রাজকীয়']);
 function rcptImg(s,m,p,o){o=o||{};const id=o.id||SM.cfg.rcd||'cl',f=RCF[id]||RCF.cl;let d=rcData(s,m,p);if(o.ms&&o.ms.length>1)d=rcMulti(d,s,o.ms);return rcWrap(f(d,rcPal(o.col||SM.cfg.rcc)),d,o)}
-function rcptTextM(s,ms){const rem=ms.reduce((t,x)=>t+remOf(s,x),0),pd=ms.reduce((t,x)=>t+paidOf(s,x),0);if(smsOn(s))return `${s.n}: ${bn(ms.length)}টি মাসে মোট ${money(pd)} জমা পেয়েছি। ${rem?'বাকি '+money(rem):'বাকি নেই'}। — ${smsSig()}`;return `${inst()}\n🧾 ফি / বেতনের রশিদ (একাধিক মাস)\n\nনাম: ${s.n}\nশ্রেণি: ${bn(clsAt(s,ms[0]))}${s.r?' | রোল: '+bn(s.r):''}\n`+ms.map(x=>`${mLabel(x)}: ${money(monthDue(s,x))} (জমা ${money(paidOf(s,x))})`).join('\n')+`\nমোট জমা: ${money(pd)}\n`+(rem?`বাকি: ${money(rem)}\n`:'বাকি: নেই ✓\n')+'\nধন্যবাদ।'}
+function rcptTextM(s,ms){const rem=ms.reduce((t,x)=>t+remOf(s,x),0),pd=ms.reduce((t,x)=>t+paidOf(s,x),0);if(smsOn(s))return `${smN(s)}: ${bn(ms.length)}টি মাসে মোট ${money(pd)} জমা পেয়েছি। ${rem?'বাকি '+money(rem):'বাকি নেই'}। — ${smsSig()}`;return `${inst()}\n🧾 ফি / বেতনের রশিদ (একাধিক মাস)\n\nনাম: ${s.n}\nশ্রেণি: ${bn(clsAt(s,ms[0]))}${s.r?' | রোল: '+bn(s.r):''}\n`+ms.map(x=>`${mLabel(x)}: ${money(monthDue(s,x))} (জমা ${money(paidOf(s,x))})`).join('\n')+`\nমোট জমা: ${money(pd)}\n`+(rem?`বাকি: ${money(rem)}\n`:'বাকি: নেই ✓\n')+'\nধন্যবাদ।'}
 function rcSet(s,m,p0,bk,st){const x=RCI.get(),c=SM.cfg,im=(k,l,mx)=>`<div class="rc-set"><div class="rc-im">${x[k]?`<img src="${x[k]}">`:'<span>নেই</span>'}</div><div style="flex:1"><b>${l}</b><div class="sub" style="margin:2px 0 6px;font-size:12px">${k==='logo'?'রশিদের ওপরে মাঝখানে বসবে':'স্বচ্ছ ব্যাকগ্রাউন্ডের PNG হলে সবচেয়ে সুন্দর'}</div><button class="btn s" data-u="${k}" data-mx="${mx}">📷 ${x[k]?'বদলাও':'ছবি দাও'}</button>${x[k]?` <button class="btn s d" data-r="${k}">মুছো</button>`:''}</div></div>`,tg=(k,l)=>`<label class="rc-tg"><input type="checkbox" data-t="${k}" ${c[k]!==false?'checked':''}><span>${l}</span></label>`;
  sheet(`<h3>⚙️ রশিদ সেটিংস</h3><p class="sub">একবার ঠিক করলে সব রশিদে বসবে। ছবি শুধু এই ফোনেই থাকে।</p>
  <div class="sm-f"><label>রশিদ নম্বরের আগে লেখা (উপসর্গ)</label><input id="rs_px" value="${E(c.rpx==null?'TPC-':c.rpx)}" maxlength="8" autocomplete="off" style="direction:ltr" placeholder="যেমন: TPC-"><p class="sub" style="margin:4px 2px 0;font-size:12px">নম্বর হবে যেমন: <b id="rs_ex"></b></p></div>
@@ -19206,7 +19263,7 @@ function ledgerRows(s){
   rows.push({m:x,fee:feeOf(s,x),ch,cl:chgL(s,x),ds,due:monthDue(s,x),p,rem:remOf(s,x),k:stOf(s,x)})}
  return rows}
 const ledSt=k=>k==='paid'?'✓ পরিশোধ':k==='part'?'আংশিক':k==='due'?'বাকি':k==='free'?'ফ্রি / মওকুফ':'ফি নেই';
-function ledgerText(s){const rows=ledgerRows(s),T=a=>rows.reduce((t,r)=>t+r[a],0);if(smsOn(s))return `${s.n}: মোট প্রদেয় ${money(T('due'))}, জমা ${money(T('p'))}, ${T('rem')?'বাকি '+money(T('rem')):'বাকি নেই'}। — ${smsSig()}`;
+function ledgerText(s){const rows=ledgerRows(s),T=a=>rows.reduce((t,r)=>t+r[a],0);if(smsOn(s))return `${smN(s)}: মোট প্রদেয় ${money(T('due'))}, জমা ${money(T('p'))}, ${T('rem')?'বাকি '+money(T('rem')):'বাকি নেই'}। — ${smsSig()}`;
  return `${inst()}\n📒 ফির খাতা\nনাম: ${s.n} | শ্রেণি: ${bn(s.c)}${s.r?' | রোল: '+bn(s.r):''}\n\n`+rows.map(r=>`${mLabel(r.m)}: মোট ${money(r.due)}${r.ch?' ('+r.cl.map(c=>'+'+money(c.a)+' '+c.l).join(', ')+')':''}${r.ds?' (−'+money(r.ds)+' ছাড়)':''} | জমা ${money(r.p)}${r.rem?' | বাকি '+money(r.rem):' ✓'}`).join('\n')+`\n\nমোট প্রদেয়: ${money(T('due'))}\nমোট জমা: ${money(T('p'))}\n`+(T('rem')?`মোট বাকি: ${money(T('rem'))}`:'মোট বাকি: নেই ✓')}
 function ledgerImg(s){const rows=ledgerRows(s),T=a=>rows.reduce((t,r)=>t+r[a],0);
  return `<div style="border:3px double #0f766e;border-radius:14px;padding:22px">${imgHead('ফির খাতা',E(s.n)+' · শ্রেণি '+E(bn(s.c))+(s.r?' · রোল '+E(bn(s.r)):''))}`+
@@ -19237,7 +19294,7 @@ const dEntry=mk=>{const v=V.D,k=dkey(v.d,v.c,v.b,v.sh);let e=SM.diary.find(x=>x.
 const dFilled=e=>e&&(e.subs.some(s=>(s.t||'').trim()||(s.h||'').trim())||(e.note||'').trim());
 const dClean=()=>{SM.diary=SM.diary.filter(e=>e.subs.length||(e.note||'').trim()||Object.keys(e.rd||{}).length)};
 const dText=e=>e.subs.filter(s=>(s.t||'').trim()||(s.h||'').trim()).map(s=>`📘 ${(s.s||'').trim()||'বিষয়'}\n`+((s.t||'').trim()?`পড়ানো টপিক: ${s.t.trim()}\n`:'')+((s.h||'').trim()?`বাড়ির কাজ: ${s.h.trim()}\n`:'')).join('\n').trim();
-const dMsg=(e,mode,st)=>fill(mode==='g'?(SM.cfg.m_dg||DEFM.dg):(smsOn(st)?smsT('dp'):(SM.cfg.m_dp||DEFM.dp)),{'অভিভাবক':(st&&st.g)||'অভিভাবক','নাম':st?st.n:'শিক্ষার্থী','শ্রেণি':bn(e.c)+(e.sh||e.b?' ('+[e.sh,e.b].filter(Boolean).join(', ')+')':''),'তারিখ':dLabel(e.d)+', '+WDN[pIso(e.d).getDay()],'ডায়েরি':dText(e)||'…','নোট':(e.note||'').trim()?(smsOn(st)?'\n':'\n\n')+'📌 '+e.note.trim():'','প্রতিষ্ঠান':mode!=='g'&&smsOn(st)?smsSig():inst()});
+const dMsg=(e,mode,st)=>fill(mode==='g'?(SM.cfg.m_dg||DEFM.dg):(smsOn(st)?smsT('dp'):(SM.cfg.m_dp||DEFM.dp)),{'অভিভাবক':(st&&st.g)||'অভিভাবক','নাম':st?smN(st):'শিক্ষার্থী','শ্রেণি':bn(e.c)+(e.sh||e.b?' ('+[e.sh,e.b].filter(Boolean).join(', ')+')':''),'তারিখ':dLabel(e.d)+', '+WDN[pIso(e.d).getDay()],'ডায়েরি':dText(e)||'…','নোট':(e.note||'').trim()?(smsOn(st)?'\n':'\n\n')+'📌 '+e.note.trim():'','প্রতিষ্ঠান':mode!=='g'&&smsOn(st)?smsSig():inst()});
 const dSubList=()=>DSUB.slice();
 function dPrevSubs(c,d){const l=SM.diary.filter(x=>x.c===c&&x.d<d&&x.subs.length).sort((a,b)=>a.d<b.d?1:-1);return l[0]?l[0].subs.map(s=>(s.s||'').trim()).filter(Boolean):[]}
 
@@ -19373,7 +19430,7 @@ const dRdN=e=>Object.keys(e.rd||{}).filter(i=>(e.rd[i]||[]).length).length;
 function dRdSubs(e){const a=(e.subs||[]).filter(x=>(x.t||'').trim()&&(x.s||'').trim()).map(x=>x.s.trim());const b=(e.subs||[]).map(x=>(x.s||'').trim()).filter(Boolean);return [...new Set(a.length?a:b.length?b:dSubList().slice(0,7))]}
 const dRdOrd=a=>{const L=dSubList();return a.slice().sort((p,q)=>(L.indexOf(p)<0?99:L.indexOf(p))-(L.indexOf(q)<0?99:L.indexOf(q)))};
 const dRdFail=e=>inClsAt(e.c,dQ(e),e.d.slice(0,7)).filter(s=>e.rd&&(e.rd[s.id]||[]).length).map(s=>[s,dRdOrd(e.rd[s.id])]);
-const dRdMsg=(e,s,a)=>fill(smsOn(s)?smsT('dr'):(SM.cfg.m_dr||DEFM.dr),{'অভিভাবক':(s&&s.g)||'অভিভাবক','নাম':s?s.n:'শিক্ষার্থী','শ্রেণি':bn(e.c),'দিন':smsOn(s)?dRelS(e.d):dRel(e.d),'বিষয়':dJoin(a),'প্রতিষ্ঠান':smsOn(s)?smsSig():inst()});
+const dRdMsg=(e,s,a)=>fill(smsOn(s)?smsT('dr'):(SM.cfg.m_dr||DEFM.dr),{'অভিভাবক':(s&&s.g)||'অভিভাবক','নাম':s?smN(s):'শিক্ষার্থী','শ্রেণি':bn(e.c),'দিন':smsOn(s)?dRelS(e.d):dRel(e.d),'বিষয়':dJoin(a),'প্রতিষ্ঠান':smsOn(s)?smsSig():inst()});
 const dRdGMsg=(e,L)=>fill(SM.cfg.m_dq||DEFM.dq,{'শ্রেণি':bn(e.c)+(e.sh||e.b?' ('+[e.sh,e.b].filter(Boolean).join(', ')+')':''),'দিন':dRel(e.d),'তালিকা':L.map(([s,a],i)=>bn(i+1)+'. '+s.n+' — '+a.join(', ')).join('\n'),'প্রতিষ্ঠান':inst()});
 const dRdPrev=e=>{const L=dRdFail(e);return L.length?dRdGMsg(e,L):'এখনো কাউকে “পারেনি” মার্ক করা হয়নি — নামের নিচে “বিষয় সিলেক্ট করুন” চাপলে গ্রুপের বার্তা এখানে সাজানো হবে।'};
 async function dClip(t){try{await navigator.clipboard.writeText(t)}catch(x){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(y){}a.remove()}}
@@ -19431,7 +19488,7 @@ const dHwCnt=e=>{const hw=e.hw||{},ids=inClsAt(e.c,dQ(e),e.d.slice(0,7)).map(s=>
 const dHwSum=e=>{const c=dHwCnt(e);return bn(c.ok)+'/'+bn(c.t)+' জন করেছে'+(c.pt?' · '+bn(c.pt)+' আংশিক':'')+(c.no?' · '+bn(c.no)+' জন করেনি':'')};
 function dPending(c,T,curK){const l=SM.diary.filter(x=>x.c===c&&x.d<T&&!x.hwv&&x.k!==curK&&x.subs.some(s=>(s.h||'').trim())).sort((a,b)=>a.d<b.d?1:-1);return l[0]}
 const dRel=d=>{const T=todayS();return d===T?'আজকের':d===addD(T,-1)?'গতকালের':d===addD(T,1)?'আগামীকালের':dLabel(d)+' তারিখের'};
-const dMsgH=(e,s,h)=>fill(smsOn(s)?smsT('dh'):(SM.cfg.m_dh||DEFM.dh),{'অভিভাবক':s.g||'অভিভাবক','নাম':s.n,'শ্রেণি':bn(e.c),'তারিখ':dLabel(e.d),'দিন':smsOn(s)?dRelS(e.d):dRel(e.d),'বিষয়':h.m&&h.m.length?' ('+h.m.join(', ')+')':'','অবস্থা':h.st==='l'?'সম্পূর্ণ করেনি':'করেনি','প্রতিষ্ঠান':smsOn(s)?smsSig():inst(),'ডায়েরি':dText(e),'নোট':''});
+const dMsgH=(e,s,h)=>fill(smsOn(s)?smsT('dh'):(SM.cfg.m_dh||DEFM.dh),{'অভিভাবক':s.g||'অভিভাবক','নাম':smN(s),'শ্রেণি':bn(e.c),'তারিখ':dLabel(e.d),'দিন':smsOn(s)?dRelS(e.d):dRel(e.d),'বিষয়':h.m&&h.m.length?' ('+h.m.join(', ')+')':'','অবস্থা':h.st==='l'?'সম্পূর্ণ করেনি':'করেনি','প্রতিষ্ঠান':smsOn(s)?smsSig():inst(),'ডায়েরি':dText(e),'নোট':''});
 function dHw(){
  const e=dEntry(false);if(!e||!e.subs.some(s=>(s.h||'').trim()))return toast('এই দিনে কোনো বাড়ির কাজ লেখা নেই');
  const list=inClsAt(e.c,dQ(e),e.d.slice(0,7)),att=SM.att[e.d]||{},hs=e.subs.filter(s=>(s.h||'').trim()).map(s=>(s.s||'').trim()).filter(Boolean);e.hw=e.hw||{};
@@ -19588,6 +19645,11 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v227',d:'২০২৬-১২-০৯',t:['SMS: যে শিক্ষার্থীর মোড SMS এবং "ছোট নাম" দেওয়া আছে, তার সব SMS বার্তায় (ফির তাগাদা, রসিদ, অনুপস্থিতি, পড়া/বাড়ির কাজ, ডায়েরি, প্রগতি রিপোর্ট, অভিভাবক ডাকা) ছোট নাম যায় — SMS-এর অক্ষর কমে। WhatsApp-এ পুরো নামই থাকে।']},
+{v:'v226',d:'২০২৬-১২-০৮',t:['গোল স্টার: মুছে ফেলা রেকর্ড এখন "🗑 ট্র্যাশ"-এ যায় (৩০ দিন) — ফিরিয়ে আনা বা চিরতরে মুছে ফেলা যায়; ট্র্যাশ খালিও করা যায়']},
+{v:'v225',d:'২০২৬-১২-০৮',t:['গোল স্টার: "🗑 মুছো" বোতাম — ছাত্রের একটি সপ্তাহ, পুরো সপ্তাহের সব ছাত্র, বা পুরো মাসের রেকর্ড মুছে ফেলা যায় (নিশ্চিত করার পর, ফিরিয়ে আনার সুযোগসহ)']},
+{v:'v224',d:'২০২৬-১২-০৮',t:['Student of the Month: মাসে জরিমানা হলে বা পূর্ণ স্টার না পেলে যোগ্য নয় — মাসে ৩ সপ্তাহ (১২ স্টার) নাকি ৪ সপ্তাহ (১৬ স্টার) লাগবে, মাস অনুযায়ী বাছা যায়','সাপ্তাহিক ১ম: যার লক্ষ্য অপূর্ণ বা জরিমানা হয়েছে সে বাদ','ইংরেজি লিখে ঘর ছাড়লে বাংলা অর্থ নিজে থেকে বসে (প্রশ্নপত্রের Gemini কী দিয়ে) — শব্দের অর্থ ও বাক্যের অনুবাদ; হাতে লিখলে সেটা বদলায় না; "🌐 খালি অর্থগুলো বসাও" বোতামও আছে']},
+{v:'v223',d:'২০২৬-১২-০৮',t:['গোল স্টার: ইংরেজি-২-এ লেখার সময় আর পরের ঘরে ক্লিক/Next হারায় না (কিবোর্ড ঠিকমতো চলে)','জরিমানা: বুধবারের পর সপ্তাহ শেষ ধরা হয়; তার আগে অপূর্ণ লক্ষ্য থাকলে "জরিমানা ৳১০*" (সম্ভাব্য) দেখায়, রিপোর্টেও']},
 {v:'v222',d:'২০২৬-১২-০৮',t:['নতুন "⭐ গোল স্টার" ট্যাব (হোমে, ক্লাস ম্যানেজমেন্টে) — সাপ্তাহিক লক্ষ্য: গণিত, ইংরেজি-১ (১০টি নতুন শব্দ), ইংরেজি-২ (৩টি শব্দ, ২টি করে বাক্য)','শিক্ষার্থীর নাম, শ্রেণি, রোল "শিক্ষক ও শিক্ষার্থী" থেকেই আসে','প্রতিটি পূরণ করা লক্ষ্যে ১ স্টার নিজে থেকে বসে; ৪র্থ স্টার শিক্ষক দেন','একটি লক্ষ্য অপূর্ণ থাকলে ১০ টাকা জরিমানা (সপ্তাহ শেষ হলে)','আগের সপ্তাহের শব্দ আবার লিখলে লাল সতর্কতা — কোন সপ্তাহে লেখা হয়েছিল তাও দেখায়; "শব্দ" ট্যাবে খোঁজা যায়','সাপ্তাহিক রিপোর্ট — PDF (সাদা-কালো) ও ছবি (রঙিন); কে কত স্টার পেল, কোন বিষয় করেনি, আর ১ম স্থানের নাম','মাসের স্টার তালিকা ও ইংরেজি "Student of the Month" সার্টিফিকেট (ছবি/PDF)','ব্যাকআপ/রিস্টোরে "⭐ গোল স্টার" আলাদা বিভাগ']},
 {v:'v221',d:'২০২৬-১২-০৭',t:['শিক্ষার্থী ফরমে "💬 WhatsApp / ✉️ SMS" বাছা — SMS ছাত্রের বার্তা ফোনের মেসেজ অ্যাপে নম্বর ও লেখাসহ খোলে','SMS-এর জন্য ছোট বার্তা (TPC) — ফি, অনুপস্থিতি, পড়া/বাড়ির কাজ, ডায়েরি, স্ক্যান, রসিদ, রিপোর্ট, রেজাল্ট','ফি ও বার্তা সেটিংসে SMS বার্তা বদলানো ও অক্ষর/SMS গোনা']},
 {v:'v220',d:'২০২৬-১২-০৭',t:['রিস্টোরে বিভাগ বাছা যায় (শিক্ষার্থী, হাজিরা, ফি, রেজাল্ট, হিসাব…)','"মিলিয়ে নাও" — ফোনের ডেটা রেখে নতুন ডেটা যোগ; "মুছে বদলাও" — আগের মতো বদলে দেওয়া','রিস্টোরের আগে স্বয়ংক্রিয় সেভ, "শেষ রিস্টোর বাতিল" দিয়ে ফেরানো যায়']},
@@ -19753,13 +19815,15 @@ wire('#smGb',{
  gb:()=>{if(!V.G.id)return;const o=gsGet(V.G.id,gsWk(),true);o.b=o.b?0:1;smSave();rG()},
  gopen:t=>{const s=SM.st.find(x=>x.id===t.dataset.id);if(!s)return;V.G.c=s.c;V.G.id=s.id;V.G.t='w';rG();scrollTo(0,0)},
  gx:t=>{const ws=gsWk(),c=V.G.c,k=t.dataset.k;if(!gsList(ws,c).length)return toast('কোনো শিক্ষার্থী নেই');gsOut(gsRepPages(ws,c,k==='img'),794,1123,k,'গোল-স্টার-রিপোর্ট-'+en(ws)+(c==='*'?'':'-'+en(c)),false)},
+ gtr:t=>gsTrAll(t.dataset.k),gdel:t=>gsDelDo(t.dataset.k),gtrash:gsTrashSheet,
+ greq:t=>{const g=gsD();g.rq=g.rq&&typeof g.rq==='object'?g.rq:{};g.rq[V.G.m]=+t.dataset.v===3?3:4;smSave();rG()},
  gcert:t=>gsCertSheet(t.dataset.id)});
 $('#smGb').addEventListener('input',e=>{const t=e.target,v=V.G;if(t.id==='gs_q'){v.q=t.value;gsKRes();return}if(!v.id)return;const ws=gsWk(),d=t.dataset;
  if(d.gv!==undefined){gsGet(v.id,ws,true).v[+d.gv].w=t.value;smSave();gsBadges()}
- else if(d.gm!==undefined){gsGet(v.id,ws,true).v[+d.gm].m=t.value;smSave()}
- else if(d.gew!==undefined){gsGet(v.id,ws,true).e[+d.gew].w=t.value;smSave()}
- else if(d.gef){gsGet(v.id,ws,true).e[+d.i][d.gef]=t.value;smSave()}});
-$('#smGb').addEventListener('change',e=>{const t=e.target;if(t.id==='gs_st'){V.G.id=t.value;rG();return}if(t.dataset.gew!==undefined||t.dataset.gef)gsE2()});
+ else if(d.gm!==undefined){const x=gsGet(v.id,ws,true).v[+d.gm];x.m=t.value;x.a=0;smSave()}
+ else if(d.gew!==undefined){gsGet(v.id,ws,true).e[+d.gew].w=t.value;smSave();gsE2W()}
+ else if(d.gef){const x=gsGet(v.id,ws,true).e[+d.i];x[d.gef]=t.value;if(d.gef==='m1')x.a1=0;if(d.gef==='m2')x.a2=0;smSave();gsE2W()}});
+$('#smGb').addEventListener('change',e=>{const t=e.target;if(t.id==='gs_st'){V.G.id=t.value;rG();return}gsAuto(t)});
 const goS=()=>smOpen('S');
 /* ---------- সিট প্ল্যান ও রোল শিট (একাধিক কক্ষ · সংরক্ষণ · আসন স্লিপ) ---------- */
 const SPN=['ক','খ','গ','ঘ','ঙ','চ'],SPD={cls:null,rooms:null,per:2,mode:'mix',bal:0,exam:'',seed:1,sd:'tk',spc:'',pp:10,or:'p',co:'p',cg:'sep'},SPC=['#0f766e','#6d4fd6','#d97706','#2563eb','#db2777','#059669','#dc2626','#0891b2'],ROOMC=['#0f766e','#6d4fd6','#d97706','#2563eb','#db2777','#059669'];
@@ -19977,7 +20041,7 @@ function wRisk(){const c=wCfg(),T=todayS(),zs=SM.cfg.wsn||{};return actv().map(s
  const mk=wMk(s);if(mk&&mk.drop>=c.mk)R.push({k:'mk',sv:mk.drop>=c.mk*2?'r':'y',t:'📝 নম্বর '+bn(mk.prev)+'% → '+bn(mk.last)+'%',d:mk});
  return {s,R,lv:!R.length?'g':(R.length>=2||R.some(x=>x.sv==='r'))?'r':'y',snz:!!(zs[s.id]&&zs[s.id]>T),until:zs[s.id]}})}
 const wWhy=r=>r.k==='att'?'গত ৩০ দিনে হাজিরা '+bn(r.d.pct)+'%':r.k==='str'?'পরপর '+bn(r.d.n)+' দিন অনুপস্থিত':r.k==='fee'?bn(r.d.n)+' মাসের ফি বাকি ('+money(r.d.tot)+')':'সাম্প্রতিক পরীক্ষায় নম্বর কমেছে ('+bn(r.d.prev)+'% → '+bn(r.d.last)+'%)';
-const wMsg=x=>smsOn(x.s)?`${x.s.n} সম্পর্কে কথা বলা দরকার — ${x.R.map(wWhy).join('; ')}। যোগাযোগ করবেন। — ${smsSig()}`:`আসসালামু আলাইকুম। ${x.s.g||'অভিভাবক'}, ${x.s.n} (শ্রেণি ${bn(x.s.c)}${shL(x.s)}) সম্পর্কে একটু কথা বলা দরকার — ${x.R.map(wWhy).join('; ')}। অনুগ্রহ করে যোগাযোগ করবেন।\n— ${inst()}`;
+const wMsg=x=>smsOn(x.s)?`${smN(x.s)} সম্পর্কে কথা বলা দরকার — ${x.R.map(wWhy).join('; ')}। যোগাযোগ করবেন। — ${smsSig()}`:`আসসালামু আলাইকুম। ${x.s.g||'অভিভাবক'}, ${x.s.n} (শ্রেণি ${bn(x.s.c)}${shL(x.s)}) সম্পর্কে একটু কথা বলা দরকার — ${x.R.map(wWhy).join('; ')}। অনুগ্রহ করে যোগাযোগ করবেন।\n— ${inst()}`;
 const wNotes=id=>((SM.cfg.wnt||{})[id]||[]);
 function wAddNote(id,t){SM.cfg.wnt=SM.cfg.wnt||{};(SM.cfg.wnt[id]=SM.cfg.wnt[id]||[]).push({t,d:todayS(),k:Date.now()});smSave()}
 const WAV=['#ef4444,#f97316','#8b5cf6,#6366f1','#f59e0b,#d97706','#0ea5e9,#6366f1','#10b981,#0f766e','#ec4899,#be185d'];
@@ -20597,7 +20661,7 @@ const hm2m=t=>{const a=String(t||'').split(':');return (+a[0]||0)*60+(+a[1]||0)}
 const tl=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number),pr=h<4?'রাত':h<12?'সকাল':h<15?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত';return pr+' '+bn(h%12||12)+':'+bn(p2(m))};
 const nzBt=s=>{const b=SM.cfg.bt[bkey(s)||'_']||{},x=b.x||{},o=x[s.c+'|'+(s.sh||'')]||x[s.c+'|']||{};return {s:o.s||b.s,e:o.e||b.e}};
 const nzBadT=v=>{v=String(v||'').trim();return !v||v===String(nzAd()).trim()||v==='সাহেবনগর হাজ্বী মার্কেট'||v===nzIn()},nzTpl=k=>{const v=SM.cfg.sm&&SM.cfg.sm[k];return nzBadT(v)?NZ_MSG[k]:v},nzK=r=>r.l?'l':r.e?'e':'a';
-const nzMsg=(s,r,k)=>{const t=nzTpl(k);return t.replace(/\{নাম\}/g,s.n).replace(/\{সময়\}/g,tl(k==='o'?r.o:r.i)).replace(/\{মিনিট\}/g,bn((k==='e'?r.e:r.l)||0)).replace(/\{ব্যাচ\}/g,s.b||'').replace(/\{প্রতিষ্ঠান\}/g,smsOn(s)?smsSig():nzIn())};
+const nzMsg=(s,r,k)=>{const t=nzTpl(k);return t.replace(/\{নাম\}/g,smN(s)).replace(/\{সময়\}/g,tl(k==='o'?r.o:r.i)).replace(/\{মিনিট\}/g,bn((k==='e'?r.e:r.l)||0)).replace(/\{ব্যাচ\}/g,s.b||'').replace(/\{প্রতিষ্ঠান\}/g,smsOn(s)?smsSig():nzIn())};
 let NPH=null;const nzPh=()=>{if(window.xPhoto)return window.xPhoto.all()||{};if(NPH)return NPH;try{const x=JSON.parse(localStorage.getItem('trsm_x2')||'{}');NPH=(x&&x.ph)||{}}catch(e){NPH={}}setTimeout(()=>{NPH=null},4000);return NPH};
 const pAv=s=>{const p=nzPh()[s.id];return `<img class="sm-av" src="${p||cdAv()}" alt="" style="object-fit:cover;background:#e2e8f0">`};
 const phSet=(id,u)=>{if(!id)return;try{if(window.xPhoto){u?window.xPhoto.set(id,u):window.xPhoto.del(id)}else{const x=JSON.parse(localStorage.getItem('trsm_x2')||'{}');x.ph=x.ph||{};if(u)x.ph[id]=u;else delete x.ph[id];localStorage.setItem('trsm_x2',JSON.stringify(x))}}catch(e){toast('ছবি সেভ করা যায়নি')}};
@@ -25188,7 +25252,7 @@ function rpMsgOne(s,S,d,e){
   if(S.tg.gpa&&d.last.gpa!=null)L.push('🎓 GPA: '+N(d.last.gpa.toFixed(2)))}
  const cm=S.tg.s5?(X.cm[s.id]||(S.auto?autoCm(s,d,{lg:e?'en':'bn'}):'')):'';if(cm)L.push('📝 '+String(cm).replace(/\{নাম\}/g,s.n));
  L.push('— '+(e?(String(X.ien||'').trim()||IEN_D):instN()));return L.join('\n')}
-function rpMsg(s,S,d){if(window.smSms&&smSms.on(s)){const P=[];if(S.tg.s2&&d.pct!=null)P.push('উপস্থিতি '+bn(d.pct)+'%');if(S.tg.rd&&d.rd&&d.rd.t&&d.rd.no)P.push('পড়া পারেনি '+bn(d.rd.no)+' দিন');if(S.tg.hw&&d.hw&&d.hw.t&&d.hw.t>d.hw.ok)P.push('বাড়ির কাজ বাকি '+bn(d.hw.t-d.hw.ok)+' দিন');if(S.tg.s3)P.push(d.dueAll>0?'বাকি ফি '+money(d.dueAll):'বাকি ফি নেই');if(S.tg.s4&&d.last)P.push(bn(Math.round(d.last.pc))+'% নম্বর, শ্রেণিতে '+ord(d.last.rank));return s.n+' ('+d.label+'): '+(P.join(', ')||'বিস্তারিত নেই')+'। — '+smsSig()}const L=lgOf(S);if(L==='bn')return rpMsgOne(s,S,d,0);if(L==='en')return rpMsgOne(s,S,d,1);return rpMsgOne(s,S,d,0)+'\n\n'+rpMsgOne(s,S,d,1)}
+function rpMsg(s,S,d){if(window.smSms&&smSms.on(s)){const P=[];if(S.tg.s2&&d.pct!=null)P.push('উপস্থিতি '+bn(d.pct)+'%');if(S.tg.rd&&d.rd&&d.rd.t&&d.rd.no)P.push('পড়া পারেনি '+bn(d.rd.no)+' দিন');if(S.tg.hw&&d.hw&&d.hw.t&&d.hw.t>d.hw.ok)P.push('বাড়ির কাজ বাকি '+bn(d.hw.t-d.hw.ok)+' দিন');if(S.tg.s3)P.push(d.dueAll>0?'বাকি ফি '+money(d.dueAll):'বাকি ফি নেই');if(S.tg.s4&&d.last)P.push(bn(Math.round(d.last.pc))+'% নম্বর, শ্রেণিতে '+ord(d.last.rank));return smN(s)+' ('+d.label+'): '+(P.join(', ')||'বিস্তারিত নেই')+'। — '+smsSig()}const L=lgOf(S);if(L==='bn')return rpMsgOne(s,S,d,0);if(L==='en')return rpMsgOne(s,S,d,1);return rpMsgOne(s,S,d,0)+'\n\n'+rpMsgOne(s,S,d,1)}
 
 function chartHTML(d,col,S){
  const L=d.last;if(!L)return '';let h='';const T=k=>tx(S,k),Nn=v=>nn(S,v);
