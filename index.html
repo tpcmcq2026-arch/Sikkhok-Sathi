@@ -53,6 +53,7 @@ header.top button{flex:none;background:none;border:0;color:#cfd6e6;padding:8px 1
 header.top button.on{background:#ffffff1f;color:#fff}
 main{max-width:1280px;margin:0 auto;padding:18px 14px 60px}
 h2{margin:0 0 14px;font-size:20px}
+#main:has(>h2){max-width:760px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{font-size:26px;display:block}.stat span{color:var(--mut);font-size:13px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-bottom:14px}
@@ -1040,8 +1041,8 @@ html[data-mode=dark] .rt-warn{background:#3a3217;color:#f3c969;border-color:#6b5
 .nsub[open]>summary{border-bottom:1px solid var(--line)}
 /* template gallery */
 #rtg{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}
-#rtg .rtgh{max-width:780px;margin:0 auto;padding:14px 14px 0;color:var(--mut);font-size:13.5px;line-height:1.5}
-.rtgd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 14px 40px;max-width:780px;margin:0 auto}
+#rtg .rtgh{max-width:760px;margin:0 auto;padding:14px 14px 0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.rtgd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 14px 40px;max-width:760px;margin:0 auto}
 @media(min-width:700px){.rtgd{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rtgc{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;background:var(--card);color:inherit;border:1.5px solid var(--line);border-radius:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:var(--sh)}
 .rtgc:active{transform:scale(.98)}
@@ -1051,7 +1052,7 @@ html[data-mode=dark] .rtgp{background:#0a0f19}
 .rtgi{flex:none;pointer-events:none}
 .rtgt{padding:10px 12px 12px}.rtgt b{display:block;font-size:15px;line-height:1.3}.rtgt small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
 .rtgg{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.rtgg span{font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
-.rtgs{max-width:780px;margin:0 auto;padding:6px 14px 0;font-weight:700;font-size:14px;color:var(--mut)}
+.rtgs{max-width:760px;margin:0 auto;padding:6px 14px 0;font-weight:700;font-size:14px;color:var(--mut)}
 @media print{#pa .rsh{width:794px;height:1122px;margin:0}#pa .rsh.rland{width:1122px;height:794px}}
 
 #ntbody{border:0;border-radius:0;padding-bottom:130px}
@@ -1303,7 +1304,7 @@ html[data-mode=dark] .rtgp{background:#0a0f19}
 /* ===== ক্লাস ম্যানেজমেন্ট (শিক্ষার্থী / হাজিরা / ফি / ব্যাকআপ) ===== */
 .smx{min-height:100vh;background:var(--bg)}
 .smx .rth .sm-back{justify-self:start}
-.sm-w{max-width:640px;margin:0 auto;padding:14px 14px 120px}
+.sm-w{max-width:760px;margin:0 auto;padding:14px 14px 120px}
 .sm-lb{font-size:12.5px;color:var(--mut);font-weight:700;letter-spacing:.3px;margin:4px 6px 10px}
 .cd-ac{border:1.5px solid var(--line);border-radius:14px;margin:0 0 8px;background:var(--card);overflow:hidden}.cd-ah{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.cd-ah b{font-size:14.5px;flex:none}.cd-ah small{flex:1;min-width:0;color:var(--mut);font-size:12.5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd-ah i{font-style:normal;color:var(--mut);transition:transform .2s}.cd-ac.on .cd-ah i{transform:rotate(90deg)}.cd-ab{display:none;padding:2px 12px 10px}.cd-ac.on .cd-ab{display:block}.pa-ab{max-height:0;overflow:hidden;visibility:hidden;padding:0 12px}.cd-ac.on>.pa-ab{max-height:none;overflow:visible;visibility:visible;padding:2px 12px 10px}
 .sm-hero{position:relative;overflow:hidden;border-radius:24px;padding:18px 18px 16px;color:#fff;background:linear-gradient(135deg,var(--hd,#0f4450) 0%,var(--ac) 130%);box-shadow:0 12px 30px rgba(var(--acr,15,118,110),.30);margin-bottom:14px}
@@ -1559,7 +1560,7 @@ html[data-mode=dark] .qpvh{background:#0a0f19}
 @media(max-width:860px){#qp{--qsh:64px}.qp-w{padding-top:4px}.qsticky{padding-top:0}.qsib{padding:0 2px 4px}.qp-w{grid-template-columns:minmax(0,1fr)}.qp-pv{position:relative;top:auto;max-height:calc(100dvh - var(--rth,52px) - var(--qsh) - 96px);overflow:hidden;max-width:100%;min-width:0}.qpvh{position:relative;top:auto;flex:none;z-index:20;margin:-12px -12px 10px;padding:6px 12px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qpvh::-webkit-scrollbar{display:none}.qpvh>*{flex:0 0 auto}.qpvh .grow{display:none}.qpvh .btn{padding:5px 9px;font-size:13px;white-space:nowrap}#qpbody.pvm .qp-fm{display:none}#qpbody:not(.pvm) .qp-pv{display:none}}
 @media(min-width:861px){#qpseg{display:none!important}}
 /* list / pick */
-.qpl{max-width:820px;margin:0 auto;padding:12px}
+.qpl{max-width:760px;margin:0 auto;padding:12px}
 .qpl h2{margin:4px 0 12px;font-size:22px}
 .qpbig{width:100%;padding:14px;font-size:16px;font-weight:700;border-radius:14px!important;margin-bottom:12px}
 .qpc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
@@ -1938,7 +1939,7 @@ html[data-mode=dark] .qwarn{background:#3b2a07;color:#fcd34d}
 /* ===== প্রবেশপত্র ও প্রগতি রিপোর্ট (x2) ===== */
 .x2v{min-height:100vh;background:var(--bg)}
 .x2v .rth .x2b{justify-self:start}
-.x2w{max-width:720px;margin:0 auto;padding:14px 14px 150px}
+.x2w{max-width:760px;margin:0 auto;padding:14px 14px 150px}
 .x2s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .x2s h4{margin:0 0 10px;font-size:14.5px;display:flex;align-items:center;gap:8px;color:var(--ink)}
 .x2s h4 em{font-style:normal;font-weight:400;font-size:12px;color:var(--mut);margin-left:auto}
@@ -2662,7 +2663,45 @@ html[data-mode=dark] .qwarn{background:#3b2a07;color:#fcd34d}
 .x2v [data-a=npv]{display:none!important}
 .x2v .x2nb{width:min(560px,92vw)}
 }
-@media(min-width:761px){#main>.panel[style*="max-width:420px"]{max-width:640px!important;margin-left:auto;margin-right:auto}#main:has(>.panel[style*="max-width:420px"])>h2{max-width:640px;margin-left:auto;margin-right:auto}}
+@media(min-width:761px){#main>.panel[style*="max-width:420px"]{max-width:760px!important;margin-left:auto;margin-right:auto}#main:has(>.panel[style*="max-width:420px"])>h2{max-width:760px;margin-left:auto;margin-right:auto}}
+/* ===== v232: পিসিতে পুরো স্ক্রিন জুড়ে ===== */
+@media(min-width:1000px){
+#home:not(.hide){max-width:min(96vw,1680px);padding-left:0;padding-right:0;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.sm-w{max-width:min(96vw,1680px)}
+#smHb.sm-w,#smYb.sm-w,#smQb.sm-w{max-width:1200px}
+#smSl,#wk_l{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px;align-content:start}
+#smSl>*,#wk_l>*{margin:0!important}
+#wk_l>.sm-card[style*="text-align:center"]{grid-column:1/-1}
+#smSb .sm-act{grid-template-columns:repeat(4,minmax(0,1fr))}
+#smAb,#smFb{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));column-gap:10px;align-content:start}
+#smAb>*:not(.sm-row),#smFb>*:not(.sm-row){grid-column:1/-1}
+#smNb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start}
+#smNb>*{grid-column:1}
+#smNb>.rl-sw,#smNb>.nz-top{grid-column:1/-1}
+#smNb>#nzList{grid-column:2;grid-row:3/span 8}
+#smHb:has(.hs-n){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-items:start}
+#smHb:has(.hs-n)>*{grid-column:1/-1}
+#smHb:has(.hs-n)>.hs-c:has(.hs-g){grid-column:1}
+#smHb:has(.hs-n)>.hs-c:has(.hs-n){grid-column:2}
+#smGb:has(.gs-pk){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:16px;align-items:start}
+#smGb:has(.gs-pk)>*{grid-column:1/-1}
+#smGb:has(.gs-pk)>.sm-card:has(.gs-g){grid-column:1;grid-row:5}
+#smGb:has(.gs-pk)>.sm-card:has(.gs-v){grid-column:2;grid-row:5/span 2}
+#smGb:has(.gs-pk)>.sm-card:has(#gs_e2){grid-column:1;grid-row:6}
+#smGb .sm-card:has(>.gs-r){display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));column-gap:28px}
+#smGb .sm-card:has(>.gs-r)>.gs-ch{grid-column:1/-1}
+}
+@media(min-width:1500px){
+.x2v:not(.hide){grid-template-columns:minmax(14px,1fr) minmax(600px,760px) minmax(0,1000px) minmax(14px,1fr)}
+}
+@media(min-width:1000px){
+main,#main:has(>h2){max-width:min(96vw,1680px)}
+#main:has(#rlang){max-width:1180px;columns:2;column-gap:16px}
+#main:has(#rlang)>h2{column-span:all;max-width:none;margin-left:0}
+#main:has(#rlang)>.panel{break-inside:avoid;max-width:none!important;margin:0 0 14px!important}
+.ntw,.rt-w{max-width:min(96vw,1680px)}
+.qp-w{max-width:min(96vw,1680px);grid-template-columns:minmax(360px,540px) minmax(0,1fr)}
+}
 @media(min-width:1100px){#home{max-width:1020px}#home:not(.hide){grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 
 /* ক্লাস ডায়েরি v153 */
@@ -19658,6 +19697,8 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v232',d:'২০২৬-১২-০৯',t:['পিসিতে পুরো স্ক্রিন জুড়ে (সর্বোচ্চ ১৬৮০px): হোম টাইল, শিক্ষার্থী/হাজিরা/ফি/নজরদারির তালিকা কলামে কলামে','গোল স্টার: সপ্তাহ ট্যাবে বাঁয়ে লক্ষ্য+ইংরেজি-২, ডানে ইংরেজি-১; QR স্ক্যানে বাঁয়ে ক্যামেরা, ডানে তালিকা; হিসাবে আয় ও খরচ পাশাপাশি','প্রবেশপত্র/প্রগতি রিপোর্টের ফর্ম ও প্রিভিউ বড় স্ক্রিনে আরও চওড়া; রেজাল্ট শিট ও নোটিশ/রুটিন/প্রশ্নপত্র এডিটর পুরো চওড়ায়; রেজাল্ট শিট সেটিংস ২ কলামে। ফোনে কোনো বদল নেই']},
+{v:'v231',d:'২০২৬-১২-০৯',t:['পিসিতে সব পেজের চওড়া একই (৭৬০px): শিক্ষার্থী, হাজিরা, ফি, হিসাব, ডায়েরি, QR, গোল স্টার, সিট প্ল্যান, রুটিন, প্রশ্নপত্র, প্রবেশপত্র — আগে ৬৪০/৭২০/৭৮০/৮২০ ছিল','রেজাল্ট শিট: ড্যাশবোর্ড, সংরক্ষিত ফলাফল ও সেটিংস পেজ মাঝখানে ও একই চওড়ায় (আগে পুরো চওড়া/বাঁয়ে ছিল)']},
 {v:'v230',d:'২০২৬-১২-০৯',t:['হোম পেজ (শুধু ফোনে): টুল টাইলগুলো ছোট — ৩ কলামে আইকনের নিচে নাম; পেজ প্রায় ৩০% ছোট। পিসি ও উপরের কার্ড আগের মতো']},
 {v:'v229',d:'২০২৬-১২-০৯',t:['গোল স্টার রিপোর্ট (PDF/ছবি): "সব শ্রেণি" বাছলে প্রতি শ্রেণি আলাদা পাতায় — নিজের শিরোনাম, মোট, ১ম স্থান ও শ্রেণির নাম সহ; পাতায় আরও বেশি ছাত্র আঁটে','Student of the Month এখন প্রতি শ্রেণিতে আলাদা (প্রতি শ্রেণির ১ জন) — স্টার তালিকা ও রিপোর্টে শ্রেণি অনুযায়ী ভাগ']},
 {v:'v228',d:'২০২৬-১২-০৯',t:['গোল স্টার রিপোর্ট (PDF/ছবি): টেবিলের কলাম ঠিক করা — রোল, ইংরেজি-১, ইংরেজি-২ এখন পুরো আঁটে','গোল স্টারে (রিপোর্ট, স্টার তালিকা, ১ম স্থানের নাম) ছোট নাম বসে — ছোট নাম না থাকলে পুরো নাম']},
