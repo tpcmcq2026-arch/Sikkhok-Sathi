@@ -495,6 +495,14 @@ header.top #ins{position:absolute;right:10px;top:10px;padding:5px 12px;font-size
 #home .hc b{font-size:15px;line-height:1.25}
 #home .hc span{display:block;font-size:11.5px;line-height:1.3;margin-top:1px}
 #home .hc u{position:absolute;right:12px;top:8px;margin:0}
+@media(max-width:700px){
+#home:not(.hide){gap:8px;grid-template-columns:repeat(3,1fr)}
+#home .hc:not(.twc){flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 4px 8px;border-radius:16px}
+#home .hc:not(.twc) i{width:40px;height:40px;font-size:20px}
+#home .hc:not(.twc) span,#home .hc:not(.twc) u{display:none}
+#home .hc:not(.twc) b{font-size:12.5px;line-height:1.25}
+#home .sm-lb{margin:6px 6px 0}
+}
 #home .hh{background:linear-gradient(120deg,#0f766e,#1d4ed8);border-radius:20px;padding:14px 14px 12px;color:#fff;box-shadow:var(--sh)}
 #home .hh .r1{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #home .hh b{display:block;font-size:17px;line-height:1.25}
@@ -19650,6 +19658,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v230',d:'২০২৬-১২-০৯',t:['হোম পেজ (শুধু ফোনে): টুল টাইলগুলো ছোট — ৩ কলামে আইকনের নিচে নাম; পেজ প্রায় ৩০% ছোট। পিসি ও উপরের কার্ড আগের মতো']},
 {v:'v229',d:'২০২৬-১২-০৯',t:['গোল স্টার রিপোর্ট (PDF/ছবি): "সব শ্রেণি" বাছলে প্রতি শ্রেণি আলাদা পাতায় — নিজের শিরোনাম, মোট, ১ম স্থান ও শ্রেণির নাম সহ; পাতায় আরও বেশি ছাত্র আঁটে','Student of the Month এখন প্রতি শ্রেণিতে আলাদা (প্রতি শ্রেণির ১ জন) — স্টার তালিকা ও রিপোর্টে শ্রেণি অনুযায়ী ভাগ']},
 {v:'v228',d:'২০২৬-১২-০৯',t:['গোল স্টার রিপোর্ট (PDF/ছবি): টেবিলের কলাম ঠিক করা — রোল, ইংরেজি-১, ইংরেজি-২ এখন পুরো আঁটে','গোল স্টারে (রিপোর্ট, স্টার তালিকা, ১ম স্থানের নাম) ছোট নাম বসে — ছোট নাম না থাকলে পুরো নাম']},
 {v:'v227',d:'২০২৬-১২-০৯',t:['SMS: যে শিক্ষার্থীর মোড SMS এবং "ছোট নাম" দেওয়া আছে, তার সব SMS বার্তায় (ফির তাগাদা, রসিদ, অনুপস্থিতি, পড়া/বাড়ির কাজ, ডায়েরি, প্রগতি রিপোর্ট, অভিভাবক ডাকা) ছোট নাম যায় — SMS-এর অক্ষর কমে। WhatsApp-এ পুরো নামই থাকে।']},
