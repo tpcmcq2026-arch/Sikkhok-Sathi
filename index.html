@@ -1400,8 +1400,8 @@ html[data-mode=dark] .sy-bd.r{color:#ff9b8f}html[data-mode=dark] .sy-bd.g{color:
 .hc2w .hc{margin:0}.hc2w .hc.aik i{background:linear-gradient(135deg,#7c3aed,#2563eb)}
 @media(max-width:700px){#home .hc2w .hc.twc{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px 10px}#home .hc2w .hc.twc i{width:44px;height:44px;font-size:22px}#home .hc2w .hc.twc b{font-size:14px}#home .hc2w .hc.twc span,#home .hc2w .hc.twc u{display:none}}
 @media(min-width:701px){#home .hc2w .hc.twc{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}#home .hc2w .hc.twc i{width:52px;height:52px;font-size:26px}#home .hc2w .hc.twc b{font-size:17px}#home .hc2w .hc.twc span{font-size:12.5px}#home .hc2w .hc.twc u{position:static;margin-left:auto;font-size:24px}}
-#smIb.sm-w{max-width:min(96vw,900px)}
-.ai-w{display:flex;flex-direction:column;min-height:calc(100vh - 80px);min-height:calc(100dvh - 80px)}
+#smIb.sm-w{max-width:min(96vw,900px);padding-bottom:0}
+.ai-w{display:flex;flex-direction:column;min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px)}
 .ai-m{flex:1;display:flex;flex-direction:column;gap:10px;padding:4px 0 12px}
 .ai-b{padding:10px 13px;border-radius:18px;line-height:1.55;word-break:break-word;animation:aiIn .25s ease}
 @keyframes aiIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -1409,6 +1409,7 @@ html[data-mode=dark] .sy-bd.r{color:#ff9b8f}html[data-mode=dark] .sy-bd.g{color:
 .ai-b.a{align-self:flex-start;width:min(100%,600px);background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:var(--sh)}
 .ai-top{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 8px}.ai-top button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer}.ai-top i{font-style:normal;background:var(--ac);color:#fff;border-radius:999px;padding:0 7px;margin-left:3px;font-size:11.5px}.ai-top i:empty{display:none}
 .ai-line{padding:3px 0;line-height:1.6}.ai-mic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ai-pg{height:6px;border-radius:9px;background:var(--line);margin:2px 0 8px;overflow:hidden}.ai-pg i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .3s}
 .ai-t{margin-bottom:6px}.ai-hint{color:var(--mut);font-size:12.5px;margin-top:4px}.ai-warn{color:#d97706;font-size:13px;margin:4px 0}
 .ai-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ai-t+.ai-row,.ai-warn+.ai-row{border-top:0}
 .ai-n{flex:1;min-width:0}.ai-n b{display:block}.ai-n small{display:block;color:var(--mut);font-size:12px}
@@ -16404,6 +16405,7 @@ function ntZoom(){const e=$('#ntpv');if(!e||!nc)return;const w=e.parentElement.c
 const DEF={inst:'তৌফিক প্রাইভেট সেন্টার',addr:'সাহেবনগর হাজ্বি মার্কেট'};
 const ND={spHb:14,spAd:4,spDt:16,spDb:8,spTt:10,spTb:20,spBt:0,spPg:100,lhv:185,spSg:24,spFt:14,padV:30,padH:38,sgPos:'bottom',bw:3,fs:20,instSz:32,addrSz:16,sSz:22,wmOp:8,wmSz:100,wmDx:0,wmDy:0,ttSz:100,dtSz:100,hlg:'none',tln:'',lgs:80,lgdx:0,lgdy:0};
 const nblank=()=>Object.assign(nbase(),J(SK,{}));
+window.__nt={mk:(t,b,d)=>{const n=nblank();n.title=t;n.body=b;if(d)n.date=d;n.updated=Date.now();NTS.unshift(n);nsave();return n},open:n=>{openNt();ntEd(n)}};
 const nbase=()=>({tbs:[],bnd:'',hjd:'',hjo:'0',sl:'',id:Date.now().toString(36),inst:'',addr:'',title:'নোটিশ',date:new Date().toISOString().slice(0,10),ref:'',body:'',s1n:'',s1d:'',s2n:'',s2d:'',col:'#0f766e',bs:'classic',th:'classic',sub:'',ic:'',cc:'',ph:'',ff:'Hind Siliguri',dg:'en',or:'p',wm:'none',instFf:'',instCol:'',addrFf:'',addrCol:'',s1f:'',s2f:'',updated:Date.now()});
 const TP=[['🏖 ছুটি','ছুটির নোটিশ','এতদ্বারা সকলের অবগতির জন্য জানানো যাচ্ছে যে, [কারণ] উপলক্ষে আগামী [তারিখ] তারিখ হতে [তারিখ] তারিখ পর্যন্ত প্রতিষ্ঠান বন্ধ থাকবে। [তারিখ] তারিখ থেকে যথারীতি ক্লাস শুরু হবে।'],
 ['👨‍👩‍👧 অভিভাবক সভা','অভিভাবক সভার নোটিশ','এতদ্বারা সকল অভিভাবককে জানানো যাচ্ছে যে, আগামী [তারিখ], [বার] সকাল [সময়] ঘটিকায় প্রতিষ্ঠানে অভিভাবক সভা অনুষ্ঠিত হবে। সভায় শিক্ষার্থীদের পড়াশোনার অগ্রগতি নিয়ে আলোচনা করা হবে। তাই সকল অভিভাবককে যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।'],
@@ -16972,6 +16974,7 @@ RCOL=['#0f766e','#1d4ed8','#4338ca','#7c3aed','#be185d','#e11d48','#ea580c','#15
 let RTS=J(RK,[]),RX=null,rtm,rhm,rpt,rft,rq='',rfv=false,rtf='all',rz=1,rhs=[],rhi=0,rov=false,rcd=0,rmode='list',rsc={e:0,p:0};
 if(!Array.isArray(RTS))RTS=[];
 const rsave=()=>{try{LS.setItem(RK,JSON.stringify(RTS))}catch(e){toast('জায়গা ভরে গেছে')}};
+window.__rt={mk:(rows,title,cl)=>{const o=rbase('ex');o.rows=rows;if(title)o.title=title;if(cl)o.cl=cl;o.updated=Date.now();RTS.unshift(o);rsave();return o},open:o=>{openRt();rtEd(o)}};
 const RTR=()=>{const a=J('trsm_rtrash',[]),t=Date.now()-30*864e5;return Array.isArray(a)?a.filter(x=>x&&x.r&&x.at>t):[]},setRTR=a=>{try{LS.setItem('trsm_rtrash',JSON.stringify(a));return true}catch(e){toast('ট্র্যাশ ভরে গেছে');return false}};
 /* helpers */
 const rHex=h=>{h=String(h||'#0f766e').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16)||0)};
@@ -18456,7 +18459,7 @@ const aiS=id=>SM.st.find(x=>x.id===id&&x.a!==0);
 const aiWho=s=>`<b>${E(s.n)}</b><small>শ্রেণি ${E(bn(s.c))}${s.r?' · রোল '+E(bn(s.r)):''}</small>`;
 const aiDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))?d:todayS();
 const aiCls=(c,d)=>{const m=ymOf(pIso(d));c=String(c||'').trim();return actv().filter(s=>(!c||cnorm(s.c)===cnorm(c))&&(!s.s||s.s<=m))};
-const aiAmb=l=>(Array.isArray(l)?l:[]).map(g=>({q:String(g&&g.q||''),amt:+g.amt||0,ids:(g&&g.ids||[]).filter(aiS),sel:null})).filter(g=>g.ids.length).map(g=>{if(g.ids.length===1)g.sel=g.ids[0];return g});
+const aiAmb=l=>(Array.isArray(l)?l:[]).map(g=>({q:String(g&&g.q||''),amt:+g.amt||0,ids:(g&&g.ids||[]).filter(aiS),sel:null})).filter(g=>g.ids.length).map(g=>{return g});
 async function aiCall(sys,text){const key=gsKey();if(!key)throw new Error('nokey');let last='';
  for(const m of GSM){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let r;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({system_instruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text}]}],generationConfig:{temperature:.1,maxOutputTokens:2500,responseMimeType:'application/json'}})})}finally{clearTimeout(tm)}
    const d=await r.json();if(!r.ok){last=(d.error&&d.error.message)||('Gemini '+r.status);if([400,401,403].includes(r.status))break;continue}
@@ -18466,12 +18469,12 @@ async function aiCall(sys,text){const key=gsKey();if(!key)throw new Error('nokey
 const aiSys=()=>{const T=todayS(),WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][pIso(T).getDay()],al=((SM.cfg.ai||{}).al||[]).filter(x=>aiS(x.id));
  return `You are the assistant inside a Bengali private-tutoring-center app. Today is ${T} (${WD}). Students, one per line as id|name|short name|english name|class|roll:\n`+actv().map(s=>[s.id,s.n,s.sn||'',s.e||'',s.c,s.r||''].join('|')).join('\n')+(al.length?'\nNicknames taught by the teacher (spoken name=id): '+al.map(x=>x.q+'='+x.id).join(', '):'')+
  `\nThe teacher speaks or types Bengali (speech-to-text may misspell names). One sentence may hold SEVERAL requests - return one act per request (up to 8). Reply ONLY with JSON: {"say":"optional short Bengali reply","fix":false,"acts":[...]}. Act types:
-{"t":"att","st":"a|p|l","date":"YYYY-MM-DD","ids":["id"],"all":false,"cls":"","except":["id"],"amb":[{"q":"spoken name","ids":["id1","id2"]}]}  (a=absent, p=present, l=late; all:true = every student of class cls, or of all classes if cls is empty)
+{"t":"att","st":"a|p|l|e","date":"YYYY-MM-DD","ids":["id"],"all":false,"cls":"","except":["id"],"amb":[{"q":"spoken name","ids":["id1","id2"]}]}  (a=absent, p=present, l=late, e=ছুটি/excused leave; all:true = every student of class cls, or of all classes if cls is empty)
 {"t":"fee","pay":[{"id":"id","amt":500,"m":""}],"how":"ক্যাশ|বিকাশ|নগদ","m":"","amb":[{"q":"spoken name","amt":500,"ids":["id1","id2"]}]}  (money RECEIVED from a student; m = month YYYY-MM only if the teacher names a month, else empty)
 {"t":"disc","pay":[{"id":"id","amt":100,"m":""}],"m":"","note":"","amb":[]}  (a discount/waiver of fee; same shape as fee)
 {"t":"star","ids":["id"],"goal":"math|en1|en2|bonus","amb":[]}  (weekly goal star: math, English-1, English-2 completed, or bonus = the 4th star given by teacher)
 {"t":"msg","topic":"fee|absent|free","ids":["id"],"date":"YYYY-MM-DD","text":"","amb":[]}  (message to guardians; topic free: write the whole polite Bengali message in text; for fee/absent leave text empty)
-{"t":"ask","q":"fee_due|absent_date|info|month|risk","cls":"","ids":["id"],"date":"YYYY-MM-DD","m":"YYYY-MM"}  (questions: who owes fees, who was absent on date, info about a student, month = income/expense/profit summary of month m (empty=this month), risk = students at risk / watch list)
+{"t":"ask","q":"fee_due|absent_date|info|month|risk|low_att|unpaid|star_week","cls":"","ids":["id"],"date":"YYYY-MM-DD","m":"YYYY-MM","n":5}  (n = how many to list, or minimum stars for star_week; low_att = lowest attendance students; unpaid = students who paid nothing in month m; questions: who owes fees, who was absent on date, info about a student, month = income/expense/profit summary of month m (empty=this month), risk = students at risk / watch list)
 {"t":"brief"}  (today's summary / "what is left today" / "সকালের কাজ" if no shortcut)
 {"t":"open","v":"A|F|S|G|N|H|D|W|Q|nt|rt|qp|res|tw"}  (open a tab: A=attendance F=fees S=students G=goal star N=QR scan H=accounts D=diary W=watch Q=seat plan nt=notice rt=routine qp=question paper res=result sheet tw=teacher panel)
 {"t":"alias","q":"nickname as spoken","id":"id"}  (teacher teaches that a nickname means a student)
@@ -18481,8 +18484,13 @@ const aiSys=()=>{const T=todayS(),WD=['রবিবার','সোমবার',
 {"t":"newstu","list":[{"n":"name","c":"6","r":"12","p":"01712345678","g":"guardian","fee":0}]}  (add NEW student(s); leave unknown fields empty/0)
 {"t":"setfee","id":"id","amt":1000,"m":""}  (set a student's MONTHLY fee amount from month m, empty = this month)
 {"t":"marks","exam":"exam name","cls":"5","subject":"গণিত","full":100,"rows":[{"id":"id","m":85}]}  (exam marks of students)
+{"t":"bulk","topic":"fee|absent|free","cls":"","date":"","text":"","ids":[]}  (send guardian messages to MANY students one after another: topic fee = everyone with dues (cls optional), absent = everyone absent on date, free = the Bengali text to everyone in class cls, empty cls = all)
+{"t":"call","id":"id"}  (phone-call the guardian of a student)
+{"t":"notice","title":"","body":"complete polite Bengali notice text","date":"YYYY-MM-DD or empty"}  (draft a notice)
+{"t":"routine","kind":"exam|class","title":"","cls":"","rows":[{"d":"YYYY-MM-DD","s":"subject","t":"10:00"}]}  (exam routine rows; kind class = weekly class timetable, only opens the tab)
+{"t":"qp","cls":"8","subject":"গণিত","secs":[{"ty":"mcq|poly|grp|cq|short|fill|tf|match|text|pas","n":20,"m":1}]}  (prepare a question paper form; subject must be one of: বাংলা, ইংরেজি, গণিত, বিজ্ঞান, বাংলাদেশ ও বিশ্বপরিচয়, ধর্ম ও নৈতিক শিক্ষা, ICT, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত; "২০ নম্বরের MCQ" = n 20, m 1)
 {"t":"undo"}  (cancel / take back the last confirmed action)
-Rules: match spoken names to the list by sound and spelling; taught nicknames override. If two or more students could match one spoken name, put that name in amb (with all candidate ids), not in ids. Use the class value exactly as in the list. Amounts are ASCII numbers. Never invent ids. Words like ওকে/তাকে/ওর/এদের refer to the students in the recent turns. If the teacher CORRECTS the previous request (e.g. "না, করিম না, কামরুল"), set "fix":true and return the full corrected acts for the previous request. If the request is unclear or unsupported, return {"say":"a short Bengali question or explanation","acts":[]}. Dates: resolve words like আজ/গতকাল/পরশু to YYYY-MM-DD from today.`};
+Rules: match spoken names to the list by sound and spelling; taught nicknames override. If two or more students could match one spoken name, put that name in amb (with all candidate ids), not in ids. Use the class value exactly as in the list. Amounts are ASCII numbers. Never invent ids. If a spoken name is NOT an exact match (misheard or similar), put the closest 1-3 candidates in amb (even a single one) instead of ids, so the teacher confirms. Words like ওকে/তাকে/ওর/এদের refer to the students in the recent turns. If the teacher CORRECTS the previous request (e.g. "না, করিম না, কামরুল"), set "fix":true and return the full corrected acts for the previous request. If the request is unclear or unsupported, return {"say":"a short Bengali question or explanation","acts":[]}. Dates: resolve words like আজ/গতকাল/পরশু to YYYY-MM-DD from today.`};
 const aiM=()=>$('#ai_m');
 const AIU=[],AIH=[];let AIP=[];
 const aiPush=(lb,sn)=>{AIU.push({lb,sn});if(AIU.length>8)AIU.shift()};
@@ -18493,16 +18501,16 @@ function aiSpeak(t){if(!aiTts()||!window.speechSynthesis)return;try{const vs=spe
 function aiBub(cls,html){const d=document.createElement('div');d.className='ai-b '+cls;d.innerHTML=html;aiM().appendChild(d);setTimeout(()=>scrollTo(0,document.body.scrollHeight),30);return d}
 const aiDone=(d,t,extra)=>{aiSpeak(t);const a=d.querySelector('.ai-acts');if(a)a.outerHTML=`<div class="ai-ok">✅ ${t}</div>${extra||''}`;setTimeout(()=>scrollTo(0,document.body.scrollHeight),30)};
 const aiNo=d=>{const a=d.querySelector('.ai-acts');if(a)a.outerHTML='<div class="ai-hint">বাতিল করা হয়েছে।</div>'};
-function aiPickHtml(st){return st.amb.map((g,gi)=>`<div class="ai-row"><div class="ai-n"><b>${E(g.q||'?')} <span class="ai-tag w">${bn(g.ids.length)} জন আছে</span></b><small>কোনজন?</small><div class="ai-pick">${g.ids.map(id=>{const s=aiS(id);return `<button data-g="${gi}" data-i="${E(id)}" class="${g.sel===id?'on':''}">${E(s.n)} · শ্রেণি ${E(bn(s.c))}${s.r?' · রোল '+E(bn(s.r)):''}</button>`}).join('')}</div></div></div>`).join('')}
+function aiPickHtml(st){return st.amb.map((g,gi)=>`<div class="ai-row"><div class="ai-n"><b>${E(g.q||'?')} <span class="ai-tag w">${g.ids.length===1?'কাছাকাছি নাম':bn(g.ids.length)+' জন আছে'}</span></b><small>${g.ids.length===1?'এটাই কি? ট্যাপ করে নিশ্চিত করো':'কোনজন?'}</small><div class="ai-pick">${g.ids.map(id=>{const s=aiS(id);return `<button data-g="${gi}" data-i="${E(id)}" class="${g.sel===id?'on':''}">${E(s.n)} · শ্রেণি ${E(bn(s.c))}${s.r?' · রোল '+E(bn(s.r)):''}</button>`}).join('')}</div></div></div>`).join('')}
 function aiPickBind(d,st,redraw){d.querySelectorAll('.ai-pick button').forEach(b=>b.onclick=()=>{st.amb[+b.dataset.g].sel=b.dataset.i;redraw()})}
 const aiAll=st=>st.amb.every(g=>g.sel);
 /* --- হাজিরা --- */
-function aiAtt(a){const date=aiDate(a.date),k=['a','p','l'].includes(a.st)?a.st:'a',KL={a:'অনুপস্থিত',p:'উপস্থিত',l:'দেরিতে'};
+function aiAtt(a){const date=aiDate(a.date),k=['a','p','l','e'].includes(a.st)?a.st:'a',KL={a:'অনুপস্থিত',p:'উপস্থিত',l:'দেরিতে',e:'ছুটি'};
  let ids=(a.ids||[]).filter(aiS);if(a.all){const ex=new Set(a.except||[]);ids=aiCls(a.cls,date).map(s=>s.id).filter(id=>!ex.has(id))}
  const st={ids:[...new Set(ids)],amb:aiAmb(a.amb)},d=aiBub('a','');
  const draw=()=>{const list=st.ids.map(aiS).filter(Boolean),more=list.length>10?list.length-10:0;
   d.innerHTML=`<div class="ai-t">${E(dRelS(date))} (${E(dLabel(date))}) এদের <b>${KL[k]}</b> করব?</div>${SM.hol&&SM.hol[date]?'<div class="ai-warn">⚠ এই দিনটি ছুটির দিন হিসেবে দেওয়া আছে</div>':''}`+
-  list.slice(0,10).map(s=>`<div class="ai-row"><div class="ai-n">${aiWho(s)}</div><span class="ai-tag ${k==='a'?'ab':'ok'}">${KL[k]}</span></div>`).join('')+(more?`<div class="ai-hint">…আরও ${bn(more)} জন</div>`:'')+aiPickHtml(st)+
+  list.slice(0,10).map(s=>`<div class="ai-row"><div class="ai-n">${aiWho(s)}</div><span class="ai-tag ${k==='a'?'ab':k==='e'?'w':'ok'}">${KL[k]}</span></div>`).join('')+(more?`<div class="ai-hint">…আরও ${bn(more)} জন</div>`:'')+aiPickHtml(st)+
   (list.length||st.amb.length?`<div class="ai-acts"><button class="no">✗ বাতিল</button><button class="go">✓ নিশ্চিত${list.length?' ('+bn(list.length+st.amb.length)+' জন)':''}</button></div>`:'<div class="ai-hint">কাউকে খুঁজে পাইনি।</div>');
   aiPickBind(d,st,draw);const no=d.querySelector('.no');if(no)no.onclick=()=>aiNo(d);
   const go=d.querySelector('.go');if(go)go.onclick=()=>{if(!aiAll(st)){d.querySelectorAll('.ai-pick').forEach(p=>p.classList.add('need'));return}
@@ -18551,8 +18559,8 @@ function aiAsk(a){const q=a.q,m=ymOf(new Date());
  if(q==='fee_due'){const l=actv().filter(s=>(!a.cls||cnorm(s.c)===cnorm(a.cls))&&(!s.s||s.s<=m)).map(s=>({s,d:totDue(s,m)})).filter(x=>x.d>0).sort((p,q)=>q.d-p.d);
   if(!l.length)return aiBub('a','🎉 কারও ফি বাকি নেই'+(a.cls?' (শ্রেণি '+E(bn(a.cls))+')':'')+'।');
   const d=aiBub('a',`<div class="ai-t">${mLabel(m)} পর্যন্ত <b>${bn(l.length)} জনের</b> ফি বাকি — মোট <b>${money(l.reduce((t,x)=>t+x.d,0))}</b>:</div>`+l.slice(0,15).map(x=>`<div class="ai-row"><div class="ai-n">${aiWho(x.s)}</div><span class="ai-tag w">${money(x.d)}</span></div>`).join('')+(l.length>15?`<div class="ai-hint">…আরও ${bn(l.length-15)} জন (ফি/বেতন ট্যাবে সব আছে)</div>`:'')+`<div class="ai-acts2"><button class="go">📤 এদের সবার জন্য ফি-র বার্তা বানাও</button></div>`);
-  d.querySelector('.go').onclick=()=>aiMsg({t:'msg',topic:'fee',ids:l.slice(0,15).map(x=>x.s.id)});return}
- if(q==='month')return aiMonthSum(a);if(q==='risk')return aiRisk(a);
+  d.querySelector('.go').onclick=()=>aiBulk({topic:'fee',cls:a.cls});return}
+ if(q==='month')return aiMonthSum(a);if(['low_att','unpaid','star_week'].includes(q))return aiAsk2(a,m);if(q==='risk')return aiRisk(a);
  if(q==='absent_date'){const dt=aiDate(a.date),day=SM.att[dt]||{},l=aiCls(a.cls,dt).filter(s=>day[s.id]==='a');
   return aiBub('a',l.length?`<div class="ai-t">${E(dRelS(dt))} <b>${bn(l.length)} জন</b> অনুপস্থিত:</div>`+l.map(s=>`<div class="ai-row"><div class="ai-n">${aiWho(s)}</div><span class="ai-tag ab">অনুপস্থিত</span></div>`).join(''):(Object.keys(day).length?'🎉 '+E(dRelS(dt))+' কেউ অনুপস্থিত নেই।':E(dRelS(dt))+' হাজিরা নেওয়া হয়নি।'))}
  if(q==='info'){const l=(a.ids||[]).map(aiS).filter(Boolean);if(!l.length)return aiBub('a','কার তথ্য চাও বুঝতে পারিনি — নাম আবার বলো।');
@@ -18572,7 +18580,7 @@ function aiBrief(){const T=todayS(),m=ymOf(new Date()),day=SM.att[T]||{},hol=SM.
  const L=[hol?'🏖 আজ ছুটির দিন':nt.length?`⏳ হাজিরা বাকি: শ্রেণি ${nt.map(c=>E(bn(c))).join(', ')}`:'✅ সব শ্রেণির হাজিরা নেওয়া হয়েছে',`🙅 আজ অনুপস্থিত: <b>${bn(ab.length)} জন</b>`,due.length?`💰 ফি বাকি: <b>${bn(due.length)} জন</b> — মোট <b>${money(dueT)}</b>`:'🎉 কারও ফি বাকি নেই',str.length?`⚠ টানা ৩+ দিন অনুপস্থিত: ${str.slice(0,5).map(x=>E(smN(x.s))+' ('+bn(x.n)+' দিন)').join(', ')}`:'',`⭐ এই সপ্তাহে সব লক্ষ্য পূরণ: <b>${bn(full.length)} জন</b>`].filter(Boolean);
  const d=aiBub('a',`<div class="ai-t"><b>আজকের সারাংশ</b> — ${E(dRelS(T))}, ${E(dLabel(T))}</div>`+L.map(x=>`<div class="ai-line">${x}</div>`).join('')+`<div class="ai-acts2"><button data-o="A">📋 হাজিরা খুলি</button>${due.length?'<button data-o="M">📤 ফি-র বার্তা বানাও</button>':''}${str.length?'<button data-o="W">🔍 নজরদারি</button>':''}</div>`);
  d.dataset.sp=(hol?'আজ ছুটির দিন। ':nt.length?'হাজিরা বাকি আছে। ':'হাজিরা নেওয়া হয়েছে। ')+bn(ab.length)+' জন অনুপস্থিত। '+(due.length?bn(due.length)+' জনের ফি বাকি, মোট '+bn(dueT)+' টাকা।':'কারও ফি বাকি নেই।');
- d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(o==='M')aiMsg({t:'msg',topic:'fee',ids:due.slice(0,15).map(s=>s.id)});else smOpen(o)})}
+ d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(o==='M')aiBulk({topic:'fee'});else smOpen(o)})}
 function aiOpen(a){const v=String(a.v||''),nm={A:'হাজিরা',F:'ফি / বেতন',S:'শিক্ষার্থী',G:'গোল স্টার',N:'QR স্ক্যান',H:'হিসাব',D:'ক্লাস ডায়েরি',W:'নজরদারি',Q:'সিট প্ল্যান',nt:'নোটিশ',rt:'রুটিন',qp:'প্রশ্নপত্র',res:'রেজাল্ট শিট',tw:'শিক্ষক প্যানেল'}[v];if(!nm)return aiBub('a','কোন ট্যাব খুলব বুঝতে পারিনি।');
  aiBub('a',`<div class="ai-t">${nm} খুলছি…</div>`);setTimeout(()=>{if(['nt','rt','qp','res','tw'].includes(v)){smClose();setTimeout(()=>{const e=document.querySelector('#home .hc[data-h="'+v+'"]');if(e)e.click()},150)}else smOpen(v)},700)}
 function aiUndo(){const u=AIU.pop();if(!u)return aiBub('a','ফেরানোর মতো আর কোনো কাজ নেই।');
@@ -18632,23 +18640,67 @@ function aiMarks(a){const rs=window.__rs;if(!rs)return aiBub('a','রেজা�
    if(ex){rows.forEach(x=>{const s=aiS(x.id),y=(ex.students||[]).find(z=>String(z.n||'').trim()===s.n);if(y)y.m=String(x.m);else(ex.students=ex.students||[]).push({n:s.n,m:String(x.m),pp:''})});ex.full=st.full;ex.updated=Date.now()}
    else{const r=rs.blank();Object.assign(r,{exam:st.exam,cls,full:st.full,students:ord.map((s,i)=>({n:s.n,m:String(rows[i].m),pp:'',rl:s.r?String(s.r):undefined})).map(o=>{if(o.rl===undefined)delete o.rl;return o})});if(sub)r.subject=sub;rs.get().unshift(r)}
    rs.save();aiDone(d,'নম্বর বসেছে ✓ — রেজাল্ট শিট ট্যাবে দেখো ('+bn(rows.length)+' জন)')}};draw()}
+/* --- v236: একসাথে বার্তা, ফোন, নোটিশ, পরীক্ষার রুটিন, প্রশ্নপত্র, আরও প্রশ্ন, মনে করানো --- */
+let aiAC=null;const aiBeep=(f,ms)=>{try{aiAC=aiAC||new(window.AudioContext||window.webkitAudioContext)();const o=aiAC.createOscillator(),g=aiAC.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(aiAC.destination);o.start();o.stop(aiAC.currentTime+ms/1000)}catch(e){}};
+function aiBulk(a){const m=ymOf(new Date()),topic=['fee','absent','free'].includes(a.topic)?a.topic:'fee',date=aiDate(a.date);let l;
+ if(a.ids&&a.ids.length)l=a.ids.map(aiS).filter(Boolean);else if(topic==='fee')l=actv().filter(s=>(!a.cls||cnorm(s.c)===cnorm(String(a.cls)))&&(!s.s||s.s<=m)&&totDue(s,m)>0);else if(topic==='absent'){const day=SM.att[date]||{};l=aiCls(a.cls,date).filter(s=>day[s.id]==='a')}else l=aiCls(a.cls,date);
+ if(topic==='free'&&!String(a.text||'').trim())return aiBub('a','কী লিখে পাঠাব — বার্তাটা বলো।');
+ const nop=l.filter(s=>!s.p).length;l=l.filter(s=>s.p).slice(0,60);
+ if(!l.length)return aiBub('a',nop?'এদের কারও মোবাইল নম্বর নেই।':'পাঠানোর মতো কেউ নেই।');
+ const txt=s=>topic==='fee'?remMsg(s,m):topic==='absent'?aiAbsMsg(s,date):String(a.text||'');let i=0;const sent=new Set(),d=aiBub('a','');
+ const draw=()=>{if(i>=l.length){d.innerHTML=`<div class="ai-ok">✅ শেষ — ${bn(sent.size)} জনের বার্তা পাঠাতে খোলা হয়েছে${l.length-sent.size?' · '+bn(l.length-sent.size)+' জনকে বাদ দিয়েছ':''}</div>`;return}
+  const s=l[i];d.innerHTML=`<div class="ai-t">📤 অভিভাবকদের বার্তা — <b>${bn(i+1)}/${bn(l.length)}</b></div><div class="ai-pg"><i style="width:${Math.round(i/l.length*100)}%"></i></div><div class="ai-row" style="display:block"><div class="ai-n">${aiWho(s)}<small>${smsOn(s)?'📱 SMS':'💬 WhatsApp'}</small></div><textarea class="ai-ta" rows="4">${E(txt(s))}</textarea></div>${nop?`<div class="ai-hint">${bn(nop)} জনের নম্বর নেই — তাদের বাদ দিয়েছি</div>`:''}<div class="ai-acts"><button class="no">⏭ বাদ দাও</button><button class="go">📤 পাঠাও</button></div><div class="ai-hint">পাঠিয়ে ফিরে এলে পরের জনের বার্তা এখানেই পাবে</div>`;
+  d.querySelector('.no').onclick=()=>{i++;draw()};d.querySelector('.go').onclick=()=>{const t=d.querySelector('.ai-ta').value;sent.add(s.id);i++;draw();openWa(s.p,t)}};draw()}
+function aiPhone(a){const s=aiS(a.id);if(!s)return aiBub('a','কাকে ফোন করব — বুঝতে পারিনি।');if(!s.p)return aiBub('a',E(s.n)+'-এর মোবাইল নম্বর দেওয়া নেই।');
+ const d=aiBub('a',`<div class="ai-t">ফোন করব:</div><div class="ai-row" style="display:block"><div class="ai-n">${aiWho(s)}<small>${s.g?E(s.g)+' · ':''}${E(bn(s.p))}</small></div></div><div class="ai-acts"><button class="no">✗ থাক</button><button class="go">📞 ফোন করো</button></div>`);
+ d.querySelector('.no').onclick=()=>aiNo(d);d.querySelector('.go').onclick=()=>{location.href='tel:'+s.p.replace(/[^\d+]/g,'')}}
+function aiNotice(a){const title=String(a.title||'').trim()||'নোটিশ',body=String(a.body||'').trim(),dt=/^\d{4}-\d{2}-\d{2}$/.test(String(a.date||''))?a.date:'';
+ if(!body)return aiBub('a','নোটিশে কী লিখব — বলো।');if(!window.__nt)return aiBub('a','নোটিশ অংশ পাওয়া যায়নি।');
+ const d=aiBub('a',`<div class="ai-t">নোটিশের খসড়া — ঠিক করে নাও ✏️</div><div class="ai-row" style="display:block"><div class="ai-math">শিরোনাম <input id="nt_t" value="${E(title)}" style="min-width:0;width:100%"></div><textarea class="ai-ta" id="nt_b" rows="6">${E(body)}</textarea></div><div class="ai-acts"><button class="no">✗ বাতিল</button><button class="go">💾 সেভ করে খোলো</button></div>`);
+ d.querySelector('.no').onclick=()=>aiNo(d);d.querySelector('.go').onclick=()=>{const n=__nt.mk(d.querySelector('#nt_t').value.trim()||'নোটিশ',d.querySelector('#nt_b').value.trim(),dt);aiDone(d,'নোটিশ সেভ হয়েছে ✓ — এডিটর খুলছি');setTimeout(()=>{smClose();setTimeout(()=>__nt.open(n),150)},900)}}
+function aiRoutine(a){if(a.kind!=='exam'){aiBub('a','ক্লাসের সাপ্তাহিক রুটিনের ছক ভয়েসে বসাতে পারি না — রুটিন ট্যাব খুলছি।');return aiOpen({v:'rt'})}
+ if(!window.__rt)return aiBub('a','রুটিন অংশ পাওয়া যায়নি।');
+ const rows=(a.rows||[]).map(x=>({d:/^\d{4}-\d{2}-\d{2}$/.test(String(x.d||''))?x.d:'',s:String(x.s||'').trim(),t:String(x.t||'').trim(),c:'',rm:''})).filter(x=>x.s).slice(0,20);
+ if(!rows.length)return aiBub('a','কোন তারিখে কোন বিষয় — বুঝতে পারিনি।');const title=String(a.title||'').trim(),cl=String(a.cls||'').trim();
+ const d=aiBub('a',`<div class="ai-t">পরীক্ষার রুটিন বানাব${title?' — <b>'+E(title)+'</b>':''}${cl?' (শ্রেণি '+E(bn(cl))+')':''}:</div>`+rows.map(x=>`<div class="ai-row"><div class="ai-n"><b>${E(x.s)}</b><small>${x.d?E(dLabel(x.d)):'তারিখ নেই'}${x.t?' · '+E(x.t):''}</small></div></div>`).join('')+`<div class="ai-acts"><button class="no">✗ বাতিল</button><button class="go">💾 সেভ করে খোলো</button></div>`);
+ d.querySelector('.no').onclick=()=>aiNo(d);d.querySelector('.go').onclick=()=>{const o=__rt.mk(rows,title,cl);aiDone(d,'রুটিন সেভ হয়েছে ✓ — এডিটর খুলছি');setTimeout(()=>{smClose();setTimeout(()=>__rt.open(o),150)},900)}}
+function aiQp(a){const Q=window.__qp;if(!Q)return aiBub('a','প্রশ্নপত্র অংশ পাওয়া যায়নি।');const QAI=Q.QAI,QPK=Q.QPK,n=parseInt(en(String(a.cls==null?'':a.cls)).replace(/\D/g,''),10),ci=n>=1&&n<=12?n-1:-1,sj=String(a.subject||'').trim().toLowerCase(),si=QAI.sub.findIndex(x=>x[0].toLowerCase()===sj||x[1].toLowerCase()===sj),TY=['mcq','poly','grp','cq','short','fill','tf','match','text','pas'];
+ const secs=(a.secs||[]).filter(x=>TY.includes(x.ty)&&+x.n>0).slice(0,5).map(x=>({ty:x.ty,n:Math.min(40,Math.round(+x.n)),m:+x.m>0?+x.m:1,ch:0}));
+ const d=aiBub('a',`<div class="ai-t">প্রশ্নপত্রের ফর্ম ভরে খুলব:</div><div class="ai-row" style="display:block"><div class="ai-math">শ্রেণি: <b>${ci>=0?E(QAI.cls[ci][0]):'ঠিক করা নেই'}</b> · বিষয়: <b>${si>=0?E(QAI.sub[si][0]):'ঠিক করা নেই'}</b>${secs.length?'<br>'+secs.map(x=>E(QAI.ty[x.ty][1])+' — '+bn(x.n)+'টি × '+bn(x.m)+' নম্বর').join('<br>'):''}</div></div><div class="ai-hint">খুলে "তৈরি করো" চাপলেই প্রশ্ন আসবে — আগে নিজে দেখে নিতে পারবে।</div><div class="ai-acts"><button class="no">✗ বাতিল</button><button class="go">📝 ফর্ম খোলো</button></div>`);
+ d.querySelector('.no').onclick=()=>aiNo(d);d.querySelector('.go').onclick=()=>{try{const o=JSON.parse(localStorage.getItem(QPK)||'{}')||{};if(ci>=0)o.ci=ci;if(si>=0)o.si=si;if(secs.length){o.secs=secs;o.fullMan=false}localStorage.setItem(QPK,JSON.stringify(o))}catch(e){}
+  aiDone(d,'ফর্ম খুলছি…');setTimeout(()=>{smClose();setTimeout(()=>Q.open(),150)},600)}}
+function aiAsk2(a,m){const q=a.q,n=Math.max(1,Math.min(15,+a.n||5));
+ if(q==='low_att'){const l=actv().filter(s=>!a.cls||cnorm(s.c)===cnorm(String(a.cls))).map(s=>({s,w:wAtt(s)})).filter(x=>x.w).sort((p,q)=>p.w.pct-q.w.pct).slice(0,n);
+  return aiBub('a',l.length?`<div class="ai-t">গত ৩০ দিনে হাজিরা <b>সবচেয়ে কম</b> ${bn(l.length)} জন:</div>`+l.map(x=>`<div class="ai-row"><div class="ai-n">${aiWho(x.s)}</div><span class="ai-tag ${x.w.pct<70?'ab':'w'}">${bn(x.w.pct)}%</span></div>`).join(''):'এখনো যথেষ্ট হাজিরার তথ্য নেই।')}
+ if(q==='unpaid'){const mm=aiMo(a.m)||m,l=actv().filter(s=>(!a.cls||cnorm(s.c)===cnorm(String(a.cls)))&&(!s.s||s.s<=mm)&&monthDue(s,mm)>0&&paidOf(s,mm)<=0);
+  return aiBub('a',l.length?`<div class="ai-t">${mLabel(mm)}-এ এখনো <b>কিছুই দেয়নি</b> ${bn(l.length)} জন:</div>`+l.slice(0,20).map(s=>`<div class="ai-row"><div class="ai-n">${aiWho(s)}</div><span class="ai-tag w">${money(monthDue(s,mm))}</span></div>`).join('')+(l.length>20?`<div class="ai-hint">…আরও ${bn(l.length-20)} জন</div>`:''):'🎉 '+mLabel(mm)+'-এ সবাই কিছু না কিছু দিয়েছে।')}
+ if(q==='star_week'){const ws=gsCur(),mn=Math.max(1,Math.min(4,+a.n||4)),l=actv().filter(s=>!a.cls||cnorm(s.c)===cnorm(String(a.cls))).map(s=>({s,k:gsSt(gsGet(s.id,ws,false))})).filter(x=>x.k>=mn).sort((p,q)=>q.k-p.k);
+  return aiBub('a',l.length?`<div class="ai-t">এই সপ্তাহে <b>${bn(mn)} ⭐ বা বেশি</b> পেয়েছে ${bn(l.length)} জন:</div>`+l.slice(0,20).map(x=>`<div class="ai-row"><div class="ai-n">${aiWho(x.s)}</div><span class="ai-tag ok">${bn(x.k)} ⭐</span></div>`).join(''):'এই সপ্তাহে এখনো কেউ '+bn(mn)+' স্টার পায়নি।')}
+ return null}
+function aiNudge(){const T=todayS(),m=ymOf(new Date());if(!actv().length)return;const day=SM.att[T]||{},hol=SM.hol&&SM.hol[T];
+ const nt=hol?[]:clsList(actv()).map(x=>x[0]).filter(c=>{const ids=aiCls(c,T).map(s=>s.id);return ids.length&&!ids.some(id=>day[id])}),
+  old=actv().filter(s=>(!s.s||s.s<=m)&&dueBefore(s,m)>0),red=wRisk().filter(x=>!x.snz&&x.lv==='r');
+ if(!nt.length&&!old.length&&!red.length)return;
+ const L=[nt.length?`⏳ আজ হাজিরা বাকি: শ্রেণি ${nt.map(c=>E(bn(c))).join(', ')}`:'',old.length?`💰 আগের মাসের ফি বাকি: <b>${bn(old.length)} জন</b>`:'',red.length?`🔴 জরুরি নজরদারি: <b>${bn(red.length)} জন</b>`:''].filter(Boolean);
+ const d=aiBub('a',`<div class="ai-t">🔔 মনে করিয়ে দিই:</div>`+L.map(x=>`<div class="ai-line">${x}</div>`).join('')+`<div class="ai-acts2">${nt.length?'<button data-o="A">📋 হাজিরা খুলি</button>':''}${old.length?'<button data-o="M">📤 ফি-র বার্তা পাঠাই</button>':''}${red.length?'<button data-o="R">🔍 কারা ঝুঁকিতে</button>':''}</div>`);
+ d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(o==='M')aiBulk({topic:'fee'});else if(o==='R')aiRisk({});else smOpen(o)})}
 function aiTeachCnt(){const e=$('#ai_tc');if(e){const c=SM.cfg.ai||{};e.textContent=bn(((c.al||[]).length)+((c.sc||[]).length))}}
 function aiTeach(){const c=aiCfg(),al=c.al.filter(x=>aiS(x.id)),sc=c.sc;
  sheet(`<h3>🏷 শেখানো জিনিস</h3><p class="sub">ভয়েসে বললেই AI শেখে — “টুনুকে সুমি বোলো”, “সকালের কাজ নামে শর্টকাট বানাও: আজ কে অনুপস্থিত আর কার ফি বাকি”।</p><div class="sm-lb" style="margin:6px 0">ডাকনাম</div>`+(al.length?al.map(x=>`<div class="ai-row"><div class="ai-n"><b>${E(x.q)}</b><small>= ${E(aiS(x.id).n)} · শ্রেণি ${E(bn(aiS(x.id).c))}</small></div><button class="btn" data-da="${E(x.q)}">✕</button></div>`).join(''):'<div class="ai-hint">এখনো কোনো ডাকনাম নেই</div>')+`<div class="sm-lb" style="margin:12px 0 6px">শর্টকাট</div>`+(sc.length?sc.map(x=>`<div class="ai-row"><div class="ai-n"><b>${E(x.n)}</b><small>${E(x.text)}</small></div><button class="btn" data-ds="${E(x.n)}">✕</button></div>`).join(''):'<div class="ai-hint">এখনো কোনো শর্টকাট নেই</div>'),box=>{
   box.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{c.al=c.al.filter(x=>x.q!==b.dataset.da);smSave();aiTeachCnt();aiTeach()});
   box.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{c.sc=c.sc.filter(x=>x.n!==b.dataset.ds);smSave();aiTeachCnt();aiTeach()})})}
 /* --- কথা শোনা ও বোঝা --- */
-async function aiSay(text,quiet){text=String(text||'').trim();if(!text)return;if(!quiet)aiBub('u',E(text));
+async function aiSay(text,quiet,voice){text=String(text||'').trim();if(!text)return;if(!quiet)aiBub('u',E(text));
  const sc=((SM.cfg.ai||{}).sc||[]).find(x=>aiNorm(x.n)===aiNorm(text));if(sc){aiBub('a',`<div class="ai-hint">শর্টকাট “${E(sc.n)}” চালাচ্ছি…</div>`);return aiSay(sc.text,true)}
  const th=aiBub('a','<span class="ai-hint">ভাবছি… ✨</span>');
  try{if(!actv().length){th.remove();return aiBub('a','আগে শিক্ষার্থী ট্যাবে ছাত্র যোগ করো।')}
   const ctx=AIH.length?'Recent turns (oldest first):\n'+AIH.map(h=>'- teacher: '+h.u+' -> acts: '+h.a).join('\n')+'\n\nNow the teacher says: ':'';
-  const o=await aiCall(aiSys(),ctx+text);th.remove();const acts=Array.isArray(o.acts)?o.acts:[];
+  const o=await aiCall(aiSys(),ctx+text);th.remove();if(voice)aiBeep(740,90);const acts=Array.isArray(o.acts)?o.acts:[];
   if(o.fix)AIP.forEach(el=>{if(el.isConnected&&el.querySelector('.ai-acts'))el.remove()});
   const before=aiM().children.length;
   if(o.say)aiBub('a',E(String(o.say)));
   if(!acts.length&&!o.say)aiBub('a','দুঃখিত, বুঝতে পারিনি। একটু অন্যভাবে বলবে? 🙏');
-  const H={att:aiAtt,fee:a=>aiMoney(a,'pay'),disc:a=>aiMoney(a,'dis'),star:aiStar,msg:aiMsg,ask:aiAsk,brief:aiBrief,open:aiOpen,alias:aiAlias,shortcut:aiShortcut,undo:aiUndo,acct:aiAcct,diary:aiDiary,newstu:aiNewStu,setfee:aiSetFee,marks:aiMarks};
+  const H={att:aiAtt,fee:a=>aiMoney(a,'pay'),disc:a=>aiMoney(a,'dis'),star:aiStar,msg:aiMsg,ask:aiAsk,brief:aiBrief,open:aiOpen,alias:aiAlias,shortcut:aiShortcut,undo:aiUndo,acct:aiAcct,diary:aiDiary,newstu:aiNewStu,setfee:aiSetFee,marks:aiMarks,bulk:aiBulk,call:aiPhone,notice:aiNotice,routine:aiRoutine,qp:aiQp};
   acts.slice(0,8).forEach(a=>{try{if(H[a.t])H[a.t](a)}catch(e){console.error(e)}});
   const nb=[...aiM().children].slice(before).filter(x=>x.classList.contains('a'));AIP=nb;
   AIH.push({u:text.slice(0,200),a:JSON.stringify(acts).slice(0,500)});if(AIH.length>4)AIH.shift();
@@ -18660,13 +18712,14 @@ function aiRecStart(){const SR=window.SpeechRecognition||window.webkitSpeechReco
  const r=new SR();r.lang='bn-BD';r.interimResults=true;r.continuous=false;
  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$('#ai_in').value=(aiBuf?aiBuf+' ':'')+t};
  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){aiHold=false;toast('মাইক্রোফোনের অনুমতি দাও')}else if(e.error!=='no-speech'&&e.error!=='aborted')toast('ভয়েস ধরা যায়নি — আবার চেষ্টা করো')};
- r.onend=()=>{aiRec=null;const cur=$('#ai_in').value.trim();if(aiHold){aiBuf=cur;aiRecStart();return}aiBuf='';mic.classList.remove('on');ls.textContent='';if(cur){$('#ai_in').value='';aiSay(cur)}};
- try{r.start();aiRec=r;mic.classList.add('on');ls.textContent='🎤 শুনছি… (চেপে ধরে রাখলে থামবে না, ছাড়লে পাঠাবে)'}catch(e){aiHold=false;toast('ভয়েস চালু করা যায়নি')}}
+ r.onend=()=>{aiRec=null;const cur=$('#ai_in').value.trim();if(aiHold){aiBuf=cur;aiRecStart();return}aiBuf='';mic.classList.remove('on');ls.textContent='';if(cur){$('#ai_in').value='';aiSay(cur,false,true)}};
+ try{r.start();if(!aiBuf)aiBeep(880,70);aiRec=r;mic.classList.add('on');ls.textContent='🎤 শুনছি… (চেপে ধরে রাখলে থামবে না, ছাড়লে পাঠাবে)'}catch(e){aiHold=false;toast('ভয়েস চালু করা যায়নি')}}
 function aiMicDown(e){e.preventDefault();if(aiRec){aiHold=false;aiIgn=true;try{aiRec.stop()}catch(x){}return}aiHold=true;aiDown=Date.now();aiBuf='';aiRecStart()}
 function aiMicUp(){if(aiIgn){aiIgn=false;return}if(!aiHold)return;aiHold=false;if(Date.now()-aiDown>500&&aiRec){try{aiRec.stop()}catch(x){}}}
 function rI(){const b=$('#smIb');if(!b)return;if(b.dataset.r){aiTeachCnt();return}b.dataset.r=1;
  b.innerHTML=`<div class="ai-w"><div class="ai-top"><button id="ai_tts"></button><button id="ai_teach">🏷 শেখানো জিনিস <i id="ai_tc"></i></button></div><div id="ai_m" class="ai-m"></div><div class="ai-ls" id="ai_ls"></div><div class="ai-ch">${AIEX.map(t=>`<button data-x="${E(t)}">${E(t)}</button>`).join('')}</div><div class="ai-bar"><input id="ai_in" placeholder="লেখো বা 🎤 চেপে বলো…" autocomplete="off" enterkeyhint="send"><button class="ai-send" id="ai_snd" aria-label="পাঠাও">➤</button><button class="ai-mic" id="ai_mic" aria-label="বলো">🎤</button></div></div>`;
  aiBub('a','<div class="ai-t">আসসালামু আলাইকুম, স্যার! 👋 কী করতে হবে?</div><div class="ai-hint">একসঙ্গে অনেক কথা বলতে পারো — “করিম ৫০০ দিয়েছে, রাহিম অনুপস্থিত”। “ওকে”, “তাকে” বললে আগের জনকে বুঝব। ভুল হলে “না, করিম না, কামরুল” বা “শেষ কাজটা বাতিল” বলো।<br>ℹ️ ছাত্রের নাম ও রোল Gemini-র কাছে যায়।</div>');
+ try{aiNudge()}catch(e){}
  const go=()=>{const v=$('#ai_in').value.trim();if(!v)return;$('#ai_in').value='';aiSay(v)};
  const tt=()=>{$('#ai_tts').textContent=aiTts()?'🔊 উত্তর শোনা: চালু':'🔇 উত্তর শোনা: বন্ধ'};tt();
  $('#ai_tts').onclick=()=>{try{localStorage.setItem('ai_tts',aiTts()?'0':'1')}catch(e){}tt();if(aiTts()){aiVW=0;aiSpeak('উত্তর শোনানো চালু হয়েছে')}else{try{speechSynthesis.cancel()}catch(e){}}};
@@ -19962,6 +20015,8 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v237',d:'AI শিক্ষক পাতার নিচের ফাঁকা জায়গা ঠিক',t:['লেখার বক্স ও 🎤 এখন পর্দার একদম নিচে বসে, নিচে বাড়তি ফাঁকা নেই']},
+{v:'v236',d:'AI শিক্ষক: একসাথে বার্তা, নোটিশ, রুটিন, প্রশ্নপত্র, মনে করানো',t:['“সবাইকে ফির বার্তা পাঠাও” — একজন একজন করে বার্তা খোলে, পাশে অগ্রগতি দেখায়','ফোন: “করিমের অভিভাবককে ফোন দাও”','নোটিশের খসড়া ও পরীক্ষার রুটিন বলে বানানো; সেভ করে এডিটর খোলে','প্রশ্নপত্র: “৮ম গণিত ২০ নম্বরের MCQ” বললে ফর্ম ভরে খোলে','হাজিরায় “ছুটি” যোগ','নতুন প্রশ্ন: সবচেয়ে কম হাজিরা, এ মাসে কিছুই দেয়নি, এ সপ্তাহে ৪ স্টার','অ্যাপ খুললেই হাজিরা/ফি/ঝুঁকির কথা মনে করানো','নাম পুরো না মিললে কাছাকাছি নাম দেখিয়ে জিজ্ঞেস করা','ভয়েসে শুরু ও শেষে ছোট শব্দ']},
 {v:'v235',d:'AI শিক্ষক আরও কাজ শিখেছে',t:['হিসাব: “আজ ২০০ টাকা খরচ, চা-নাস্তা”, “বিকাশে ১০০০ আয়” বললে হিসাব খাতায় লেখা, আর “এই মাসের হিসাব” বললে আয়-খরচ-লাভ','ক্লাস ডায়েরি: “আজ ৫ম শ্রেণিতে গণিত ২য় অধ্যায়, হোমওয়ার্ক ১-১০” বললে ডায়েরিতে বসে','নতুন ছাত্র যোগ: নাম, শ্রেণি, রোল, মোবাইল, অভিভাবক, ফি বললেই','“সুমির মাসিক ফি ১০০০ করো” (ওই মাস থেকে)','“কে ঝুঁকিতে আছে?” — নজরদারির তালিকা, অভিভাবককে বার্তাসহ','রেজাল্ট শিটে নম্বর: “৫ম গণিত, রাহিম ৮৫, করিম ৭২” — আগের শিটে বা নতুন শিটে','সবকিছুতে আগে নিশ্চিত কার্ড, তারপর সেভ']},
 {v:'v234',d:'২০২৬-১২-১০',t:['AI শিক্ষক ভয়েস আরও ভালো: এক কথায় অনেক কাজ, "ওকে/তাকে" বললে আগের জনকে বোঝা, ডাকনাম ও শর্টকাট শেখানো (🏷 শেখানো জিনিস), ভুল সংশোধন ("না, করিম না, কামরুল"), "শেষ কাজটা বাতিল"','নতুন কাজ: ছাড়/মওকুফ, নির্দিষ্ট মাসের ফি ("গত মাসের বাকি থেকে ৩০০"), আজকের সারাংশ, "হাজিরা খোলো" বললে ট্যাব খোলা','🎤 চেপে ধরে বলা (ছাড়লে পাঠায়); 🔊 উত্তর শোনা (চালু/বন্ধ, ফোনে বাংলা কণ্ঠ লাগে)']},
 {v:'v233',d:'২০২৬-১২-১০',t:['নতুন: 🤖 AI শিক্ষক — হোমে শিক্ষক প্যানেলের পাশে। বলো (🎤) বা লেখো: হাজিরা (অনুপস্থিত/উপস্থিত/দেরি), ফি জমা, গোল স্টার, অভিভাবকের বার্তা (ফি/অনুপস্থিতি/নিজের কথা), কার ফি বাকি, কে অনুপস্থিত, ছাত্রের তথ্য','প্রতিটি কাজ আগে পপআপে দেখায় — ✓ নিশ্চিত চাপলে তবেই সেভ; একই নামে দুজন থাকলে কোনজন জিজ্ঞেস করে; ফি আগের মাসের বাকি আগে মেটায়; ভুল হলে ↩ ফিরিয়ে আনো','ছাত্রের নাম ও রোল Gemini-র কাছে যায় (প্রশ্নপত্রের Gemini কী ব্যবহার হয়); সংখ্যা/হিসাব অ্যাপ নিজে করে, AI নয়']},
@@ -24227,6 +24282,7 @@ const QAI={
  pre:[['MCQ + সংক্ষিপ্ত',[['mcq',5,1,0],['short',5,2,0]]],['MCQ + সৃজনশীল',[['mcq',10,1,0],['cq',7,10,5]]],['পূর্ণাঙ্গ',[['mcq',10,1,0],['short',6,2,5],['cq',3,10,2]]],['প্রাথমিক',[['fill',5,1,0],['tf',5,1,0],['match',5,1,0],['short',5,2,0]]]]
 };
 let qaiS=null,qaiCur=null,qaiBusy=false;
+window.__qp={get QAI(){return QAI},get QPK(){return QPK},open:()=>qaiOpen()};
 const qaiNew=()=>({view:'form',mode:'direct',lang:'bn',ci:4,cx:'',si:2,sx:'',ii:0,ei:0,full:30,time:'',secs:[{ty:'mcq',n:5,m:1,ch:0},{ty:'short',n:5,m:2,ch:0}],book:'',lv:1,x:'',own:false,ot:'',img:null,chat:[],src:'',simg:null,hid:null,ans:true,wbx:false,pref:false,fullMan:false,lay:'p1',hdrm:'one',hc:[true,true],fitn:0,cut:true,acc:'a'});
 /* ---- শেষবারের সেটিং মনে রাখা ---- */
 const QPK='trsm_qaip',QPF=['lang','ci','cx','si','sx','ii','ei'],QPG=['full','time','secs','lv','ans','wbx','lay','hdrm','hc','fitn','cut','fullMan'];
