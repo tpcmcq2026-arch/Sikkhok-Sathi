@@ -26133,14 +26133,16 @@ window.__resume=function(){
   if(now-last<25000){SS.d('tsm_pg');SS.d('tsm_rl')}   /* পরপর দ্বিতীয় রিলোড → হোম */
   else{try{o=JSON.parse(SS.g('tsm_pg')||'null')}catch(e){}if(o)SS.s('tsm_rl',String(now))}
  }else{SS.d('tsm_pg');SS.d('tsm_rl')}
- on=true;if(!o)return;
+ if(!o){on=true;return}
  const click=q=>{const e=document.querySelector(q);if(e)e.click();return !!e};
  setTimeout(()=>{try{
   if(o.s==='res'){if(!click('#home .hc[data-h="res"]'))return;if(o.id){const r=R.find(x=>x.id===o.id);if(r){go('results');cur=r;view='edit';editor()}}}
   else if(o.s==='sm')click('#home [data-sm="'+o.k+'"]');
   else if(o.s==='x2a')click('#home [data-x2="a"]');else if(o.s==='x2r')click('#home [data-x2="r"]');
   else click('#home .hc[data-h="'+o.s+'"]');
- }catch(e){}},250)};
+ }catch(e){}on=true},600)};
+let d=0;const once=()=>{if(d)return;d=1;window.__resume()};const _r=window.__resume;window.__resume=function(){if(d&&on)return;d=1;_r()};
+try{const l=document.getElementById('login');if(!l||l.classList.contains('hide'))setTimeout(()=>{if(!on)window.__resume()},0)}catch(e){}
 })();
 </script>
 </body></html>
