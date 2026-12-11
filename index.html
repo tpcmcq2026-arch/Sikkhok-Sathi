@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head>
+<style>html.rsm #home{display:none!important}</style><script>try{var _n=(performance.getEntriesByType('navigation')[0]||{}).type,_p=sessionStorage.getItem('tsm_pg'),_l=+sessionStorage.getItem('tsm_rl')||0;if(_n==='reload'&&_p&&Date.now()-_l>=25000){document.documentElement.classList.add('rsm');setTimeout(function(){document.documentElement.classList.remove('rsm')},3000)}}catch(e){}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>শিক্ষক সাথী</title>
 <script>try{var u=JSON.parse(localStorage.getItem('trsm_ui')||'{}'),d=u.mode==='dark'||((u.mode||'auto')==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=d?'dark':'light';document.documentElement.dataset.ac=u.ac||'green'}catch(e){}</script>
@@ -20056,6 +20057,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v241',d:'রিলোডে হোম পেইজ একবার ঝলকে আসা বন্ধ',t:['রিলোড দিলে আগের পাতায় সরাসরি ফেরে, মাঝখানে হোম পেইজ আর দেখা যায় না']},
 {v:'v240',d:'ভুলে রিলোড হলে আর হোমে ফেরত যাবে না',t:['রিলোড (টেনে নামানো) হলে আগের পাতাতেই ফিরে আসে — রেজাল্ট এডিট করলে সেই রেজাল্টের এডিটরেই','পরপর দ্বিতীয়বার রিলোড করলে হোম পেইজে যাবে','রিলোডের ঠিক আগে লেখা শেষ অক্ষরটাও সেভ হয়ে যায়']},
 {v:'v239',d:'রেজাল্ট: আগের পরীক্ষার নম্বর এক চাপে আনা',t:['“Exam Name” অংশে এখন প্রতিটা পরীক্ষার পাশে 📥 নম্বর আনো বোতাম — সেভ করা “Monthly Exam (1)”, “Model Test (3)” ইত্যাদি রেজাল্ট থেকে ছাত্রদের মোট নম্বর নিজে বসে যায়','নাম (না মিললে রোল) দিয়ে ছাত্র মেলানো; পূর্ণমান ফাঁকা থাকলে সোর্স থেকে বসে; না-পাওয়া নাম দেখায়','একাধিক মিললে কোনটা নেবে জিজ্ঞেস করে','নম্বর বসানোর স্টাইল এখন শুধু 🪪 কার্ড ও 👤 একজন করে; যেটা বেছে নেবে সেটাই মনে রাখে']},
 {v:'v238',d:'রেজাল্ট এন্ট্রি: ৪ স্টাইল ও পজিশন ১ থেকে সাজানো',t:['ছাত্রদের নম্বর বসানোর জায়গায় ৪টা স্টাইল: 📋 টেবিল (নাম আটকে থাকে), 🪪 কার্ড, 👤 একজন করে, 📊 কলাম ধরে','🏆 “পজিশন ১ থেকে সাজাও” সুইচ — চালু করলে ১ নম্বর উপরে; নম্বর লেখার সময় লাফায় না, ঘর থেকে বেরোলে সাজায়','Enter চাপলে পরের ঘরে যায় (কার্ড/একজন করে/কলাম ধরে)']},
@@ -26133,14 +26135,15 @@ window.__resume=function(){
   if(now-last<25000){SS.d('tsm_pg');SS.d('tsm_rl')}   /* পরপর দ্বিতীয় রিলোড → হোম */
   else{try{o=JSON.parse(SS.g('tsm_pg')||'null')}catch(e){}if(o)SS.s('tsm_rl',String(now))}
  }else{SS.d('tsm_pg');SS.d('tsm_rl')}
- if(!o){on=true;return}
+ const H=document.documentElement;if(!o){H.classList.remove('rsm');on=true;return}
+ const st=document.createElement('style');st.textContent='html.rsm #home{display:none!important}';document.head.appendChild(st);H.classList.add('rsm');setTimeout(()=>H.classList.remove('rsm'),3000);
  const click=q=>{const e=document.querySelector(q);if(e)e.click();return !!e};
  setTimeout(()=>{try{
   if(o.s==='res'){if(!click('#home .hc[data-h="res"]'))return;if(o.id){const r=R.find(x=>x.id===o.id);if(r){go('results');cur=r;view='edit';editor()}}}
   else if(o.s==='sm')click('#home [data-sm="'+o.k+'"]');
   else if(o.s==='x2a')click('#home [data-x2="a"]');else if(o.s==='x2r')click('#home [data-x2="r"]');
   else click('#home .hc[data-h="'+o.s+'"]');
- }catch(e){}on=true},600)};
+ }catch(e){}H.classList.remove('rsm');on=true},250)};
 let d=0;const once=()=>{if(d)return;d=1;window.__resume()};const _r=window.__resume;window.__resume=function(){if(d&&on)return;d=1;_r()};
 try{const l=document.getElementById('login');if(!l||l.classList.contains('hide'))setTimeout(()=>{if(!on)window.__resume()},0)}catch(e){}
 })();
