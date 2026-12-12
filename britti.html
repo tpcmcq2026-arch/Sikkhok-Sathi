@@ -177,6 +177,7 @@ async function find(e){
   try{
     const x=await getDoc('britti/'+encodeURIComponent(B)+'/r/'+encodeURIComponent(roll));
     if(!x){warn('এই রোল নম্বরে কোনো ফলাফল পাওয়া যায়নি। রোল নম্বর আবার দেখে লিখুন।');return}
+    if(x.bad){warn(x.bc?'তুমি বিষয় কোড ভুল লিখেছ, তাই তোমার রেজাল্ট পাওয়া যায়নি।':'তুমি বিষয় কোড লেখোনি, তাই তোমার রেজাল্ট পাওয়া যায়নি।');return}
     cur={x,roll};say(batch.kind==='r'?markHtml(x):schHtml(x,roll));wireActs();
   }catch(err){warn(err&&err.code==='permission-denied'?CLOSED_MSG:err&&err.name==='AbortError'?'নেটওয়ার্ক ধীর। আবার চেষ্টা করুন।':'ফলাফল আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।')}
   finally{btn.disabled=false;btn.textContent='খুঁজুন'}
