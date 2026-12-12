@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<style>html.rsm #home{display:none!important}</style><script>try{var _n=(performance.getEntriesByType('navigation')[0]||{}).type,_p=sessionStorage.getItem('tsm_pg'),_l=+sessionStorage.getItem('tsm_rl')||0;if(_n==='reload'&&_p&&Date.now()-_l>=25000){document.documentElement.classList.add('rsm');setTimeout(function(){document.documentElement.classList.remove('rsm')},3000)}}catch(e){}</script><meta charset="utf-8">
+<style>html.rsm #home{display:none!important}</style><script>try{var _n=(performance.getEntriesByType('navigation')[0]||{}).type,_p=sessionStorage.getItem('tsm_pg'),_l=+sessionStorage.getItem('tsm_rl')||0;if(_n==='reload'&&_p&&(sessionStorage.getItem('tsm_srl')||Date.now()-_l>=25000)){document.documentElement.classList.add('rsm');setTimeout(function(){document.documentElement.classList.remove('rsm')},3000)}}catch(e){}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>শিক্ষক সাথী</title>
 <script>try{var u=JSON.parse(localStorage.getItem('trsm_ui')||'{}'),d=u.mode==='dark'||((u.mode||'auto')==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=d?'dark':'light';document.documentElement.dataset.ac=u.ac||'green'}catch(e){}</script>
@@ -519,6 +519,7 @@ header.top #ins{position:absolute;right:10px;top:10px;padding:5px 12px;font-size
 #home .hh small{display:block;color:rgba(255,255,255,.85);font-size:12px;margin-top:2px}
 #home .hh .hb{flex:none;background:#fff;color:#0f766e;border:0;border-radius:20px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 #home .hh .r2{display:flex;gap:8px;margin-top:11px}
+#home .hh .hch#smSy{flex:0 0 auto;white-space:nowrap;justify-content:center}
 #home .hh .hch{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.17);color:#fff;border:0;border-radius:12px;padding:7px 9px;font:inherit;font-size:12px;line-height:1.3;text-align:left;cursor:pointer}
 #home .hh .hch.sm-bk{box-shadow:inset 0 0 0 2px #fbbf24}
 header.top #hb{position:absolute;left:8px;top:10px;padding:5px 10px;font-size:13px;background:#ffffff26;color:#fff;border:0;border-radius:999px;cursor:pointer}
@@ -20050,13 +20051,15 @@ function bkSheet(){
  <div class="sm-warn" style="cursor:default;${i.warn?'':'background:rgba(22,163,74,.1);border-color:rgba(22,163,74,.35);color:inherit'}">${i.warn?'⚠️':'✅'}<b>${i.txt}</b></div>
  <div class="sm-btns" style="margin-top:6px"><button class="btn p" id="bk_do">⬇ ব্যাকআপ নাও</button></div>
  <div class="sm-btns" style="margin-top:8px"><button class="btn" id="bk_rs">📂 ফাইল থেকে রিস্টোর</button></div>
+ <div class="sm-btns" style="margin-top:8px"><button class="btn" id="bk_sy">🔄 ডিভাইস সিঙ্ক (ফোন/পিসি মেলানো)</button></div>
  ${LS.getItem('trsm_prerestore')?'<div class="sm-btns" style="margin-top:8px"><button class="btn" id="bk_un">↩ শেষ রিস্টোর বাতিল করো</button></div>':''}<input type="file" id="bk_f" accept=".json,application/json" style="display:none"><p class="sub" style="margin:12px 0 0">ব্যাকআপ ফাইল Google Drive বা WhatsApp-এ নিজেকে পাঠিয়ে রাখলে সবচেয়ে নিরাপদ।</p>`,box=>{
-  box.querySelector('#bk_do').onclick=doBackup;{const u=box.querySelector('#bk_un');if(u)u.onclick=()=>{closeSheet();bkUndo()}}box.querySelector('#bk_rs').onclick=()=>box.querySelector('#bk_f').click();
+  box.querySelector('#bk_do').onclick=doBackup;{const u=box.querySelector('#bk_un');if(u)u.onclick=()=>{closeSheet();bkUndo()}}box.querySelector('#bk_rs').onclick=()=>box.querySelector('#bk_f').click();{const y=box.querySelector('#bk_sy');if(y)y.onclick=()=>{closeSheet();window.__sync&&window.__sync.open()}}
   box.querySelector('#bk_f').onchange=e=>{const f=e.target.files[0];if(f){closeSheet();doRestore(f)}}})}
 
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v242',d:'🔄 ডিভাইস সিঙ্ক — এক ফোনের কাজ অন্য ফোন/পিসিতে',t:['হোমের কার্ডে নতুন “🔄 সিঙ্ক” (আর ব্যাকআপ পাতায়)। একবার ইমেইল-পাসওয়ার্ডে লগইন করলে সব ট্যাবের তথ্য (ছাত্র, হাজিরা, ফি, হিসাব, ডায়েরি, রেজাল্ট, নোটিশ, রুটিন, প্রশ্নপত্র, ছবি, সেটিংস) ক্লাউডে জমা হয়','অন্য ডিভাইসে একই লগইন করলে সব চলে আসে; নেট না থাকলে আগের মতোই চলে, নেট এলে নিজে মেলে','প্রথমবার: মিলিয়ে নাও / ক্লাউড থেকে আনো / ক্লাউডে দাও — বেছে নেওয়া যায়, আগে ব্যাকআপ ফাইল নামে','দুই ডিভাইসে একসাথে বদলালে তথ্য মিলিয়ে নেয়, কিছু হারায় না']},
 {v:'v241',d:'রিলোডে হোম পেইজ একবার ঝলকে আসা বন্ধ',t:['রিলোড দিলে আগের পাতায় সরাসরি ফেরে, মাঝখানে হোম পেইজ আর দেখা যায় না']},
 {v:'v240',d:'ভুলে রিলোড হলে আর হোমে ফেরত যাবে না',t:['রিলোড (টেনে নামানো) হলে আগের পাতাতেই ফিরে আসে — রেজাল্ট এডিট করলে সেই রেজাল্টের এডিটরেই','পরপর দ্বিতীয়বার রিলোড করলে হোম পেইজে যাবে','রিলোডের ঠিক আগে লেখা শেষ অক্ষরটাও সেভ হয়ে যায়']},
 {v:'v239',d:'রেজাল্ট: আগের পরীক্ষার নম্বর এক চাপে আনা',t:['“Exam Name” অংশে এখন প্রতিটা পরীক্ষার পাশে 📥 নম্বর আনো বোতাম — সেভ করা “Monthly Exam (1)”, “Model Test (3)” ইত্যাদি রেজাল্ট থেকে ছাত্রদের মোট নম্বর নিজে বসে যায়','নাম (না মিললে রোল) দিয়ে ছাত্র মেলানো; পূর্ণমান ফাঁকা থাকলে সোর্স থেকে বসে; না-পাওয়া নাম দেখায়','একাধিক মিললে কোনটা নেবে জিজ্ঞেস করে','নম্বর বসানোর স্টাইল এখন শুধু 🪪 কার্ড ও 👤 একজন করে; যেটা বেছে নেবে সেটাই মনে রাখে']},
@@ -20221,7 +20224,7 @@ function smHome(){try{nwHome()}catch(e){}try{wHomeBadge()}catch(e){}
   if(taken){ti='আজ '+bn(pres)+'/'+bn(act.length-ex)+' উপস্থিত';sb=WDN[dt.getDay()]+' · '+dl;bt='দেখো'}else sb=dl+' · হাজিরা বাকি';
   fee=`<button type="button" class="hch" data-sm="F">💰 <span>${exp||!nf?(due?money(due)+' বাকি'+(nd?' ('+bn(nd)+' জন)':''):'সব আদায় ✓'):'ফি সেট করো'} · ${MO[dt.getMonth()]}</span></button>`}
   else{bt='শিক্ষার্থী যোগ করো';bk='S'}
-  td.innerHTML=`<div class="hh"><div class="r1"><div><b>${ti}</b><small>${sb}</small></div><button type="button" class="hb" data-sm="${bk}">${bt} →</button></div><div class="r2">${fee}<button type="button" class="hch" id="smBk" data-sm="B">☁️ <span id="smBkS">ব্যাকআপ</span></button></div></div>`}
+  td.innerHTML=`<div class="hh"><div class="r1"><div><b>${ti}</b><small>${sb}</small></div><button type="button" class="hb" data-sm="${bk}">${bt} →</button></div><div class="r2">${fee}<button type="button" class="hch" id="smBk" data-sm="B">☁️ <span id="smBkS">ব্যাকআপ</span></button><button type="button" class="hch" id="smSy">🔄 <span id="smSyS">সিঙ্ক</span></button></div></div>`}
  const i=bkInfo(),s=$('#smBkS'),c=$('#smBk');if(s)s.textContent=i.txt+(i.warn?' — এখনই নাও':'');if(c)c.classList.toggle('sm-bk',i.warn)}
 
 /* ---------- ইভেন্ট ---------- */
@@ -21949,7 +21952,7 @@ const bsRes=t=>{t=String(t||'');return /talent|ট্যালেন্ট|ট�
 const BSN={T:'ট্যালেন্টপুল',G:'সাধারণ',N:'বৃত্তি প্রযোজ্য নয়'};
 const bsConf=()=>{if(BSFB)return BSFB;const t=bsC().fb||'',o={};t.replace(/(\w+)\s*:\s*["']([^"']+)["']/g,(m,k,v)=>{o[k]=v});return o.apiKey&&o.projectId?o:null};
 let bsLd=null;
-const bsLoad=()=>bsLd||(bsLd=(async()=>{const L=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('net'));document.head.appendChild(s)});const B='https://www.gstatic.com/firebasejs/'+BSV+'/firebase-';await L(B+'app-compat.js');await Promise.all([L(B+'auth-compat.js'),L(B+'firestore-compat.js')])})().catch(e=>{bsLd=null;throw e}));
+const bsLoad=()=>bsLd||(bsLd=(async()=>{if(window.firebase&&firebase.auth&&firebase.firestore)return;const L=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('net'));document.head.appendChild(s)});const B='https://www.gstatic.com/firebasejs/'+BSV+'/firebase-';await L(B+'app-compat.js');await Promise.all([L(B+'auth-compat.js'),L(B+'firestore-compat.js')])})().catch(e=>{bsLd=null;throw e}));
 async function bsAuth(email,pw){const c=bsConf();if(!c)throw new Error('conf');await bsLoad();if(!firebase.apps.length)firebase.initializeApp(c);const a=firebase.auth();
  const u=await new Promise(r=>{const f=a.onAuthStateChanged(x=>{f();r(x)})});
  if(u&&(!email||u.email.toLowerCase()===email.toLowerCase()))return u;
@@ -26113,6 +26116,184 @@ window.x2Dbg={A,P,X:()=>X,acCard,rpHTML,rpData,acPage,fitAc,fitRp,x2Open,wmHTML}
 })();
 </script>
 <script>
+/* ====== 🔄 ডিভাইস সিঙ্ক (Firebase: tpc-britti, ss/{uid}/m + c) ====== */
+(function(){
+'use strict';
+const LSx=localStorage,_set=Storage.prototype.setItem,_rem=Storage.prototype.removeItem,_get=Storage.prototype.getItem;
+const CFG={apiKey:"AIzaSyD1E4aP33VOZ-udF8mghUeJIUXfgm8U7g8",authDomain:"tpc-britti.firebaseapp.com",projectId:"tpc-britti",storageBucket:"tpc-britti.firebasestorage.app",messagingSenderId:"969573714270",appId:"1:969573714270:web:7870f03fc83519fe64e7cf"},V='10.12.2';
+const EXC=new Set(['trsm_sess','trsm_user','trsm_lastbk','trsm_prerestore','trsm_ui','trsm_nw','trsm_remode','trsm_resort','trsm_stdraft']);
+const el=k=>typeof k==='string'&&k.indexOf('trsm_')===0&&!EXC.has(k);
+const CH=250000,MAXV=4000000;
+const rd=(k,d)=>{try{const v=_get.call(LSx,k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const wr=(k,v)=>{try{_set.call(LSx,k,JSON.stringify(v));return true}catch(e){return false}};
+const SS={g:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+const bnum=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=m=>{try{toast(m)}catch(e){}};
+function hs(s){let a=0x811c9dc5,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a^=c;a=Math.imul(a,16777619);b=(Math.imul(b,33)^c)|0}return (a>>>0).toString(36)+'.'+(b>>>0).toString(36)+'.'+s.length.toString(36)}
+let cfg=rd('tsync_cfg',{}),base=rd('tsync_base',{}),dev=rd('tsync_dev',null);
+if(!dev){dev=Math.random().toString(36).slice(2,10);wr('tsync_dev',dev)}
+const saveCfg=()=>wr('tsync_cfg',cfg),saveBase=()=>wr('tsync_base',base);
+let st='off',lastOk=+rd('tsync_last',0)||0,errMsg='',db=null,user=null,cloud=null,unsub=null,started=false,lastAct=Date.now(),skipped=[],forceApply=false;
+/* ---- merge (ব্যাকআপ মার্জের মতো; b জেতে) ---- */
+const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function mg(a,b){
+ if(Array.isArray(a)&&Array.isArray(b)){if(b.every(x=>x==null||typeof x!=='object'))return b.slice();const o=a.slice(),ix=new Map();o.forEach((x,i)=>{if(x&&x.id!=null)ix.set(x.id,i)});const seen=new Set(o.map(x=>JSON.stringify(x)));b.forEach(x=>{if(x&&x.id!=null&&ix.has(x.id))o[ix.get(x.id)]=x;else{const j=JSON.stringify(x);if(!seen.has(j)){seen.add(j);o.push(x)}}});return o}
+ if(isO(a)&&isO(b)){const o=Object.assign({},a);Object.keys(b).forEach(k=>{o[k]=k in a?mg(a[k],b[k]):b[k]});return o}
+ return b}
+function mergeV(R,L){if(L==null)return R;if(R==null)return L;if(R===L)return L;let a,b;try{a=JSON.parse(R);b=JSON.parse(L)}catch(e){return L}
+ if(a&&b&&typeof a==='object'&&typeof b==='object'&&Array.isArray(a)===Array.isArray(b))return JSON.stringify(mg(a,b));return L}
+/* ---- লোকাল লেখা ধরা ---- */
+Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===LSx&&el(k))poke()};
+Storage.prototype.removeItem=function(k){_rem.call(this,k);if(this===LSx&&el(k))poke()};
+let pt=null;const poke=()=>{if(!cfg.on||!cfg.ready)return;clearTimeout(pt);pt=setTimeout(()=>reconcile(),5000)};
+['pointerdown','keydown','input','touchstart','wheel'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+/* ---- Firebase ---- */
+const L=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('net'));document.head.appendChild(s)});
+let ld=null;const load=()=>ld||(ld=(async()=>{if(!(window.firebase&&firebase.auth&&firebase.firestore)){const B='https://www.gstatic.com/firebasejs/'+V+'/firebase-';await L(B+'app-compat.js');await Promise.all([L(B+'auth-compat.js'),L(B+'firestore-compat.js')])}
+ if(!firebase.apps.length)firebase.initializeApp(CFG);db=firebase.firestore()})().catch(e=>{ld=null;throw e}));
+const authFirst=()=>new Promise(r=>{const f=firebase.auth().onAuthStateChanged(x=>{f();r(x)})});
+const root=()=>db.collection('ss').doc(user.uid);
+const mcol=()=>root().collection('m'),ccol=()=>root().collection('c');
+const ERR=e=>{const c=String((e&&(e.code||e.message))||'');
+ if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c))return'ইমেইল বা পাসওয়ার্ড ঠিক নয়';
+ if(/permission/.test(c))return'অনুমতি নেই — Firebase Rules-এ নতুন অংশটা বসানো হয়েছে কি, আর এই ইমেইলটাই Rules-এ দেওয়া আছে কি?';
+ if(/network|net|unavailable|offline|failed to fetch/i.test(c))return'ইন্টারনেট নেই বা Firebase পাওয়া যাচ্ছে না';
+ if(/too-many/.test(c))return'অনেকবার ভুল চেষ্টা — একটু পরে আবার দাও';
+ return'সমস্যা: '+c.slice(0,80)};
+let redraw=null;
+function setSt(s,m){st=s;errMsg=m||'';chip();if(redraw&&document.getElementById('tsyOv'))try{redraw()}catch(e){}}
+const fail=e=>{console.warn('sync',e);setSt(/network|net|unavailable|offline/i.test(String((e&&(e.code||e.message))||''))?'offline':'err',ERR(e));retryLater()};
+let rt=null;const retryLater=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cfg.on&&cfg.ready){if(!started)start();else reconcile()}},60000)};
+/* ---- ক্লাউড থেকে মান আনা ---- */
+async function fetchVal(k,m){if(m.del)return null;const n=m.n||0,ps=[];for(let i=0;i<n;i++)ps.push(ccol().doc(k+'_c'+i).get());const ds=await Promise.all(ps);let s='';for(const d of ds){if(!d.exists)throw new Error('mismatch');s+=d.data().v||''}if(hs(s)!==m.h)throw new Error('mismatch');return s}
+/* ---- ক্লাউডে লেখা ---- */
+async function pushKey(k,expected){const V0=_get.call(LSx,k);if(V0!=null&&V0.length>MAXV){if(skipped.indexOf(k)<0)skipped.push(k);return 'skip'}
+ const h=V0==null?'':hs(V0);const parts=[];if(V0!=null)for(let i=0;i<V0.length;i+=CH)parts.push(V0.slice(i,i+CH));
+ await db.runTransaction(async tx=>{const mr=mcol().doc(k),ms=await tx.get(mr),cv=ms.exists?(ms.data().ver||0):0;if(cv!==expected)throw new Error('conflict');
+  const on=ms.exists?(ms.data().n||0):0;
+  parts.forEach((p,i)=>tx.set(ccol().doc(k+'_c'+i),{v:p}));for(let i=parts.length;i<on;i++)tx.delete(ccol().doc(k+'_c'+i));
+  tx.set(mr,{ver:cv+1,h,n:parts.length,len:V0==null?0:V0.length,dev,del:V0==null,t:firebase.firestore.FieldValue.serverTimestamp()})});
+ base[k]={ver:expected+1,h:V0==null?null:hs(V0)};if(cloud)cloud[k]={ver:expected+1,h,n:parts.length,del:V0==null};return 'ok'}
+/* ---- মিলানো ---- */
+let rec=false,again=false;
+const eli=()=>Object.keys(LSx).filter(el);
+async function reconcile(f){if(!cfg.on||!cfg.ready||!user||!cloud)return;if(f)forceApply=true;if(rec){again=true;return}rec=true;
+ try{do{again=false;await pass()}while(again)}catch(e){fail(e)}finally{rec=false;forceApply=false}}
+const idle=()=>{if(forceApply)return true;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(document.querySelector('.sm-ov:not(#tsyOv)'))return false;return document.hidden||Date.now()-lastAct>4000};
+async function pass(){
+ setSt('busy');const keys=new Set(Object.keys(cloud).filter(el).concat(eli()));const apply={},push=[];let bad=false;
+ for(const k of keys){const c=cloud[k],b=base[k],Lv=_get.call(LSx,k),lh=Lv==null?null:hs(Lv);
+  const dirty=b?(lh!==b.h):(Lv!=null),cch=!!c&&(!b||c.ver!==b.ver);
+  if(cch){let Rv;try{Rv=await fetchVal(k,c)}catch(e){if(e&&e.message==='mismatch'){bad=true;continue}throw e}
+   if(!dirty)apply[k]={v:Rv,c,bh:Rv==null?null:hs(Rv)};else apply[k]={v:mergeV(Rv,Lv),c,bh:Rv==null?null:hs(Rv)}}
+  else if(dirty)push.push(k)}
+ if(Object.keys(apply).length){
+  if(!idle()){showBanner();setTimeout(()=>reconcile(),3000);setSt('busy');return}
+  const last=+SS.g('tsync_rlt')||0;if(Date.now()-last<15000){setTimeout(()=>reconcile(),15000);return}
+  return doApply(apply)}
+ hideBanner();
+ for(const k of push){const c=cloud[k];try{await pushKey(k,c?c.ver:0)}catch(e){if(e&&e.message==='conflict'){again=true;await new Promise(r=>setTimeout(r,1500));continue}throw e}}
+ saveBase();if(bad){setTimeout(()=>reconcile(),4000)}
+ lastOk=Date.now();wr('tsync_last',lastOk);setSt(skipped.length?'warn':'idle',skipped.length?'কিছু ডাটা (খুব বড়) সিঙ্ক হয়নি':'')}
+function doApply(apply){
+ window.__RST=1;
+ try{Object.keys(apply).forEach(k=>{const a=apply[k];if(a.v==null)_rem.call(LSx,k);else _set.call(LSx,k,a.v);base[k]={ver:a.c.ver,h:a.bh}});saveBase()}
+ catch(e){window.__RST=0;setSt('err','জায়গা ভরে গেছে — ডাটা আনা যায়নি');return}
+ SS.s('tsm_srl','1');SS.s('tsync_rlt',String(Date.now()));location.reload()}
+/* ---- ব্যানার ---- */
+function showBanner(){if(document.getElementById('tsyB'))return;const d=document.createElement('div');d.id='tsyB';d.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:95;max-width:520px;margin:0 auto;background:#0f766e;color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:14px';
+ d.innerHTML='<span style="flex:1">🔄 অন্য ডিভাইসে নতুন তথ্য এসেছে</span><button type="button" style="border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;background:#fff;color:#0f766e;cursor:pointer">এখনই আপডেট</button>';
+ d.querySelector('button').onclick=()=>{d.querySelector('button').textContent='…';reconcile(true)};document.body.appendChild(d)}
+function hideBanner(){const d=document.getElementById('tsyB');if(d)d.remove()}
+/* ---- চালু ---- */
+async function start(){if(!cfg.on||!cfg.ready||started)return;started=true;setSt('busy');
+ try{await load();user=await authFirst();if(!user){started=false;setSt('login','লগইন করা নেই');return}
+  if(unsub)try{unsub()}catch(e){}
+  unsub=mcol().onSnapshot(s=>{const o={};s.forEach(d=>{o[d.id]=d.data()});cloud=o;reconcile()},e=>{started=false;fail(e)})}
+ catch(e){started=false;fail(e)}}
+/* ---- হোমের চিপ ---- */
+function chip(){const s=document.getElementById('smSyS');if(!s)return;
+ const t=!cfg.on?'সিঙ্ক বন্ধ':st==='busy'?'সিঙ্ক হচ্ছে…':st==='idle'?'সিঙ্ক ✓':st==='warn'?'সিঙ্ক ⚠️':st==='offline'?'অফলাইন':st==='login'?'লগইন করো':st==='err'?'সিঙ্ক সমস্যা':'সিঙ্ক';s.textContent=t}
+setInterval(chip,1500);
+/* ---- ব্যাকআপ ফাইল (আগে থেকেই নামানো) ---- */
+function dlBackup(){try{const d={};Object.keys(LSx).forEach(k=>{if(k.indexOf('trsm_')===0&&k!=='trsm_sess'&&k!=='trsm_lastbk'&&k!=='trsm_prerestore')d[k]=_get.call(LSx,k)});
+ const bl=new Blob([JSON.stringify({app:'shikkhok-sathi',v:1,date:new Date().toISOString(),data:d})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='shikkhok-sathi-backup-before-sync-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
+/* ---- প্রথম চালুর ধাপ ---- */
+async function metasNow(){const s=await mcol().get(),o={};s.forEach(d=>{o[d.id]=d.data()});return o}
+const cnt=(s,f)=>{try{const o=JSON.parse(s);return f(o)}catch(e){return 0}};
+async function summary(){const m=await metasNow();const sm=_get.call(LSx,'trsm_sm'),rs=_get.call(LSx,'trsm_results');
+ const loc={st:cnt(sm,o=>(o.st||[]).length),res:cnt(rs,o=>o.length),keys:eli().length};
+ let cl={st:0,res:0,keys:Object.keys(m).filter(k=>el(k)&&!m[k].del).length,t:0};
+ Object.keys(m).forEach(k=>{if(m[k].t&&m[k].t.toMillis)cl.t=Math.max(cl.t,m[k].t.toMillis())});
+ try{if(m.trsm_sm&&!m.trsm_sm.del){const v=await fetchVal('trsm_sm',m.trsm_sm);cl.st=cnt(v,o=>(o.st||[]).length)}if(m.trsm_results&&!m.trsm_results.del){const v=await fetchVal('trsm_results',m.trsm_results);cl.res=cnt(v,o=>o.length)}}catch(e){}
+ return {m,loc,cl}}
+async function runSetup(mode,m){
+ if(!(mode==='u'&&!Object.keys(m).length)){if(!dlBackup())say('ব্যাকআপ ফাইল নামানো যায়নি — তবু চলছে')}
+ const keys=new Set(Object.keys(m).filter(el).concat(eli()));const nb={};let changed=false;const w={};
+ for(const k of keys){const c=m[k],Lv=_get.call(LSx,k);
+  if(mode==='u'){if(c)nb[k]={ver:c.ver,h:c.del?null:c.h};continue}
+  if(!c)continue;let Rv=null;if(!c.del)Rv=await fetchVal(k,c);
+  if(mode==='d'){nb[k]={ver:c.ver,h:Rv==null?null:hs(Rv)};if(Rv!==Lv){w[k]=Rv;changed=true}}
+  else{const mgv=mergeV(Rv,Lv);nb[k]={ver:c.ver,h:Rv==null?null:hs(Rv)};if(mgv!==Lv){w[k]=mgv;changed=true}}}
+ if(mode==='d'){/* ক্লাউডে নেই এমন লোকাল কী মুছে যাবে */eli().forEach(k=>{if(!m[k]||m[k].del){if(_get.call(LSx,k)!=null){w[k]=null;changed=true}}})}
+ base=nb;
+ if(changed){window.__RST=1;try{Object.keys(w).forEach(k=>{if(w[k]==null)_rem.call(LSx,k);else _set.call(LSx,k,w[k])})}catch(e){window.__RST=0;throw new Error('জায়গা ভরে গেছে')}}
+ saveBase();cfg.ready=1;cfg.on=1;saveCfg();
+ if(changed){SS.s('tsm_srl','1');SS.s('tsync_rlt',String(Date.now()));say('ডাটা মিলানো হয়েছে — অ্যাপ নতুন করে খুলছে…');setTimeout(()=>location.reload(),600);return}
+ started=false;cloud=null;await start();say('সিঙ্ক চালু হয়েছে ✓')}
+/* ---- পর্দা ---- */
+function ov(html){close();const o=document.createElement('div');o.className='sm-ov';o.id='tsyOv';o.innerHTML='<div class="sm-sh"><i class="sm-grab"></i>'+html+'</div>';o.addEventListener('mousedown',e=>{o._d=e.target===o});o.addEventListener('click',e=>{if(e.target===o&&o._d)close()});document.body.appendChild(o);document.body.style.overflow='hidden';return o.firstChild}
+function close(){redraw=null;const o=document.getElementById('tsyOv');if(o)o.remove();document.body.style.overflow=''}
+const IN='width:100%;box-sizing:border-box;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:inherit;font:inherit;font-size:16px;margin:0 0 8px';
+const BT='display:block;width:100%;box-sizing:border-box;text-align:left;border-radius:14px;padding:12px 14px;margin:0 0 8px;font:inherit;border:1px solid var(--line);background:rgba(127,127,127,.1);color:inherit;cursor:pointer';
+const ago=t=>{if(!t)return'—';const m=Math.round((Date.now()-t)/60000);if(m<1)return'এইমাত্র';if(m<60)return bnum(m)+' মিনিট আগে';const h=Math.round(m/60);if(h<24)return bnum(h)+' ঘণ্টা আগে';return bnum(Math.round(h/24))+' দিন আগে'};
+function open(){
+ if(!cfg.on||!cfg.ready)return openLogin();
+ const b=ov('');const draw=()=>{
+  const sx={idle:['✅','সিঙ্ক ঠিক আছে'],busy:['⏳','সিঙ্ক হচ্ছে…'],warn:['⚠️',errMsg||'কিছু সমস্যা'],err:['⚠️',errMsg||'সমস্যা হয়েছে'],offline:['📴',errMsg||'অফলাইন — নেট এলে নিজে মিলবে'],login:['🔑','লগইন করা নেই']}[st]||['⏳','চালু হচ্ছে…'];
+  b.innerHTML='<i class="sm-grab"></i><h3 style="margin:6px 0 4px">🔄 ডিভাইস সিঙ্ক</h3><p class="sub" style="margin:0 0 12px;opacity:.8;font-size:14px">এক ডিভাইসে যা করবে, নেট থাকলে অন্য ডিভাইসেও নিজে চলে আসবে।</p>'
+  +'<div class="sm-warn" style="cursor:default;background:rgba(22,163,74,.1);border-color:rgba(22,163,74,.35);color:inherit">'+sx[0]+'<b>'+esc(sx[1])+'</b></div>'
+  +'<div style="font-size:13.5px;opacity:.85;margin:8px 2px 12px;line-height:1.7">একাউন্ট: <b>'+esc(cfg.em||'')+'</b><br>শেষ সফল সিঙ্ক: <b>'+ago(lastOk)+'</b><br>সিঙ্ক হওয়া তথ্যের ধরন: <b>'+bnum(eli().length)+'</b>টি'+(skipped.length?'<br>⚠️ খুব বড় হওয়ায় বাদ: '+esc(skipped.join(', ')):'')+'</div>'
+  +'<button type="button" class="btn p" id="ty_now" style="width:100%;margin-bottom:8px">🔄 এখনই সিঙ্ক করো</button>'
+  +'<button type="button" style="'+BT+'" id="ty_dn">⬇️ <b>ক্লাউড থেকে সব আবার আনো</b><br><small style="opacity:.75">এই ডিভাইসের তথ্য ক্লাউডের মতো হবে (আগে ব্যাকআপ ফাইল নামবে)</small></button>'
+  +'<button type="button" style="'+BT+'" id="ty_off">🚪 <b>সিঙ্ক বন্ধ করো ও লগআউট</b><br><small style="opacity:.75">ক্লাউডের তথ্য থাকবে, এই ডিভাইসের তথ্য মুছবে না</small></button>';
+  b.querySelector('#ty_now').onclick=async()=>{if(!started){cfg.on=1;await start()}else{hideBanner();await reconcile(true)}draw()};
+  b.querySelector('#ty_dn').onclick=()=>{if(!confirm('এই ডিভাইসের তথ্য ক্লাউডের তথ্য দিয়ে বদলে যাবে। চালিয়ে যাবে?'))return;b.querySelector('#ty_dn').innerHTML='⏳ আনা হচ্ছে…';summary().then(x=>runSetup('d',x.m)).catch(e=>{say(ERR(e));draw()})};
+  b.querySelector('#ty_off').onclick=async()=>{if(!confirm('সিঙ্ক বন্ধ করবে? পরে আবার চালু করতে লগইন লাগবে।'))return;try{if(unsub)unsub()}catch(e){}unsub=null;started=false;cloud=null;user=null;cfg={em:cfg.em};saveCfg();try{await load();await firebase.auth().signOut()}catch(e){}setSt('off');chip();close();say('সিঙ্ক বন্ধ করা হয়েছে')}};
+ draw();redraw=draw}
+function openLogin(){
+ let em=cfg.em||'';if(!em){try{const s=rd('trsm_sm',{});em=(s.cfg&&s.cfg.bs&&s.cfg.bs.em)||''}catch(e){}}
+ const b=ov('<h3 style="margin:6px 0 4px">🔄 ডিভাইস সিঙ্ক চালু করো</h3><p class="sub" style="margin:0 0 12px;opacity:.8;font-size:14px;line-height:1.6">সব ট্যাবের তথ্য ক্লাউডে (তোমার Firebase-এ) জমা থাকবে, আর অন্য ফোন/পিসিতে একই ইমেইল দিয়ে ঢুকলে সব দেখা যাবে। প্রতিটি ডিভাইসে শুধু একবার লগইন লাগবে।</p>'
+ +'<input id="ty_e" type="email" autocomplete="username" placeholder="Firebase ইমেইল" value="'+esc(em)+'" style="'+IN+'"><input id="ty_p" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" style="'+IN+'">'
+ +'<div id="ty_m" style="color:#f87171;font-size:13.5px;min-height:18px;margin:0 0 8px"></div><button type="button" class="btn p" id="ty_go" style="width:100%">লগইন করো</button>');
+ const m=b.querySelector('#ty_m'),go=b.querySelector('#ty_go');
+ go.onclick=async()=>{const e=b.querySelector('#ty_e').value.trim(),p=b.querySelector('#ty_p').value;if(!e||!p){m.textContent='ইমেইল ও পাসওয়ার্ড দুটোই দাও';return}
+  go.disabled=true;go.textContent='⏳ লগইন হচ্ছে…';m.textContent='';
+  try{await load();let u=await authFirst();if(!u||u.email.toLowerCase()!==e.toLowerCase())u=(await firebase.auth().signInWithEmailAndPassword(e,p)).user;user=u;cfg.em=e;saveCfg();await chooseUI(b)}
+  catch(x){m.textContent=ERR(x);go.disabled=false;go.textContent='লগইন করো'}}}
+async function chooseUI(b){
+ b.innerHTML='<i class="sm-grab"></i><h3 style="margin:6px 0 4px">⏳ ক্লাউড দেখা হচ্ছে…</h3>';
+ const x=await summary(),has=Object.keys(x.m).filter(k=>el(k)&&!x.m[k].del).length>0,l=x.loc,c=x.cl;
+ const tbl='<div class="sm-tl" style="margin:10px 0"><div><b>'+bnum(l.st)+'</b><small>এই ডিভাইসে ছাত্র</small></div><div><b>'+bnum(l.res)+'</b><small>এই ডিভাইসে রেজাল্ট</small></div><div><b>'+bnum(c.st)+'</b><small>ক্লাউডে ছাত্র</small></div><div><b>'+bnum(c.res)+'</b><small>ক্লাউডে রেজাল্ট</small></div></div>';
+ const bk='<p style="font-size:13px;opacity:.75;margin:8px 2px 0">নিরাপত্তার জন্য আগে নিজে নিজে একটা ব্যাকআপ ফাইল নামবে।</p>';
+ const wire=(id,mode,msg)=>{const e=b.querySelector('#'+id);if(e)e.onclick=async()=>{if(msg&&!confirm(msg))return;b.innerHTML='<i class="sm-grab"></i><h3 style="margin:6px 0 4px">⏳ কাজ চলছে… পাতা বন্ধ কোরো না</h3>';try{await runSetup(mode,x.m);close();if(!window.__RST)open()}catch(er){say(ERR(er));close()}}};
+ if(!has){b.innerHTML='<i class="sm-grab"></i><h3 style="margin:6px 0 4px">☁️ ক্লাউড এখনো খালি</h3><p style="font-size:14px;opacity:.85;line-height:1.6;margin:0 0 4px">এই ডিভাইসের সব তথ্য ক্লাউডে পাঠানো হবে। পরে অন্য ডিভাইসে এই ইমেইল দিয়ে ঢুকে চালু করলেই সব পাবে।</p>'+tbl+'<button type="button" class="btn p" id="ty_u" style="width:100%">⬆️ এই ডিভাইসের তথ্য ক্লাউডে পাঠাও</button>';wire('ty_u','u');return}
+ const when=c.t?ago(c.t):'—';
+ b.innerHTML='<i class="sm-grab"></i><h3 style="margin:6px 0 4px">☁️ ক্লাউডে আগের তথ্য আছে</h3><p style="font-size:14px;opacity:.85;line-height:1.6;margin:0">ক্লাউডে শেষ বদল: '+when+'। কীভাবে চালু করবে?</p>'+tbl
+ +'<button type="button" style="'+BT+'" id="ty_m1">🔀 <b>দুটো মিলিয়ে নাও (প্রস্তাবিত)</b><br><small style="opacity:.75">এই ডিভাইসের ও ক্লাউডের তথ্য একসাথে হবে, কিছু হারাবে না</small></button>'
+ +'<button type="button" style="'+BT+'" id="ty_d1">⬇️ <b>ক্লাউডের তথ্য এই ডিভাইসে আনো</b><br><small style="opacity:.75">এই ডিভাইসের তথ্য বদলে ক্লাউডের মতো হবে (নতুন ফোনের জন্য)</small></button>'
+ +'<button type="button" style="'+BT+'" id="ty_u1">⬆️ <b>এই ডিভাইসের তথ্য ক্লাউডে দাও</b><br><small style="opacity:.75">ক্লাউডের তথ্য বদলে এই ডিভাইসের মতো হবে</small></button>'+bk;
+ wire('ty_m1','m');wire('ty_d1','d','এই ডিভাইসের তথ্য ক্লাউডের তথ্য দিয়ে বদলে যাবে। চালিয়ে যাবে?');wire('ty_u1','u','ক্লাউডের তথ্য এই ডিভাইসের তথ্য দিয়ে বদলে যাবে। চালিয়ে যাবে?')}
+window.__sync={open,start,reconcile,state:()=>({st,cfg,base,cloud,user:user&&user.uid,skipped,errMsg}),_hs:hs,_mergeV:mergeV,_el:el};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#smSy');if(t){e.preventDefault();e.stopPropagation();open()}},true);
+addEventListener('online',()=>{if(cfg.on&&cfg.ready){if(!started)start();else reconcile()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.on&&cfg.ready){if(!started)start();else reconcile()}});
+setInterval(()=>{if(cfg.on&&cfg.ready&&started&&navigator.onLine!==false)reconcile()},30000);
+if(cfg.on&&cfg.ready)setTimeout(start,1200);else setSt('off');
+})();
+</script>
+<script>
 /* রিলোড হলে আগের পাতায় ফেরা (পরপর দ্বিতীয় রিলোডে হোমে) */
 (function(){
 const SS={g:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},d:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
@@ -26127,11 +26308,12 @@ function snap(){
  if(o)SS.s('tsm_pg',JSON.stringify(o))}
 let on=false;
 setInterval(()=>{if(on)try{snap()}catch(e){}},600);
-addEventListener('pagehide',()=>{try{if(typeof cur!=='undefined'&&cur&&view==='edit')save()}catch(e){}try{if(on)snap()}catch(e){}});
+addEventListener('pagehide',()=>{try{if(!window.__RST&&typeof cur!=='undefined'&&cur&&view==='edit')save()}catch(e){}try{if(on)snap()}catch(e){}});
 window.__resume=function(){
  let t='';try{t=(performance.getEntriesByType('navigation')[0]||{}).type||''}catch(e){}
  const now=Date.now(),last=+SS.g('tsm_rl')||0;let o=null;
- if(t==='reload'){
+ if(SS.g('tsm_srl')){SS.d('tsm_srl');try{o=JSON.parse(SS.g('tsm_pg')||'null')}catch(e){}}
+ else if(t==='reload'){
   if(now-last<25000){SS.d('tsm_pg');SS.d('tsm_rl')}   /* পরপর দ্বিতীয় রিলোড → হোম */
   else{try{o=JSON.parse(SS.g('tsm_pg')||'null')}catch(e){}if(o)SS.s('tsm_rl',String(now))}
  }else{SS.d('tsm_pg');SS.d('tsm_rl')}
