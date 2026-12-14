@@ -167,6 +167,17 @@ html[data-mode=dark] .pl.r{background:#3a1d1d;color:#ff9b8f}html[data-mode=dark]
 html[data-mode=dark] #lkb{background:#3a3217;color:#f3c969;border-color:#6b5a1f}
 /* ===== Mobile: bottom tab bar, Edit/Preview tabs, fixed action bar ===== */
 #tb,#mtop,#mbar{display:none}
+.rtabs{display:flex;gap:8px;position:sticky;top:var(--hh,54px);z-index:14;background:var(--bg);padding:8px 0 10px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}.rtabs::-webkit-scrollbar{display:none}
+.rtabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:14px;padding:10px 8px;font:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.rtabs button b{font-size:20px;font-weight:400;line-height:1}
+.rtabs button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(hover:hover){.rtabs button:not(.on):hover{background:rgba(127,127,127,.12);color:var(--ink)}}
+.rtabs button:active{transform:scale(.97)}
+.rtabs button.on{background:linear-gradient(180deg,var(--acl,#14938a),var(--ac));border-color:var(--ac2,var(--ac));color:#fff;box-shadow:0 3px 10px rgba(var(--acr,15,118,110),.3)}
+html[data-mode=dark] .sacc.open>.sach span,html[data-mode=dark] .acc.open>.acch span{color:#5eead4}
+.rtp{display:none}.rtp.on{display:block;animation:rtin .18s ease}.rtp>.acc:first-child{margin-top:0!important}
+@keyframes rtin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.rtabs{top:calc(var(--hh,54px) + 58px);gap:6px}.rtabs button{padding:8px 3px;font-size:11.5px;white-space:normal;text-align:center}.rtabs button span{overflow:visible;text-overflow:clip}}
 @media(max-width:760px){
 header.top [data-v],#thm{display:none}
 header.top b{display:block;margin-right:auto}
@@ -182,7 +193,6 @@ main{padding-bottom:100px}
 .edbar{display:none}
 #mtop{display:flex;align-items:center;gap:8px;position:sticky;top:var(--hh,54px);z-index:15;background:var(--bg);padding:8px 0 10px;margin-bottom:6px}
 #mtop .seg{flex:1;display:flex}
-.rtabs{display:flex;gap:6px;position:sticky;top:calc(var(--hh,54px) + 58px);z-index:14;background:var(--bg);padding:6px 0 8px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}.rtabs::-webkit-scrollbar{display:none}.rtabs button{flex:1 0 auto;min-width:74px;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;padding:7px 8px;font:inherit;font-size:12.5px;line-height:1.25;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}.rtabs button b{font-size:17px;font-weight:400}.rtabs button.on{border-color:var(--ac,#0f766e);color:var(--ink);background:color-mix(in srgb,var(--ac,#0f766e) 14%,var(--card));font-weight:600}.rtp{display:none}.rtp.on{display:block}.rtp>.acc:first-child{margin-top:0!important}@media(min-width:861px){.rtabs{top:var(--hh,54px)}}
 #mtop .seg button{flex:1;padding:9px 6px}
 #mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card,#fff);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 #mbar .btn{flex:1;padding:12px 4px}#mbar #mmore{flex:0 0 52px;font-size:20px;line-height:1}
@@ -20065,6 +20075,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v247',d:'রেজাল্ট এডিটরের ট্যাব পিসিতেও সুন্দর দেখাবে',t:['পিসির বড় স্ক্রিনে ট্যাবের ডিজাইন আসছিল না — ঠিক করা হয়েছে','ট্যাব এখন বড় আইকনসহ কার্ডের মতো, চালু ট্যাব রঙিন; ডার্ক মোডেও পরিষ্কার','খোলা অংশের নাম ডার্ক মোডে উজ্জ্বল দেখায়']},
 {v:'v246',d:'রেজাল্ট এডিটরে ৪টা ট্যাব: তথ্য / ছাত্র ও নম্বর / কলাম / ডিজাইন',t:['এডিটরের লম্বা তালিকা ভেঙে ৪টা ট্যাব করা হয়েছে: 📝 তথ্য, 👥 ছাত্র ও নম্বর (ছাত্র, বিষয়, পাস মার্ক), ☑️ কলাম (কলাম, পরীক্ষার নাম, বৃত্তি), 🎨 ডিজাইন','শেষ খোলা ট্যাব মনে থাকে, প্রিভিউ আগের মতোই']},
 {v:'v245',d:'সিঙ্ক আরও দ্রুত',t:['লেখার ২ সেকেন্ড পরই ক্লাউডে যায় (আগে ৫), অ্যাপ লুকালে সঙ্গে সঙ্গে যায়','অন্য ডিভাইসে ২.৫ সেকেন্ড হাত না দিলেই নিজে আপডেট হয়']},
 {v:'v244',d:'রেজাল্ট শিটে কলামের নামের পাশে পূর্ণমান (১০০) বন্ধ করার অপশন',t:['Columns অংশে নতুন চেকবক্স “Show full marks in column headers” — বন্ধ করলে Model 2 (100) এর বদলে শুধু Model 2 দেখাবে। আগের মতোই ডিফল্ট চালু']},
