@@ -18819,6 +18819,68 @@ function stStats(s){const m=ymOf(new Date()),ds=clsDays(s.c,m,'*'),p=ds.filter(d
 const SBJ=['গণিত','ইংরেজি','বিজ্ঞান'],SBD={'5':[500,600,600],'6':[500,600,600],'7':[500,600,600],'8':[500,700,700],'9':[1000,1000,1000],'10':[1000,1000,1000],'4':[500,500,500]};
 const sbTab=()=>{SM.cfg.sbr=SM.cfg.sbr&&typeof SM.cfg.sbr==='object'?SM.cfg.sbr:{};return SM.cfg.sbr};
 const sbRate=(c,n)=>{if(!n)return 0;const t=sbTab()[c]||SBD[c];return t?(+t[Math.min(n,3)-1]||0):0};
+/* --- v249: ভর্তি ফরমের ছবি পড়ে শিক্ষার্থী যোগ (এআই; দেখে নিশ্চিত করেই সেভ) --- */
+let SAI=[];
+function stNewChoose(){sheet(`<h3>নতুন শিক্ষার্থী</h3><p class="sub">কীভাবে যোগ করবে?</p>
+ <button type="button" class="sm-card" id="sn_ai" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;border:1.5px solid var(--ac,#14a89a);margin-bottom:10px;font:inherit;color:inherit"><i style="font-style:normal;font-size:30px">🤖</i><div><b style="display:block;font-size:16px">এআই দিয়ে ভর্তি ফরম পড়ো <span style="background:var(--ac,#14a89a);color:#04201d;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;margin-left:4px">নতুন</span></b><small style="color:var(--mut);line-height:1.4">ভর্তি ফরমের ছবি তুললেই নাম, বাবা-মায়ের নাম, ঠিকানা, মোবাইল নিজে নিজে বসে যাবে</small></div></button>
+ <button type="button" class="sm-card" id="sn_m" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;margin-bottom:10px;font:inherit;color:inherit"><i style="font-style:normal;font-size:30px">✍️</i><div><b style="display:block;font-size:16px">এমনি লিখে যোগ করো</b><small style="color:var(--mut)">আগের মতো নিজে হাতে লিখবে</small></div></button>
+ <div class="sm-btns"><button class="btn" id="sn_x">বাতিল</button></div>`,box=>{box.querySelector('#sn_ai').onclick=()=>{SAI=[];stAiSheet()};box.querySelector('#sn_m').onclick=()=>stSheet();box.querySelector('#sn_x').onclick=closeSheet})}
+const saImg=f=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=()=>no(new Error('ছবি খোলা যায়নি'));fr.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('ছবি খোলা যায়নি'));im.onload=()=>{const M=1700,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.86))};im.src=fr.result};fr.readAsDataURL(f)});
+async function saGem(imgs){const key=gsKey();if(!key)throw new Error('nokey');let last='';
+ const sys='You read photographed admission forms (Bengali, printed labels plus handwritten answers) of a private tutoring center. Each image normally holds ONE form (one student); an image may hold none. Reply ONLY with a JSON object {"forms":[...]} with one item per form, in image order. Each item: {"img":<1-based image number>,"n":"student name in Bengali","e":"student name in English","f":"father name in Bengali","fe":"father name in English","m":"mother name in Bengali","me":"mother name in English","ad":"present address","dob":"date of birth exactly as written","sc":"school name currently studying","c":"class the student wants to join, English digits only e.g. 5","p":"mobile number, English digits only","fn":"form number","grp":"বিজ্ঞান or মানবিক or বাণিজ্য if marked, else empty","low":["keys whose handwriting is unclear or you are unsure of"]}. Rules: copy only what is written by hand in the blanks, never the printed labels or the center header; use an empty string for blank fields; never invent or guess missing data; keep names spelled exactly as written; convert Bengali digits to English digits only for c and p.';
+ const parts=[{text:'Admission form photos follow.'}];imgs.forEach((u,i)=>{parts.push({text:'Image '+(i+1)+':'});parts.push({inline_data:{mime_type:'image/jpeg',data:u.split(',')[1]}})});
+ for(const m of GSM){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),70000);let r;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({system_instruction:{parts:[{text:sys}]},contents:[{role:'user',parts}],generationConfig:{temperature:.1,maxOutputTokens:4000,responseMimeType:'application/json'}})})}finally{clearTimeout(tm)}
+   const d=await r.json();if(!r.ok){last=(d.error&&d.error.message)||('Gemini '+r.status);if([400,401,403].includes(r.status))break;continue}
+   const t=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').replace(/^```(?:json)?|```$/g,'').trim();
+   const o=JSON.parse(t),a=Array.isArray(o)?o:(o&&o.forms);if(Array.isArray(a))return a}catch(e){last=e.name==='AbortError'?'সময় শেষ':(e.message||'নেট সমস্যা')}}
+ throw new Error(last||'Gemini error')}
+function stAiSheet(err){const has=!!gsKey();
+ sheet(`<h3>🤖 ভর্তি ফরমের ছবি দাও</h3><p class="sub">এক ফরম = এক ছবি। একসাথে ৬টা পর্যন্ত ফরম দিতে পারবে।</p>
+ ${has?'':'<div class="sm-card" style="border:1px solid #d6a21c;margin-bottom:10px"><b>🔑 Gemini কী নেই</b><p class="sub" style="margin:4px 0 0">প্রশ্নপত্র অংশে 🔑 থেকে Gemini কী দাও, তারপর এখানে ফিরে এসো।</p></div>'}
+ ${err?`<div class="sm-card" style="border:1px solid #dc2626;margin-bottom:10px"><b style="color:#dc2626">পড়া যায়নি</b><p class="sub" style="margin:4px 0 0">${E(err)}</p></div>`:''}
+ <div id="sa_th" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px"></div>
+ <div class="sm-two"><label class="btn p" style="cursor:pointer;margin:0;text-align:center">📷 ছবি তোলো<input type="file" id="sa_c" accept="image/*" capture="environment" hidden></label><label class="btn" style="cursor:pointer;margin:0;text-align:center">🖼 গ্যালারি<input type="file" id="sa_g" accept="image/*" multiple hidden></label></div>
+ <p class="sub" style="font-size:12px;margin:10px 2px 0">💡 পুরো পাতা ফ্রেমে রাখো, আলো যথেষ্ট রাখো, কাগজ সমান্তরালে ধরো। পড়ার পর তুমি সব দেখে ঠিক করে নিয়ে তারপর যোগ করবে — নিজে নিজে কিছু সেভ হবে না।</p>
+ <div class="sm-btns" style="margin-top:12px"><button class="btn" id="sa_x">ফিরে যাও</button><button class="btn p" id="sa_go">🤖 পড়ো</button></div>`,box=>{
+  const q=x=>box.querySelector(x),draw=()=>{q('#sa_th').innerHTML=SAI.map((u,i)=>`<div style="position:relative"><img src="${u}" style="width:100%;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line)"><button type="button" data-i="${i}" style="position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1;cursor:pointer">×</button></div>`).join('');q('#sa_th').querySelectorAll('button').forEach(b=>b.onclick=()=>{SAI.splice(+b.dataset.i,1);draw()});q('#sa_go').disabled=!SAI.length||!has;q('#sa_go').style.opacity=q('#sa_go').disabled?.5:1};
+  const add=async fl=>{const L=[...fl];for(const f of L){if(SAI.length>=6){toast('সর্বোচ্চ ৬টা ছবি');break}try{SAI.push(await saImg(f))}catch(e){toast(e.message)}}draw()};
+  q('#sa_c').onchange=e=>{add(e.target.files);e.target.value=''};q('#sa_g').onchange=e=>{add(e.target.files);e.target.value=''};
+  q('#sa_x').onclick=()=>stNewChoose();q('#sa_go').onclick=()=>stAiRead();draw()})}
+async function stAiRead(){const imgs=SAI.slice();
+ sheet(`<h3>⏳ ফরম পড়ছে…</h3><p class="sub">${bn(imgs.length)}টা ছবি। একটু অপেক্ষা করো — নেট ভেদে ১০–৩০ সেকেন্ড লাগতে পারে।</p><div style="text-align:center;font-size:42px;padding:16px">🤖</div><div class="sm-btns"><button class="btn" id="sr_x">বাতিল</button></div>`,box=>{box.querySelector('#sr_x').onclick=()=>{stAiRead.c=1;stAiSheet()}});
+ stAiRead.c=0;let res;try{res=await saGem(imgs)}catch(e){if(stAiRead.c)return;return stAiSheet(e.message==='nokey'?'Gemini কী নেই':String(e.message||'নেট সমস্যা'))}
+ if(stAiRead.c)return;
+ const F=(res||[]).filter(x=>x&&typeof x==='object'&&[x.n,x.e,x.f,x.p,x.c].some(v=>String(v||'').trim()));
+ if(!F.length)return stAiSheet('ছবিতে কোনো ভর্তি ফরম বা লেখা পাওয়া যায়নি। আরও পরিষ্কার ছবি দিয়ে আবার চেষ্টা করো।');
+ stAiReview(F)}
+function stAiReview(F){
+ const ph=v=>{let d=en(String(v||'')).replace(/\D/g,'');if(d.length===10&&d[0]==='1')d='0'+d;return d},cl=v=>{const d=cnorm(String(v||'')).replace(/[^\d]/g,'');return d};
+ const L=F.map(x=>({n:String(x.n||'').trim(),e:String(x.e||'').trim(),g:String(x.f||'').trim(),ge:String(x.fe||'').trim(),mn:String(x.m||'').trim(),p:ph(x.p),c:cl(x.c),sc:String(x.sc||'').trim(),ad:String(x.ad||'').trim(),dob:String(x.dob||'').trim(),fn:String(x.fn||'').trim(),b:String(x.grp||'').trim(),low:new Set(Array.isArray(x.low)?x.low.map(k=>({f:'g',fe:'ge',m:'mn'}[k]||k)):[])}));
+ L.forEach(x=>{if(x.p&&!/^01\d{9}$/.test(x.p))x.low.add('p');if(!x.c)x.low.add('c')});
+ const dup=x=>x.n&&x.c&&SM.st.some(s=>s.a!==0&&s.c===cnorm(x.c)&&s.n===x.n);
+ const FD=[['n','নাম (বাংলা) *'],['e','ইংরেজি নাম'],['g','পিতা / অভিভাবকের নাম'],['ge','পিতার ইংরেজি নাম'],['mn','মাতার নাম'],['p','মোবাইল'],['c','শ্রেণি *'],['sc','স্কুল'],['dob','জন্ম তারিখ'],['ad','ঠিকানা'],['fn','ফরম নং']];
+ const cls=clsList(SM.st),bs=bList('*').filter(x=>x[0]!=='_');
+ const card=(x,i)=>`<div class="sm-card" data-i="${i}" style="padding:10px 12px;margin-bottom:10px${dup(x)?';opacity:.8':''}"><label style="display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:6px"><input type="checkbox" class="sr_on" ${dup(x)||!x.n?'':'checked'} style="width:20px;height:20px"> ফরম ${bn(i+1)}${x.n?' — '+E(x.n):''}</label>${dup(x)?'<div style="font-size:12.5px;color:#d6a21c;margin-bottom:6px">⚠ এই শ্রেণিতে এই নামে আগেই আছে — তাই টিক তোলা আছে</div>':''}
+ <div class="sm-g2">${FD.map(([k,l])=>`<div class="sm-f${['ad','sc','n','g'].includes(k)?'':''}" style="margin-bottom:8px${['ad','sc'].includes(k)?';grid-column:1/-1':''}"><label>${l}${x.low.has(k)?' <span style="color:#d6a21c;font-weight:600">· দেখো</span>':''}</label><input data-k="${k}" value="${E(k==='c'&&x.c?bn(x.c):x[k])}" autocomplete="off"${['e','ge','p'].includes(k)?' style="direction:ltr"':''}${x.low.has(k)?' style="border-color:#d6a21c;'+(['e','ge','p'].includes(k)?'direction:ltr':'')+'"':''}></div>`).join('')}</div></div>`;
+ sheet(`<h3>✅ দেখে নিশ্চিত করো</h3><p class="sub">${bn(L.length)}টা ফরম পড়া হয়েছে। হলুদ ঘর মানে এআই নিশ্চিত না — একবার দেখো। ভুল থাকলে নিজে ঠিক করো।</p>
+ ${L.map(card).join('')}
+ <div class="sm-card" style="padding:10px 12px;margin-bottom:10px"><b style="font-size:13px">ফরমে নেই — সবার জন্য (ঐচ্ছিক)</b>
+ <div class="sm-g2" style="margin-top:8px"><div class="sm-f" style="margin:0"><label>শাখা</label><input id="sr_sh" placeholder="যেমন: ক" autocomplete="off"></div><div class="sm-f" style="margin:0"><label>ব্যাচ / গ্রুপ</label><input id="sr_b" placeholder="যেমন: বিকাল" autocomplete="off"></div></div>
+ ${bs.length?`<div class="sm-qc" id="sr_bq" style="margin-top:6px">${bs.map(([b])=>`<button type="button" data-b="${E(b)}">${E(b)}</button>`).join('')}</div>`:''}
+ <p class="sub" style="margin:8px 0 0;font-size:12px">রোল শ্রেণি অনুযায়ী ক্রমানুসারে নিজে বসবে। পরে যেকোনো শিক্ষার্থীর তথ্য খুলে বদলাতে পারবে।</p></div>
+ <div class="sm-btns"><button class="btn" id="sr_x">বাতিল</button><button class="btn p" id="sr_ok">✓ শিক্ষার্থী যোগ করুন</button></div>`,box=>{
+  const q=x=>box.querySelector(x),cards=[...box.querySelectorAll('[data-i]')];
+  box.querySelectorAll('#sr_bq button').forEach(b=>b.onclick=()=>q('#sr_b').value=b.dataset.b);
+  q('#sr_x').onclick=()=>{SAI=[];closeSheet()};
+  q('#sr_ok').onclick=()=>{const sel=cards.filter(c=>c.querySelector('.sr_on').checked).map(c=>{const o={};c.querySelectorAll('[data-k]').forEach(i=>o[i.dataset.k]=i.value.trim());return o});
+   if(!sel.length)return toast('অন্তত একটা ফরমে টিক দাও');
+   const sh=q('#sr_sh').value.trim(),bt=q('#sr_b').value.trim(),m=ymOf(new Date());
+   for(const o of sel){if(!o.n)return toast('একটা ফরমে নাম নেই — নাম লেখো বা টিক তুলে দাও');if(!cnorm(o.c).replace(/\D/g,''))return toast('শ্রেণি লেখো — '+o.n)}
+   const seen=new Set();for(const o of sel){const k=cnorm(o.c)+'|'+o.n;if(seen.has(k))return toast('একই নাম দুইবার আছে — '+o.n);seen.add(k);if(SM.st.some(s=>s.a!==0&&s.c===cnorm(o.c)&&s.n===o.n))return toast('আগেই আছে: '+o.n+' — টিক তুলে দাও')}
+   const sn=undoPrep(),used={},cs=new Set();
+   sel.forEach(o=>{const c=cnorm(o.c);if(used[c]==null)used[c]=Math.max(0,...actv().filter(x=>x.c===c).map(x=>+x.r||0));used[c]++;const grp=(L.find(x=>x.n===o.n)||{}).b||'';
+    SM.st.push({id:uid()+'x'+(sel.indexOf(o)),mm:'w',sj:[],n:o.n,e:o.e,sn:'',sl:'',be:'',sc:o.sc,se:'',ge:o.ge,c,r:String(used[c]),b:bt||grp,sh,g:o.g,p:o.p,s:m,o:'',fn:o.fn,dob:o.dob,bg:'',sx:'',rl:'',mn:o.mn,gj:'',em:'',ad:o.ad,a:1,fh:[],pc:[]});cs.add(c)});
+   syncRos([...cs]);smSave();SAI=[];closeSheet();rS();undoShow(bn(sel.length)+' জন শিক্ষার্থী যোগ হয়েছে ✓',sn)}})}
 function stSheet(id){
  const s=id?SM.st.find(x=>x.id===id):null,cls=clsList(SM.st),curY=ymOf(new Date()),refY=s&&s.s&&s.s>curY?s.s:curY,cur=s?s.c:(V.S.c&&V.S.c!=='*'&&V.S.c!=='off'?V.S.c:(cls[0]||[''])[0]);
  const nextRoll=c=>Math.max(0,...actv().filter(x=>x.c===c).map(x=>+x.r||0))+1;
@@ -20079,6 +20141,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v249',d:'ভর্তি ফরমের ছবি পড়ে শিক্ষার্থী যোগ (এআই)',t:['শিক্ষার্থী ট্যাবে ＋ নতুন চাপলে এখন দুই অপশন: 🤖 এআই দিয়ে ভর্তি ফরম পড়ো, ✍️ এমনি লিখে','ফরমের ছবি (৬টা পর্যন্ত) দিলে নাম, বাবা-মা, মোবাইল, শ্রেণি, স্কুল, ঠিকানা, জন্ম তারিখ বসে যায়; অনিশ্চিত ঘর হলুদ; দেখে নিশ্চিত করে তবেই যোগ হয়; আগে থেকে থাকা নাম ধরে দেয়; যোগের পর আন্ডু আছে','Gemini কী লাগবে (প্রশ্নপত্র অংশের কী-ই চলবে)']},
 {v:'v248',d:'দুই ভাষায় প্রতিষ্ঠানের নাম, নতুন পরীক্ষা ও বিষয় কোড',t:['🏫 Header information-এ এখন দুই নাম: Institution name (English) ও প্রতিষ্ঠানের নাম (বাংলা) — অ্যাপ ভাষা ইংরেজি হলে ইংরেজি নাম, বাংলা হলে বাংলা নাম শিটে আসে (ওয়াটারমার্ক ও মার্কশিটেও)','🗓 Exam Name-এ নতুন: মেধাবৃত্তি পরীক্ষা (Merit Scholarship Exam)','🔢 বিষয় কোড: ১০৫ বিজ্ঞান ও বাওবি (Sci & Global) যোগ, সব বিষয় এখন ১০৬ (All)']},
 {v:'v247',d:'রেজাল্ট এডিটরের ট্যাব পিসিতেও সুন্দর দেখাবে',t:['পিসির বড় স্ক্রিনে ট্যাবের ডিজাইন আসছিল না — ঠিক করা হয়েছে','ট্যাব এখন বড় আইকনসহ কার্ডের মতো, চালু ট্যাব রঙিন; ডার্ক মোডেও পরিষ্কার','খোলা অংশের নাম ডার্ক মোডে উজ্জ্বল দেখায়']},
 {v:'v246',d:'রেজাল্ট এডিটরে ৪টা ট্যাব: তথ্য / ছাত্র ও নম্বর / কলাম / ডিজাইন',t:['এডিটরের লম্বা তালিকা ভেঙে ৪টা ট্যাব করা হয়েছে: 📝 তথ্য, 👥 ছাত্র ও নম্বর (ছাত্র, বিষয়, পাস মার্ক), ☑️ কলাম (কলাম, পরীক্ষার নাম, বৃত্তি), 🎨 ডিজাইন','শেষ খোলা ট্যাব মনে থাকে, প্রিভিউ আগের মতোই']},
@@ -20562,7 +20625,7 @@ wire('#smWb',{
 wire('#smSb',{
  sc:t=>{const c=t.dataset.c;if(c==='off'){V.S.f='off'}else{V.S.f='act';V.S.c=c;V.S.b='*';V.S.sh='*'}rS()},sb:t=>{V.S.b=t.dataset.b;rS()},ssh:t=>{V.S.sh=t.dataset.h;rS()},promo:promoSheet,trash:trashSheet,
  limg:()=>{const l=stFilter();shot(`<div style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">`+imgHead('শিক্ষার্থী তালিকা'+(V.S.c!=='*'&&V.S.f!=='off'?' — শ্রেণি '+bn(V.S.c):''),bn(l.length)+' জন')+tbl(['রোল','নাম','ব্যাচ','অভিভাবক','মোবাইল'],l.map(s=>[bn(s.r||'-'),E(s.n),E(s.b||''),E(s.g||''),E(bn(s.p||''))]))+'</div>','students-'+todayS())},
- add:()=>stSheet(),bulk:bulkSheet,imp:impSheet,edit:t=>stSheet(t.dataset.id),
+ add:stNewChoose,bulk:bulkSheet,imp:impSheet,edit:t=>stSheet(t.dataset.id),
  sync:()=>{SM.cfg.nosync=!SM.cfg.nosync;if(!SM.cfg.nosync)syncRos(clsList().map(x=>x[0]));smSave();rS();toast(SM.cfg.nosync?'স্বয়ংক্রিয় মিল বন্ধ':'স্বয়ংক্রিয় মিল চালু ✓')}});
 $('#smSb').addEventListener('input',e=>{if(e.target.id==='smq'){V.S.q=e.target.value;rSL()}});
 /* ===== হিসাব: আয়-ব্যয় · বিক্রি · ভর্তি · শিক্ষক বেতন ===== */
