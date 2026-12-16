@@ -2193,6 +2193,7 @@ html[data-mode=dark] .qwarn{background:#3b2a07;color:#fcd34d}
 .xc .xs{width:calc(100% - 1.8em);margin:0 .9em .5em;border-collapse:collapse;font-size:.85em}
 .xc .xs th{background:var(--s);text-align:left;padding:.25em .45em;font-weight:600}
 .xc .xs td{padding:.25em .45em;border-bottom:.05em solid #e3e7ee}
+.xc .xs th,.xc .xs td{text-align:center}
 .xc .xr{padding:0 .9em .5em;font-size:.76em;color:#5a6477;line-height:1.55;white-space:pre-line}
 .xc .xg{display:flex;justify-content:space-between;padding:1.4em .9em .7em;font-size:.78em;color:#5a6477}
 .xc .xg span{border-top:.06em solid #5a6477;padding-top:.2em;min-width:6em;text-align:center}
@@ -20255,6 +20256,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v255',d:'প্রবেশপত্র: মেধাবৃত্তি পরীক্ষা, রুটিনের সাইজ, মাঝখানে সাজানো',t:['পরীক্ষার নামের চিপে মেধাবৃত্তি পরীক্ষা যোগ — চাপলে ইংরেজি নাম (Merit Scholarship Exam) নিজে বসে','কার্ডে পরীক্ষার রুটিনের লেখা ছোট-বড় করার স্লাইডার (৫০%–২২০%)','রুটিনের তারিখ, বিষয় ও সময় এখন ঘরের মাঝখানে']},
 {v:'v254',d:'মোট নম্বর গাঢ় + সিঙ্কের ব্যানার বাদ',t:['রেজাল্ট শিটে মোট নম্বরের কলাম এখন গাঢ় ও একটু বড়, যাতে শিক্ষার্থীরা সহজে ধরতে পারে','"অন্য ডিভাইসে নতুন তথ্য এসেছে" ব্যানার আর আসবে না — তুমি লেখা বা ইনপুটে না থাকলে নিজে থেকেই আপডেট হয়ে যাবে']},
 {v:'v253',d:'খাতা থেকে রেজাল্ট: প্রতিষ্ঠানের নাম আর পরীক্ষার নাম আলাদা',t:['এআই এখন প্রতিষ্ঠানের নাম আলাদা ধরে, পরীক্ষার নামে শুধু পরীক্ষার নাম বসে (যেমন: মাসিক পরীক্ষা)','দুটো জুড়ে এলেও (যেমন: …সেন্টারমাসিক পরীক্ষা) প্রতিষ্ঠানের অংশ নিজে বাদ যায়']},
 {v:'v252',d:'এআই ভর্তি: স্কুল ইংরেজি ঘর, ফি/মাস, ব্যাচের ইংরেজি নাম',t:['ইংরেজিতে লেখা স্কুলের নাম এখন ইংরেজি ঘরে বসে, বাংলা ঘরে নয়','নিশ্চিত করার পেজে যোগ: ব্যক্তিগত মাসিক ফি, ফি কোন মাস থেকে, ভর্তির মাস (ফরমে লেখা থাকলে এআই পড়ে)','ব্যাচ/গ্রুপের ইংরেজি নাম ঘর যোগ; সকাল→Morning, বিকাল→Afternoon ইত্যাদি নিজে বসে','এমনি লিখে যোগ করার সময়ও ব্যাচের ইংরেজি নাম ফাঁকা থাকলে নিজে বসে']},
@@ -25608,7 +25610,7 @@ const NOW=new Date(),CUR=ymOf(NOW);
 const cp=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------- ডিফল্ট সেটিংস ---------- */
-const AD={tpl:'classic',ac:'#0F6E56',lay:2,ttl:'প্রবেশপত্র',ex:'অর্ধবার্ষিক পরীক্ষা',yr:bn(NOW.getFullYear()),cls:'',bt:'*',time:'সকাল ১০টা – দুপুর ১২টা',venue:'',exe:'',tst:'',sz:{ttl:100,rul:100,nm:100,sg:100,in:100,ad:100,exm:100},
+const AD={tpl:'classic',ac:'#0F6E56',lay:2,ttl:'প্রবেশপত্র',ex:'অর্ধবার্ষিক পরীক্ষা',yr:bn(NOW.getFullYear()),cls:'',bt:'*',time:'সকাল ১০টা – দুপুর ১২টা',venue:'',exe:'',tst:'',sz:{ttl:100,rul:100,nm:100,sg:100,in:100,ad:100,exm:100,tab:100},
  rows:[{d:'',s:'',t:''},{d:'',s:'',t:''},{d:'',s:'',t:''}],rowsBy:{},
  tg:{photo:1,tbl:1,rule:1,sig:1,qr:0,fee:0,logo:1,batch:1,guard:0,serial:0,cut:1,seat:0,centre:0,school:0},
  rules:'১. পরীক্ষা শুরুর ১৫ মিনিট আগে উপস্থিত হতে হবে।\n২. এই প্রবেশপত্র সাথে আনা বাধ্যতামূলক।\n৩. মোবাইল ফোন ও অনুচিত উপকরণ আনা নিষেধ।',sl:'পরীক্ষার্থী',sr:'পরিচালক',off:{},rsm:'r',or:'p',fill:0,cc:'',sp:'',lg:'bn',fn:'auto',mg:26,gp:12,cr:'d',ft:{tx:'',te:'',al:'c',sz:100,y:0},wm:{t:'none',tx:'',op:10,od:7,sz:100,rt:-30,x:0,y:0}};
@@ -25623,7 +25625,7 @@ for(const k of ['open','lk','sdc']){if(!X[k]||typeof X[k]!=='object'||Array.isAr
 const ACT=[['classic','ক্লাসিক'],['grad','গ্রেডিয়েন্ট'],['double','ডাবল বর্ডার'],['formal','ফর্মাল'],['round','রাউন্ড কার্ড'],['side','সাইড ব্যান্ড'],['ribbon','রিবন'],['mini','মিনিমাল'],['ticket','কুপন'],['dark','ডার্ক হেডার'],['gold','সোনালি'],['corner','কর্নার'],['dots','প্যাটার্ন'],['top','টপ বার'],['badge','রোল ব্যাজ'],['kids','কিডস'],['islam','ইসলামি'],['form','ফর্ম লাইন'],['stripe','ডোরা'],['check','ব্যাংক চেক'],['stub','রোল স্টাব'],['idc','আইডি কার্ড'],['hall','হল টিকেট'],['seal','সীল ও হলোগ্রাম'],['bigph','বড় ছবি'],['fold','ভাঁজ কার্ড'],['swiss','সুইস মিনিমাল'],['brand','কোচিং ব্র্যান্ড'],['aurora','অরোরা'],['vroll','ভার্টিক্যাল রোল'],['honor','অনার ফ্রেম'],['duo','ডুয়াল টোন'],['soft','সফট প্যানেল'],['blue','ব্লুপ্রিন্ট গ্রিড'],['night','নাইট প্রিমিয়াম'],['flag','ফ্ল্যাগ ট্যাগ'],['cert','সার্টিফিকেট'],['wave','ওয়েভ হেডার'],['ledger','খাতার পাতা'],['diag','ডায়াগোনাল ডোরা'],['royal','রয়্যাল গোল্ড'],['tbar','টপ-বটম বার'],['lift','লিফট কার্ড'],['tint','ফুল টিন্ট']];
 const RPT=[['classic','ক্লাসিক'],['grad','গ্রেডিয়েন্ট'],['side','সাইড ব্যান্ড'],['mini','মিনিমাল'],['double','ডাবল বর্ডার'],['cards','কার্ড স্টাইল'],['ribbon','রিবন'],['dark','ডার্ক হেডার'],['gold','সোনালি'],['top','টপ বার'],['pastel','প্যাস্টেল'],['modern','মডার্ন'],['islam','ইসলামি'],['kids','কিডস'],['mark','মার্কশিট'],['info','ইনফোগ্রাফিক'],['prof','প্রোফাইল কার্ড'],['bw','সাদা-কালো'],['dash','চার্ট ড্যাশবোর্ড'],['cert','সার্টিফিকেট'],['gpa','GPA মার্কশিট'],['line','কমপ্যাক্ট'],['two','২ পাতার বিস্তারিত']];
 const SW=['#0F6E56','#185FA5','#534AB7','#993C1D','#444441','#BE185D','#0E7490','#C2410C','#2563EB','#7C3AED','#B45309','#15803D','#1F2937','#9F1239'];
-const EXS=['ক্লাস টেস্ট','মাসিক পরীক্ষা','সাপ্তাহিক পরীক্ষা','অর্ধবার্ষিক পরীক্ষা','বার্ষিক পরীক্ষা','মডেল টেস্ট','প্রাক-নির্বাচনী পরীক্ষা','বৃত্তি প্রস্তুতি মডেল টেস্ট'];
+const EXS=['ক্লাস টেস্ট','মাসিক পরীক্ষা','সাপ্তাহিক পরীক্ষা','অর্ধবার্ষিক পরীক্ষা','বার্ষিক পরীক্ষা','মডেল টেস্ট','প্রাক-নির্বাচনী পরীক্ষা','বৃত্তি প্রস্তুতি মডেল টেস্ট','মেধাবৃত্তি পরীক্ষা'];
 const CMP=['পড়াশোনায় মনোযোগী।','নিয়মিত বাড়ির কাজ জমা দেয়।','ক্লাসে আরও সক্রিয় হওয়া প্রয়োজন।','হাতের লেখা উন্নতি করা প্রয়োজন।','নিয়মিত অনুশীলন দরকার।','চমৎকার ফলাফল — অভিনন্দন!','অভিভাবকের সাথে আলোচনা প্রয়োজন।','আচরণ প্রশংসনীয়।'];
 
 /* ---------- সহায়ক ---------- */
@@ -25663,7 +25665,7 @@ const nvOf=S=>lgOf(S)!=='bn';
 const nn=(S,v)=>nvOf(S)?String(en(String(v))):bn(v);
 const SIGM=[['পরীক্ষার্থী','Examinee'],['পরিচালক','Director'],['অভিভাবক','Guardian'],['শিক্ষক','Teacher'],['অধ্যক্ষ','Principal'],['প্রধান শিক্ষক','Head Teacher'],['শ্রেণি শিক্ষক','Class Teacher']];
 const sigL=(S,v)=>{const m=SIGM.find(x=>x[0]===v||x[1]===v);if(!m)return v;return sx(S,m[0],m[1])};
-const EXE={'ক্লাস টেস্ট':'Class Test','মাসিক পরীক্ষা':'Monthly Exam','সাপ্তাহিক পরীক্ষা':'Weekly Exam','অর্ধবার্ষিক পরীক্ষা':'Half-Yearly Exam','বার্ষিক পরীক্ষা':'Annual Exam','মডেল টেস্ট':'Model Test','প্রাক-নির্বাচনী পরীক্ষা':'Pre-Test Exam','বৃত্তি প্রস্তুতি মডেল টেস্ট':'Scholarship Preparation Model Test','পরীক্ষা':'Exam'};
+const EXE={'ক্লাস টেস্ট':'Class Test','মাসিক পরীক্ষা':'Monthly Exam','সাপ্তাহিক পরীক্ষা':'Weekly Exam','অর্ধবার্ষিক পরীক্ষা':'Half-Yearly Exam','বার্ষিক পরীক্ষা':'Annual Exam','মডেল টেস্ট':'Model Test','প্রাক-নির্বাচনী পরীক্ষা':'Pre-Test Exam','বৃত্তি প্রস্তুতি মডেল টেস্ট':'Scholarship Preparation Model Test','পরীক্ষা':'Exam','মেধাবৃত্তি পরীক্ষা':'Merit Scholarship Exam'};
 const exL=(S,x)=>{x=String(x||'');const e=EXE[x];if(e)return sx(S,x,e);if(lgOf(S)!=='en')return x;let o=x;Object.keys(EXE).sort((a,b)=>b.length-a.length).forEach(k=>{if(o.indexOf(k)>=0)o=o.split(k).join(EXE[k])});o=subL(S,o);return en(o)};
 const WMP=[['সকাল','Morning'],['দুপুর','Noon'],['বিকাল','Afternoon'],['সন্ধ্যা','Evening'],['রাত','Night']];
 const WMB=[['Morning','সকাল'],['Noon','দুপুর'],['Afternoon','বিকাল'],['Evening','সন্ধ্যা'],['Night','রাত']];
@@ -25761,7 +25763,7 @@ function acCard(s,S,idx,fs){
  const tm=r=>tmF(S,r.t||S.time||'');
  const ro=xr(s)?Nn(xr(s)):'—',inst=instNL(S);
  const ttl=(S.ttl||'প্রবেশপত্র')==='প্রবেশপত্র'||S.ttl==='Admit Card'?sx(S,'প্রবেশপত্র','Admit Card'):S.ttl;
- const exT=(lgOf(S)==='en'&&String(S.exe||'').trim())?String(S.exe).trim():exL(S,S.ex),yr=S.yr?Nn(S.yr):'',tk=+(S.sz&&S.sz.ttl)||100,rk=+(S.sz&&S.sz.rul)||100,nk=+(S.sz&&S.sz.nm)||100,sgk=+(S.sz&&S.sz.sg)||100,ik=+(S.sz&&S.sz.in)||100,ak=+(S.sz&&S.sz.ad)||100,scIn=(S.or==='l'&&[1,4].includes(+S.lay))||(S.or!=='l'&&[2,8].includes(+S.lay)),sgs=sgk!==100?` style="font-size:${(sgk/100).toFixed(3)}em"`:'';
+ const exT=(lgOf(S)==='en'&&String(S.exe||'').trim())?String(S.exe).trim():exL(S,S.ex),yr=S.yr?Nn(S.yr):'',tk=+(S.sz&&S.sz.ttl)||100,rk=+(S.sz&&S.sz.rul)||100,nk=+(S.sz&&S.sz.nm)||100,sgk=+(S.sz&&S.sz.sg)||100,ik=+(S.sz&&S.sz.in)||100,ak=+(S.sz&&S.sz.ad)||100,tbk=+(S.sz&&S.sz.tab)||100,scIn=(S.or==='l'&&[1,4].includes(+S.lay))||(S.or!=='l'&&[2,8].includes(+S.lay)),sgs=sgk!==100?` style="font-size:${(sgk/100).toFixed(3)}em"`:'';
  const mny=n=>nvOf(S)?en(money(n)):money(n);
  return `<div class="xc t-${E(S.tpl)}" style="${tint(S.ac)}${S.cr==='s'?';border-radius:0':S.cr==='r'?';border-radius:1.1em':''}${fs?';font-size:'+fs+'px':''}${fontCss(S)}">${wmHTML(S,'xc')}
 <div class="xbs">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
@@ -25777,7 +25779,7 @@ ${g.serial?`<div>${T('cardno')}: <b>${Nn(String((idx||0)+1).padStart(3,'0'))}</b
 </div>${g.photo?`<div class="xp">${ph?`<img src="${ph}">`:sx(S,'ছবি','Photo')}</div>`:''}</div>
 ${g.qr?`<div class="xq">${c39('TPC-'+s.c+'-'+(s.r||idx+1))}<small>${T('roll')} ${E(ro)} · ${T('cls')} ${E(Nn(s.c))}${S.yr?' · '+E(yr):''}</small></div>`:''}
 ${due>0?`<div class="xw">${T('duefee')} ${mny(due)} — ${T('payb')}</div>`:''}
-${g.tbl&&rows.length?`<table class="xs"><tr><th>${T('date')}</th><th>${T('subj')}</th><th>${T('time')}</th></tr>${rows.map(r=>`<tr><td>${E(dShortL(S,r.d))}</td><td>${E(subL(S,r.s))}</td><td>${E(tm(r))}</td></tr>`).join('')}</table>`:''}
+${g.tbl&&rows.length?`<table class="xs"${tbk!==100?` style="font-size:${(.85*tbk/100).toFixed(3)}em"`:''}><tr><th>${T('date')}</th><th>${T('subj')}</th><th>${T('time')}</th></tr>${rows.map(r=>`<tr><td>${E(dShortL(S,r.d))}</td><td>${E(subL(S,r.s))}</td><td>${E(tm(r))}</td></tr>`).join('')}</table>`:''}
 ${g.rule&&String(S.rules||'').trim()?`<div class="xr"${rk!==100?` style="font-size:${(.76*rk/100).toFixed(3)}em"`:''}>${E(rulesL(S))}</div>`:''}
 ${g.sig?`<div class="xg"><span${sgs}>${E(sigL(S,S.sl))}</span><span${sgs}>${E(sigL(S,S.sr))}</span></div>`:''}
 ${ftH(S,'xft')}
@@ -26074,7 +26076,7 @@ ${A.tst?`<div style="margin-top:12px">${szRg('পরীক্ষার নাম
 <div class="x2f2" style="margin-top:10px"><div><label>কার্ডের শিরোনাম</label><input class="x2i" data-f="ttl" value="${E(A.ttl)}"></div><div><label>সাধারণ সময়</label><input class="x2i" data-f="time" value="${E(A.time)}"></div></div>
 <div style="margin-top:12px">${szRg(A.tst?'শিরোনামের সাইজ':'লেখার সাইজ — পরীক্ষার নাম, সাল ও শিরোনাম একসাথে','ttl',50,200)}</div><div class="x2f" style="margin-top:10px"><label>পরীক্ষার স্থান (ঐচ্ছিক)</label><input class="x2i" data-f="venue" value="${E(A.venue)}" placeholder="যেমন: প্রধান কক্ষ"></div>
 <div class="x2f2" style="margin-top:10px"><div><label>কেন্দ্র কোড (ঐচ্ছিক)</label><input class="x2i" data-f="cc" value="${E(A.cc)}" placeholder="যেমন: ০১২"></div><div><label>আসন নম্বরের শুরু (ঐচ্ছিক)</label><input class="x2i" data-f="sp" value="${E(A.sp)}" placeholder="যেমন: ৮-"></div></div>`,{em:E(A.ex)})+
- sec('rows','🗓','পরীক্ষার রুটিন',`<div class="x2l" style="margin-top:0">রুটিন কোন শ্রেণির জন্য</div><div class="x2cs" style="margin-bottom:10px">${chip(A.cls==='*','data-a="cls" data-v="*"','সব শ্রেণি (সাধারণ)')}${cl.map(([c])=>chip(A.cls===c,`data-a="cls" data-v="${E(c)}"`,'শ্রেণি '+E(bn(c)))).join('')}</div>${rowsKey(A)&&!rowsRef(A).length?`<div class="x2warn">এই শ্রেণির রুটিন এখনো লেখা হয়নি — নিচে ＋ বিষয় যোগ করে লেখো${A.rows.some(r=>r.d||r.s)?'<br><button type="button" class="x2bt s" data-a="rcp" style="margin-top:8px">📋 সাধারণ রুটিন থেকে কপি করো</button>':''}</div>`:''}${rows}<div class="x2cs" style="margin-top:8px"><button type="button" class="x2bt s" data-a="radd">＋ বিষয় যোগ</button><button type="button" class="x2bt s" data-a="rimp">📥 রুটিন থেকে নাও</button><button type="button" class="x2bt s" data-a="rclr">🧹 খালি করো</button></div><p class="x2hint">${rowsKey(A)?'এই রুটিন শুধু শ্রেণি '+E(bn(A.cls))+'-এর কার্ডে বসবে। ':'সব শ্রেণি বাছা থাকলে প্রতিটি কার্ডে তার শ্রেণির নিজের রুটিন বসে; নিজের রুটিন না থাকলে এই সাধারণ রুটিন বসে। '}বিষয়ের পাশের সময় ফাঁকা রাখলে ওপরের “সাধারণ সময়” বসবে।</p>`,{em:(rowsKey(A)?'শ্রেণি '+bn(A.cls)+' · ':'')+bn(rowsRef(A).filter(r=>r.d||r.s).length)+'টি বিষয়'})+
+ sec('rows','🗓','পরীক্ষার রুটিন',`<div class="x2l" style="margin-top:0">রুটিন কোন শ্রেণির জন্য</div><div class="x2cs" style="margin-bottom:10px">${chip(A.cls==='*','data-a="cls" data-v="*"','সব শ্রেণি (সাধারণ)')}${cl.map(([c])=>chip(A.cls===c,`data-a="cls" data-v="${E(c)}"`,'শ্রেণি '+E(bn(c)))).join('')}</div>${rowsKey(A)&&!rowsRef(A).length?`<div class="x2warn">এই শ্রেণির রুটিন এখনো লেখা হয়নি — নিচে ＋ বিষয় যোগ করে লেখো${A.rows.some(r=>r.d||r.s)?'<br><button type="button" class="x2bt s" data-a="rcp" style="margin-top:8px">📋 সাধারণ রুটিন থেকে কপি করো</button>':''}</div>`:''}${rows}<div class="x2cs" style="margin-top:8px"><button type="button" class="x2bt s" data-a="radd">＋ বিষয় যোগ</button><button type="button" class="x2bt s" data-a="rimp">📥 রুটিন থেকে নাও</button><button type="button" class="x2bt s" data-a="rclr">🧹 খালি করো</button></div><div style="margin-top:10px">${szRg('কার্ডে রুটিনের লেখার সাইজ','tab',50,220)}</div><p class="x2hint">${rowsKey(A)?'এই রুটিন শুধু শ্রেণি '+E(bn(A.cls))+'-এর কার্ডে বসবে। ':'সব শ্রেণি বাছা থাকলে প্রতিটি কার্ডে তার শ্রেণির নিজের রুটিন বসে; নিজের রুটিন না থাকলে এই সাধারণ রুটিন বসে। '}বিষয়ের পাশের সময় ফাঁকা রাখলে ওপরের “সাধারণ সময়” বসবে।</p>`,{em:(rowsKey(A)?'শ্রেণি '+bn(A.cls)+' · ':'')+bn(rowsRef(A).filter(r=>r.d||r.s).length)+'টি বিষয়'})+
  rsSec()+sec('tg','☑','কী কী থাকবে',`<div class="x2cs">${toggles(A,[['photo','ছবির ঘর'],['tbl','পরীক্ষার রুটিন'],['rule','নির্দেশনা'],['sig','স্বাক্ষর'],['qr','রোল বারকোড'],['fee','ফি বাকি থাকলে সতর্কবার্তা'],['logo','লোগো'],['batch','ব্যাচ'],['school','স্কুল'],['guard','অভিভাবকের নাম'],['serial','কার্ড নম্বর'],['seat','আসন নম্বর'],['centre','কেন্দ্র কোড'],['cut','কাটার দাগ']])}</div>`)+
  pgSec()+tplSec(ACT,A,A.tpl,'ac')+wmSec(A);
   gRest(host,gs);thFill('ac');acSum();if(y)scrollTo(0,y)}
@@ -26221,7 +26223,7 @@ function onClick(e){
  else if(a==='pgp'){const N=acPageN(stuSel(A),A);ap=(ap+N-1)%N;pvRender();return}
  else if(a==='pgn'){const N=acPageN(stuSel(A),A);ap=(ap+1)%N;pvRender();return}
  else if(a==='lay'){A.lay=+v;ap=0}
- else if(a==='ex'){A.ex=v}
+ else if(a==='ex'){A.ex=v;A.exe=EXE[v]||''}
  else if(a==='radd'){rowsRef(A).push({d:'',s:'',t:''})}
  else if(a==='rdel'){const R=rowsRef(A);R.splice(+v,1);if(!R.length&&!rowsKey(A))R.push({d:'',s:'',t:''})}
  else if(a==='rclr'){setRows(A,rowsKey(A)?[]:cp(AD.rows))}
