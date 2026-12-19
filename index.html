@@ -18059,8 +18059,9 @@ const xUI=()=>{const pl=$('#xpl');if(!pl)return;r.xc=r.xc||{};r.xu=r.xu||[];pl.i
  const L=xList(r);$('#xct').textContent=L.length;$('#xch').innerHTML=L.map(x=>`<span>${esc(x.e)}${r.xu.includes(x.e)?`<i data-xu="${esc(x.e)}">×</i>`:''}</span>`).join('')||'—';try{xLd(L)}catch(e){}};
 const xChg=()=>{xSync(r);xlab(r);syncMarks();syncFull();colUI();xUI();drawRows();touch(1)};
 const xCand=x=>{const ks=[xNm(x.e),xNm(x.b||'')].filter(Boolean),cc=xNm(r.cls);let l=R.filter(y=>y.id!==r.id&&ks.includes(xNm(y.exam))&&(!cc||!xNm(y.cls)||xNm(y.cls)===cc));const sj=xNm(r.subject),same=l.filter(y=>xNm(y.subject)===sj);return same.length?same:l};
-const xDo=(i,src)=>{const k='x'+(i+1);let hit=0,gap=0;const miss=[],byN={},byR={};src.students.forEach(t=>{const n=xNm(t.n);if(n&&!byN[n])byN[n]=t;const q=xNm(t.rl||'');if(q&&src.cols&&src.cols.roll&&!byR[q])byR[q]=t});
- r.students.forEach(st=>{if(!String(st.n||'').trim()&&!String(st.rl||'').trim())return;let t=byN[xNm(st.n)]||null;if(!t&&r.cols.roll){const q=xNm(st.rl||'');if(q)t=byR[q]||null}if(!t){miss.push(String(st.n||st.rl))}else{const v=mv(src,t);if(v==null){st[k]='';gap++}else{st[k]=String(v);hit++}}syncRow(st,false)});
+const xDo=(i,src)=>{const k='x'+(i+1);let hit=0,gap=0;const miss=[],byN={},byR={};const al=n=>{try{return window.smNameAlias?window.smNameAlias(n):[]}catch(e){return[]}};
+ src.students.forEach(t=>{const n=xNm(t.n);if(n&&!byN[n])byN[n]=t;if(n)al(t.n).forEach(a=>{const q=xNm(a);if(q&&!byN[q])byN[q]=t});const q=xNm(t.rl||'');if(q&&src.cols&&src.cols.roll&&!byR[q])byR[q]=t});
+ r.students.forEach(st=>{if(!String(st.n||'').trim()&&!String(st.rl||'').trim())return;let t=byN[xNm(st.n)]||null;if(!t)for(const a of al(st.n)){t=byN[xNm(a)]||null;if(t)break}if(!t&&r.cols.roll){const q=xNm(st.rl||'');if(q)t=byR[q]||null}if(!t){miss.push(String(st.n||st.rl))}else{const v=mv(src,t);if(v==null){st[k]='';gap++}else{st[k]=String(v);hit++}}syncRow(st,false)});
  const fl=num(src.full);let note='';if(fl>0){if(!(num(r[k+'Full'])>0))r[k+'Full']=String(fl);else if(num(r[k+'Full'])!==fl)note=' · full marks differ (source '+fl+', here '+num(r[k+'Full'])+')'}
  r.xl=r.xl||{};r.xl[k]={t:src.exam,sj:src.subject||'',h:hit,m:miss.length,g:gap,nt:note};syncMarks();syncFull();colUI();xUI();drawRows();touch(1);
  toast('Loaded '+hit+' marks from “'+src.exam+'”'+(miss.length?' · not found: '+miss.slice(0,3).join(', ')+(miss.length>3?'…':''):''))};
@@ -19156,6 +19157,7 @@ function aiParent(s,ty0,back){
    try{const r=await aiTwo(task,facts);pane.set(r);q('#ap_o').classList.remove('hide');q('#ap_o').scrollIntoView({behavior:'smooth',block:'nearest'})}
    catch(e){toast(window.AIXE?window.AIXE(e):'এআই কাজ করেনি')}b.disabled=false;b.textContent='🤖 আবার লেখো'}})}
 window.smCloseSheet=()=>closeSheet();
+window.smNameAlias=function(name){const k=x=>String(x||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase().replace(/[()\[\]{}\-–—_:.,।]/g,' ').replace(/\s+/g,' ').trim(),n=k(name);if(!n)return[];const o=[];(SM.st||[]).forEach(s=>{if(k(s.n)===n||k(s.e)===n){[s.n,s.e].forEach(x=>{if(x&&k(x)!==n&&!o.includes(x))o.push(x)})}});return o};
 function aiParentId(id,ty,back){const s=SM.st.find(x=>x.id===id);if(s)aiParent(s,ty,back)}
 window.aiParentId=aiParentId;
 
@@ -20490,6 +20492,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v266',d:'পরীক্ষা থেকে নম্বর আনা: বাংলা-ইংরেজি নাম মেলানো',t:['“সেভ করা রেজাল্ট থেকে নম্বর আনো”-তে ছাত্রের নাম এখন একদিকে বাংলা আর অন্যদিকে ইংরেজি হলেও মেলে (শিক্ষার্থী তালিকার বাংলা ও ইংরেজি নাম দেখে)']},
 {v:'v265',d:'প্রগতি রিপোর্টে এআই',t:['ডাউনলোড/শেয়ার মেনুতে 🤖 অভিভাবককে এআই বার্তা (WhatsApp ও SMS আলাদা, রিপোর্টের তথ্য থেকে)','এআই মন্তব্য এখন শুধু সর্বশেষ পরীক্ষা নয়, নির্বাচিত সব পরীক্ষার ধারা (উঠছে/নামছে) দেখে লেখে']},
 {v:'v264',d:'ছোট সংশোধন',t:['ফির এআই তাগাদায় প্রতিজনের পাশে 🔄 আবার লেখো','অভিভাবক বার্তায় নোটের ঘর সব ধরনে দেখা যায় (আগে শুধু "অন্য কিছু"-তে দেখা যেত)']},
 {v:'v263',d:'WhatsApp বার্তা আরও বিস্তারিত, SMS ছোট',t:['এআই বার্তায় WhatsApp এখন ৪-৬ লাইনের পূর্ণ বার্তা (নাম, শ্রেণি, সংখ্যা সহ), SMS আলাদা ছোট; WhatsApp খুব ছোট এলে নিজে আবার লিখিয়ে নেয়']},
