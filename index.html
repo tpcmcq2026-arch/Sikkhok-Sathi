@@ -3010,12 +3010,14 @@ main,#main:has(>h2){max-width:min(96vw,1680px)}
 <style>
 /* 🏫 প্রতিষ্ঠান বাছাই */
 #insw{margin:-6px 0 16px;grid-column:1/-1;width:100%;box-sizing:border-box;flex:0 0 100%}
-.in-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.in-b{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;line-height:1.3;padding:9px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;cursor:pointer;flex:1 1 150px;max-width:300px;justify-content:center;text-align:left;transition:transform .12s}
-.in-b:active{transform:scale(.97)}.in-b i{font-style:normal;font-size:18px}.in-b u{text-decoration:none;font-weight:800}
-.in-b.on{background:linear-gradient(135deg,#0f766e,#0b5a54);border-color:#2dd4bf;color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.35)}
-.in-b.add{flex:0 1 auto;border-style:dashed;font-weight:600}
-html[data-inst] .in-b.on{background:linear-gradient(135deg,#6d28d9,#4c1d95);border-color:#c4b5fd;box-shadow:0 6px 16px rgba(109,40,217,.4)}
+.in-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;border:1px solid var(--line);background:var(--card);max-width:560px;margin:0 auto}
+.in-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;padding:6px 3px;border:1px solid transparent;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;transition:transform .12s,background .2s}
+.in-b:active{transform:scale(.96)}.in-b i{font-style:normal;font-size:16px;line-height:1}
+.in-b span{max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.in-b.on{background:linear-gradient(135deg,#0f766e,#0b5a54);border-color:#2dd4bf;color:#fff;box-shadow:0 3px 10px rgba(15,118,110,.35)}
+.in-b.add{opacity:.8;font-weight:600}
+html[data-inst] .in-b.on{background:linear-gradient(135deg,#6d28d9,#4c1d95);border-color:#c4b5fd;box-shadow:0 3px 10px rgba(109,40,217,.4)}
+@media(min-width:700px){.in-b{flex-direction:row;gap:8px;min-height:44px;font-size:14px;padding:8px 10px}}
 .in-now{margin:10px auto 0;max-width:620px;text-align:center;font-size:13px;line-height:1.7;padding:8px 12px;border-radius:12px;background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.45)}
 .in-now button{font:inherit;font-size:12.5px;border:1px solid rgba(124,58,237,.5);background:transparent;color:inherit;border-radius:8px;padding:2px 9px;margin-left:6px;cursor:pointer}
 /* অন্য প্রতিষ্ঠানে থাকলে উপরের বার বেগুনি, সাথে নাম */
@@ -21432,7 +21434,7 @@ function dHwSend(e){
 })();
 /* ---------- 🏫 প্রতিষ্ঠান বাছাই ---------- */
 function inDraw(){const h=$('#insw');if(!h)return;const L=__IN.list().filter(x=>!x.hide||x.id===__IN.cur);
- h.innerHTML='<div class="in-row">'+L.map(x=>`<button type="button" class="in-b${x.id===__IN.cur?' on':''}" data-in="${x.id}"><i>${x.ic}</i><span>${E(x.bn)}</span>${x.id===__IN.cur?'<u>✓</u>':''}</button>`).join('')+'<button type="button" class="in-b add" id="in_add"><i>➕</i><span>নতুন প্রতিষ্ঠান</span></button></div>'
+ h.innerHTML='<div class="in-row">'+L.map(x=>`<button type="button" class="in-b${x.id===__IN.cur?' on':''}" data-in="${x.id}"><i>${x.ic}</i><span>${E(x.bn)}</span></button>`).join('')+'<button type="button" class="in-b add" id="in_add"><i>➕</i><span>অন্য প্রতিষ্ঠান</span></button></div>'
  +(__IN.cur?`<div class="in-now">তুমি এখন <b>${E(__IN.i.bn)}</b>-এ আছো — যা সেভ করবে শুধু এখানেই থাকবে <button type="button" id="in_ed">✏️ নাম-ঠিকানা</button></div>`:'');
  h.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{if(b.dataset.in===__IN.cur)return;smFlush();__IN.go(b.dataset.in)});
  h.querySelector('#in_add').onclick=()=>inForm();const ed=h.querySelector('#in_ed');if(ed)ed.onclick=()=>inForm(__IN.cur)}
@@ -21554,6 +21556,7 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v300',d:'২৫ ডিসেম্বর ২০২৬',t:['হোমের প্রতিষ্ঠান বাছাই বোতাম তিনটা এখন এক সারিতে, ছোট ও গোছানো']},
 {v:'v299',d:'২৫ ডিসেম্বর ২০২৬',t:['🏫 হোমের উপরে প্রতিষ্ঠান বাছাই: তৌফিক প্রাইভেট সেন্টার, সাহেবনগর মডেল একাডেমী, আর ➕ নতুন প্রতিষ্ঠান। প্রতিটির ছাত্র, শিক্ষক, হাজিরা, ফি, রেজাল্ট, নোটিশ, রুটিন, প্রশ্নপত্র ও লোগো সম্পূর্ণ আলাদা','আগের সব তথ্য তৌফিক প্রাইভেট সেন্টারেই আছে','ব্যাকআপ ফাইল ও ডিভাইস সিঙ্কে সব প্রতিষ্ঠানের তথ্য থাকে','শিক্ষক প্যানেল (অনলাইন পরীক্ষা) শুধু প্রাইভেট সেন্টারে']},
 {v:'v298',d:'২৫ ডিসেম্বর ২০২৬',t:['ফেল করাদের তালিকার টেবিল ফোনে আর পাতার বাইরে যায় না','ফেল তালিকার লেখা সরাসরি WhatsApp-এ পাঠানোর বোতাম']},
 {v:'v297',d:'২৫ ডিসেম্বর ২০২৬',t:['পাস নম্বরের ঘরে ৩৩ বা ৩৩% দুইভাবেই লেখা যায় (৩৩ = ৩৩ নম্বর, ৩৩% = পূর্ণমানের ৩৩ শতাংশ)','পূর্ণমান ও পাস নম্বরে বাংলা সংখ্যা লিখলেও কাজ করে']},
