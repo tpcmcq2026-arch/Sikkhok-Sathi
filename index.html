@@ -1,5 +1,37 @@
 <!DOCTYPE html>
 <html lang="en"><head>
+<script>
+/* ====== 🏫 একাধিক প্রতিষ্ঠান: প্রতিটির তথ্য আলাদা ====== */
+(function(){
+var P=Storage.prototype,g=P.getItem,st=P.setItem,rm=P.removeItem,L;
+try{L=window.localStorage}catch(e){}
+var MAIN={id:'',bn:'তৌফিক প্রাইভেট সেন্টার',en:'TAWFIK PRIVATE CENTRE',enT:'Tawfik Private Centre',ad:'সাহেবনগর হাজ্বি মার্কেট',ad2:'সাহেবনগর হাজ্বী মার্কেট',adEn:'Sahebnagar Haji Market',adU:'SAHEBNAGAR HAJI MARKET',adU2:'SHAHEBNAGAR HAJI MARKET',ic:'🏠'};
+var SCHOOL={id:'smma',bn:'সাহেবনগর মডেল একাডেমী',en:'SAHEBNAGAR MODEL ACADEMY',ic:'🏫'};
+/* এই কী-গুলো সব প্রতিষ্ঠানে একই থাকে */
+var SHARED={trsm_sess:1,trsm_user:1,trsm_ui:1,trsm_qai:1,trsm_nw:1,trsm_lastbk:1,trsm_prerestore:1,trsm_insts:1,trsm_remode:1,trsm_resort:1};
+function fill(o){var ad=String(o.ad||'').trim(),ae=String(o.adEn||'').trim()||ad,en=String(o.en||'').trim()||o.bn;
+ return{id:o.id,bn:o.bn,en:en,enT:en,ad:ad,ad2:ad,adEn:ae,adU:ae,adU2:ae,ic:o.ic||'🏢',hide:!!o.hide}}
+function saved(){try{var a=JSON.parse(g.call(L,'trsm_insts')||'[]');return Array.isArray(a)?a.filter(function(x){return x&&x.id&&x.bn&&/^[a-z0-9]+$/.test(x.id)}):[]}catch(e){return[]}}
+function list(){var a=saved(),sc=a.filter(function(x){return x.id===SCHOOL.id})[0];
+ return[MAIN,fill(Object.assign({},SCHOOL,sc||{},{ic:'🏫',hide:false}))].concat(a.filter(function(x){return x.id!==SCHOOL.id}).map(fill))}
+function find(id){return list().filter(function(x){return x.id===id})[0]}
+var cur='';try{cur=g.call(L,'tsm_inst')||''}catch(e){}
+var info=(cur&&find(cur))||MAIN;cur=info.id;
+/* key → আসল কী (চলতি প্রতিষ্ঠানের ঘরে) */
+function phys(k){k=String(k);return(cur&&k.indexOf('trsm_')===0&&k.charAt(5)!=='@'&&!SHARED[k])?'trsm_@'+cur+'@'+k.slice(5):k}
+function split(k){var m=/^trsm_@([a-z0-9]+)@(.*)$/.exec(k);return m?{id:m[1],k:'trsm_'+m[2]}:{id:SHARED[k]?null:'',k:k}}
+if(cur){P.getItem=function(k){return g.call(this,this===L?phys(k):k)};
+ P.setItem=function(k,v){return st.call(this,this===L?phys(k):k,v)};
+ P.removeItem=function(k){return rm.call(this,this===L?phys(k):k)};
+ var H=document.documentElement;H.setAttribute('data-inst',cur);H.style.setProperty('--inm','"'+info.ic+' '+String(info.bn).replace(/["\\\n\r]/g,'')+'"')}
+window.__IN={cur:cur,i:info,list:list,find:find,saved:saved,split:split,phys:phys,
+ raw:{get:g,set:st,rem:rm},
+ rget:function(k){return g.call(L,k)},rset:function(k,v){st.call(L,k,v)},rrem:function(k){rm.call(L,k)},
+ /* চলতি প্রতিষ্ঠানের (ও সবার) কী — সাধারণ নামে */
+ keys:function(){return Object.keys(L).map(split).filter(function(x){return x.id===null||x.id===cur}).map(function(x){return x.k})},
+ go:function(id){st.call(L,'tsm_inst',id||'');try{sessionStorage.removeItem('tsm_pg');sessionStorage.removeItem('tsm_rl');sessionStorage.removeItem('tsm_srl');sessionStorage.setItem('tsm_insw','1')}catch(e){}location.reload()}};
+})();
+</script>
 <style>html.rsm #home{display:none!important}</style><script>try{var _n=(performance.getEntriesByType('navigation')[0]||{}).type,_p=sessionStorage.getItem('tsm_pg'),_l=+sessionStorage.getItem('tsm_rl')||0;if(_n==='reload'&&_p&&(sessionStorage.getItem('tsm_srl')||Date.now()-_l>=25000)){document.documentElement.classList.add('rsm');setTimeout(function(){document.documentElement.classList.remove('rsm')},3000)}}catch(e){}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>শিক্ষক সাথী</title>
@@ -2975,6 +3007,22 @@ main,#main:has(>h2){max-width:min(96vw,1680px)}
 .rl-sw button b{font-weight:600;opacity:.75;margin-left:3px;font-size:13.5px}
 .rl-sw button.on{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
 </style>
+<style>
+/* 🏫 প্রতিষ্ঠান বাছাই */
+#insw{margin:-6px 0 16px;grid-column:1/-1;width:100%;box-sizing:border-box;flex:0 0 100%}
+.in-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.in-b{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;line-height:1.3;padding:9px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;cursor:pointer;flex:1 1 150px;max-width:300px;justify-content:center;text-align:left;transition:transform .12s}
+.in-b:active{transform:scale(.97)}.in-b i{font-style:normal;font-size:18px}.in-b u{text-decoration:none;font-weight:800}
+.in-b.on{background:linear-gradient(135deg,#0f766e,#0b5a54);border-color:#2dd4bf;color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.35)}
+.in-b.add{flex:0 1 auto;border-style:dashed;font-weight:600}
+html[data-inst] .in-b.on{background:linear-gradient(135deg,#6d28d9,#4c1d95);border-color:#c4b5fd;box-shadow:0 6px 16px rgba(109,40,217,.4)}
+.in-now{margin:10px auto 0;max-width:620px;text-align:center;font-size:13px;line-height:1.7;padding:8px 12px;border-radius:12px;background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.45)}
+.in-now button{font:inherit;font-size:12.5px;border:1px solid rgba(124,58,237,.5);background:transparent;color:inherit;border-radius:8px;padding:2px 9px;margin-left:6px;cursor:pointer}
+/* অন্য প্রতিষ্ঠানে থাকলে উপরের বার বেগুনি, সাথে নাম */
+html[data-inst] header.top,html[data-inst] #nt .nth,html[data-inst] #st .nth,html[data-inst] .rth{background:linear-gradient(110deg,#2e1065,#4c1d95 62%,#5b21b6)!important}
+html[data-inst] .rtt1 small:after,html[data-inst] .brand small:after,html[data-inst] .nth small:after{content:var(--inm);display:block;color:#fde68a;font-weight:700;font-size:12px}
+.tw-no{margin:auto;max-width:420px;text-align:center;padding:40px 22px;line-height:1.7}.tw-no div{font-size:44px}.tw-no p{opacity:.8;font-size:14px}
+</style>
 </head>
 <body>
 <div id="login"><div class="lbox">
@@ -2990,7 +3038,7 @@ main,#main:has(>h2){max-width:min(96vw,1680px)}
 <header class="top"><button id="hb">← হোম</button><div class="brand"><b>📋 Result Sheet Maker</b><small>Created By: Md Tawfik Ahammed</small></div><div class="dn"><button data-v="dash">Dashboard</button><button data-v="results">Results</button><button data-v="new">Create Result</button><button data-v="set">Settings</button><button class="thm" id="thm" title="Light / Dark"><span data-ti>🌙</span></button></div></header>
 <main id="main"></main>
 <nav id="tb"><button data-t="dash"><i>🏠</i><span>Dashboard</span></button><button data-t="results"><i>📋</i><span>Results</span></button><button class="fab" data-t="new"><i>＋</i><span>New</span></button><button data-t="set"><i>⚙️</i><span>Settings</span></button><button class="thm"><i data-ti>🌙</i><span>Theme</span></button></nav></div>
-<div id="home" class="hide"><div class="ht"><div><h1>📋 শিক্ষক সাথী</h1><small>Created By: Md Tawfik Ahammed</small></div><button class="thm"><span data-ti>🌙</span></button></div><div style="text-align:center;margin:-8px 0 14px"><button id="ins2" class="btn p s hide">⬇ ইনস্টল</button></div>
+<div id="home" class="hide"><div class="ht"><div><h1>📋 শিক্ষক সাথী</h1><small>Created By: Md Tawfik Ahammed</small></div><button class="thm"><span data-ti>🌙</span></button></div><div id="insw"></div><div style="text-align:center;margin:-8px 0 14px"><button id="ins2" class="btn p s hide">⬇ ইনস্টল</button></div>
 <div id="smTd"></div><div class="hc2w"><button class="hc twc" data-h="tw" style="--c:#10b981"><i style="background:#d1fae5">🧑‍🏫</i><div><b>শিক্ষক প্যানেল</b><span>পরীক্ষা, হোমওয়ার্ক, নোটিশ ও আরও সব</span></div><u>›</u></button><button class="hc twc aik" data-sm="I" style="--c:#7c3aed"><i>🤖</i><div><b>AI শিক্ষক</b><span>বলো বা লেখো — করে দেবে</span></div><u>›</u></button></div><div id="smTd"></div><div class="sm-lb">প্রধান টুল</div>
 <button class="hc" data-h="res" style="--c:#3b82f6"><i style="background:#dbeafe">📊</i><div><b>রেজাল্ট শিট</b><span>ফলাফল শিট তৈরি</span></div><u>›</u></button>
 <button class="hc" data-h="nt" style="--c:#4ca152"><i style="background:#4ca152">📣</i><div><b>নোটিশ</b><span>স্কুল/কোচিং নোটিশ</span></div><u>›</u></button>
@@ -16621,7 +16669,7 @@ const EN_D={
 "সংক্ষিপ্ত":"Brief","উৎসাহমূলক":"Encouraging","ভালো ফল":"Good result","ফল খারাপ":"Poor result","ফল বিশ্লেষণ":"Result analysis","সর্বশেষ ফল":"Latest result","বিষয়ভিত্তিক":"subject-wise",
 "শ্রেষ্ঠ শিক্ষার্থী":"Best student","কোর্স সমাপ্তি":"Course completion","নিয়মিত উপস্থিতি":"Regular attendance","সর্বোচ্চ নম্বর":"Highest marks","সবচেয়ে উন্নতি":"Most improved","আদর্শ আচরণ":"Exemplary conduct","সৃজনশীলতা":"Creativity","ক্রীড়া":"Sports","অংশগ্রহণ":"Participation","অগ্রগতি":"Progress","সম্মাননা":"Honour","সনদপত্র":"Certificate","সনদের লেখা":"Certificate text","সনদ / প্রশংসাপত্র":"Certificate / Appreciation","সেরা ৩ জনের সনদ":"Certificates for top 3","ধরন ও লেখা":"Type & text","ডিজাইন ও রঙ":"Design & colour","লোগো ও হেডার":"Logo & header","ডিজাইন — ডানে-বামে সোয়াইপ করো":"Design — swipe left/right","ডিজাইনের মতো":"Same as design","ডিজাইনের নিজস্ব":"Design's own","ওয়াটারমার্কের লোগো":"Watermark logo","লোগোর সাইজ":"Logo size","লোগো কোথায়":"Logo position","লোগো দেখাও":"Show logo","লোগো নেই":"No logo","ঠিকানার সাইজ":"Address size","নামের সাইজ":"Name size","নামের আগের লাইন":"Line before name","সিলের লেখা (২ লাইন)":"Seal text (2 lines)","পরিচালকের স্বাক্ষর":"Director's signature","অভিভাবকের স্বাক্ষর":"Guardian's signature","সেরা সম্মাননা":"Best honour",
 "রাজকীয় বেগুনি":"Royal purple","রাতের নীল":"Night blue","আধুনিক সবুজ":"Modern green","ক্লাসিক সোনালি":"Classic gold","কালো-সোনালি":"Black-gold","লাল-সোনালি ডোরা":"Red-gold stripes","মেরুন ঐতিহ্য":"Maroon heritage","পেস্টেল আধুনিক":"Pastel modern","রঙিন তরঙ্গ":"Colourful waves","নকশি চেকার":"Patterned checks","সাদা-কালো নকশা":"Black-white pattern","গাঢ় সবুজ":"Dark green","রয়্যাল নীল":"Royal blue","দ্বৈত রিং":"Double ring","গোল-চৌকো":"Round-square","ষড়ভুজ":"Hexagon","সূর্যাস্ত":"Sunset","মিনিমাল":"Minimal","নীল কালি":"Blue ink","সাদা-কালো":"Black & white",
-"সম্মানিত":"Dear","ছবির ফ্রেম":"Photo frame","ছবি দেখাও":"Show photo","প্রতিষ্ঠানের নাম":"Institution name","ইংরেজি উপশিরোনাম":"English subtitle","সাহেবনগর হাজ্বি মার্কেট":"Sahebnagar Haji Market","তৌফিক প্রাইভেট সেন্টার":"Taufiq Private Center",
+"সম্মানিত":"Dear","ছবির ফ্রেম":"Photo frame","ছবি দেখাও":"Show photo","প্রতিষ্ঠানের নাম":"Institution name","ইংরেজি উপশিরোনাম":"English subtitle","সাহেবনগর হাজ্বি মার্কেট":"Sahebnagar Haji Market","তৌফিক প্রাইভেট সেন্টার":"Taufiq Private Center","সাহেবনগর মডেল একাডেমী":"SAHEBNAGAR MODEL ACADEMY",
 "প্রতি ছাত্রের মন্তব্য":"Comment for each student","নিজের লেখা":"Own text","নিজে বদলাতে পারো":"You can edit","নিজে লিখব":"I'll write","নিজের রঙ":"Custom colour","আরাফ হোসেন":"Araf Hossain","আলিফ আহমেদ":"Alif Ahmed","জোরিন সুলতানা":"Zorin Sultana","লামিয়া খাতুন":"Lamia Khatun","সুমি":"Sumi",
 "অ্যাপে খুলুন":"Open in app","WhatsApp-এ খুলুন":"Open in WhatsApp","SMS অ্যাপে খুলুন":"Open in SMS app","SMS-এর বার্তা":"SMS message","WhatsApp-এর বার্তা":"WhatsApp message","SMS বার্তা":"SMS message","WhatsApp বার্তা":"WhatsApp message","এ ছবি হিসেবে পাঠাও":"send as image","এ শেয়ার":" share","এ খুলুন":" open",
 "অভিভাবককে বার্তা":"Message to parent","অভিভাবকদের":"parents'","অভিভাবক":"Guardian","বার্তা হবে":"messages will be written","বার্তা লেখো":"Write message","সবার লেখো":"Write for all","এআই দিয়ে লেখো":"Write with AI","সেট বানাও":"Make set","সেট সেভ":"Save set","শুধু ছবি":"Image only","ছবি (PNG)":"Image (PNG)","প্রিন্ট / PDF":"Print / PDF","নাম-নম্বর":"name-marks",
@@ -16681,7 +16729,7 @@ let nov=false,ntft;
 function ntFit(){clearTimeout(ntft);ntft=setTimeout(()=>{if(!nc)return;const d=document.createElement('div');d.style.cssText='position:fixed;left:-99999px;top:0;visibility:hidden';d.innerHTML=nsheet(nc);document.body.appendChild(d);const f=d.querySelector('.nfr'),w=d.querySelector('.nbd');nov=!!((f&&f.scrollHeight>f.clientHeight+2)||(w&&w.scrollHeight>w.clientHeight+2));d.remove();const wb=$('#ntwarn');if(wb)wb.classList.toggle('hide',!nov);ntLbl()},300)}
 const ntLbl=()=>{const on=$('#ntbody').classList.contains('pvm'),pb=$('#ntpvb');if(pb)pb.innerHTML=on?'<i>✏️</i><span>এডিট</span>':(nov?'<i>⚠️</i><span>পেজ ভরে গেছে</span>':'<i>👁</i><span>প্রিভিউ</span>')};
 function ntZoom(){const e=$('#ntpv');if(!e||!nc)return;const w=e.parentElement.clientWidth-16;if(w>0){const W=nc.or==='l'?1122:794;e.style.width=W+'px';e.style.zoom=Math.max(.1,w/W*nz)}}
-const DEF={inst:'তৌফিক প্রাইভেট সেন্টার',addr:'সাহেবনগর হাজ্বি মার্কেট'};
+const DEF={inst:__IN.i.bn,addr:__IN.i.ad};
 const ND={spHb:14,spAd:4,spDt:16,spDb:8,spTt:10,spTb:20,spBt:0,spPg:100,lhv:185,spSg:24,spFt:14,padV:30,padH:38,sgPos:'bottom',bw:3,fs:20,instSz:32,addrSz:16,sSz:22,wmOp:8,wmSz:100,wmDx:0,wmDy:0,ttSz:100,dtSz:100,hlg:'none',tln:'',lgs:80,lgdx:0,lgdy:0};
 const nblank=()=>Object.assign(nbase(),J(SK,{}));
 window.__nt={mk:(t,b,d)=>{const n=nblank();n.title=t;n.body=b;if(d)n.date=d;n.updated=Date.now();NTS.unshift(n);nsave();return n},open:n=>{openNt();ntEd(n)}};
@@ -17604,7 +17652,8 @@ function enter(){$('#login').classList.add('hide');showHome();try{window.__resum
 loginUI();if(LS.getItem('trsm_sess')&&U)enter();
 /* ---- শিক্ষক প্যানেল (v34 অ্যাপ এমবেড) ---- */
 function openTw(ex){const tp=$('#twp');if(!tp)return;$('#home').classList.add('hide');tp.classList.toggle('ex',!!ex);tp.classList.remove('hide');document.body.style.overflow='hidden';try{tp.querySelector('iframe').contentWindow.__tpSet('vis',true)}catch(e){}
- if(!tp.querySelector('iframe')){let s='';try{s=$('#tw_src').textContent.replace(/\ue000/g,'')}catch(e){}
+ if(__IN.cur){if(!tp.querySelector('.tw-no')){const d=document.createElement('div');d.className='tw-no';d.innerHTML='<div>🔒</div><b>শিক্ষক প্যানেল শুধু তৌফিক প্রাইভেট সেন্টারের</b><p>এর অনলাইন পরীক্ষা ও ছাত্রদের তথ্য প্রাইভেট সেন্টারের সার্ভারে থাকে। দুই প্রতিষ্ঠানের ছাত্র যেন মিশে না যায়, তাই এখানে বন্ধ। ব্যবহার করতে হলে হোম থেকে তৌফিক প্রাইভেট সেন্টার বেছে নাও।</p>';tp.appendChild(d)}const l=document.querySelector('#twl');if(l)l.classList.add('hide')}
+ else if(!tp.querySelector('iframe')){let s='';try{s=$('#tw_src').textContent.replace(/\ue000/g,'')}catch(e){}
   const f=document.createElement('iframe');f.title='শিক্ষক প্যানেল';f.allow='camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation';
   f.onload=()=>$('#twl').classList.add('hide');f.srcdoc=s;tp.appendChild(f)}}
 function twClose(){const tp=$('#twp');if(!tp||tp.classList.contains('hide'))return;tp.classList.add('hide');document.body.style.overflow='';try{tp.querySelector('iframe').contentWindow.__tpSet('vis',false)}catch(e){}}
@@ -17779,7 +17828,7 @@ function tplGallery(r){const ch=[['All','All'],['fav','★ Favourites'],...TCATS
 return`<div class="tpg"><label>Ready-made templates — tap one to apply its design. Your names, marks and text stay.</label><input id="tpq" type="search" placeholder="Search: gold, navy, certificate, glass…" value="${esc(TPQ)}" style="margin:6px 0"><div class="tpchips" id="tpch">${ch.map(([k,l])=>`<button type="button" class="tch${k===TPC&&!TPQ.trim()?' on':''}" data-c="${k}">${l}</button>`).join('')}</div><div id="tpcards">${tplCards(r)}</div></div>`}
 const TPL=['mkSz','schR','schN','schM','schE','schF','acc2','lgs','lgdx','lgdy','tz','hlg','sub','rb','thc','inst','instSize','instColor','examSize','examSp','accent','dname','head','instFont','sigFont','theme','wm','wmOp','autoRem','gap1','gap2','gap3','gap5','tbSz','thSz','bdSz','ftSz','passMark','hl','sm','sp33'];
 let LOGO=LS.getItem('trsm_logo')||'',HLOGO=LS.getItem('trsm_hlogo')||'',FS=null;let BRK=false,FT=false,OVF=false,PVO=false,OVS=false,PTR=false,ovT=null;
-function blank0(){const id='r'+Date.now().toString(36);return{id,inst:'TAWFIK PRIVATE CENTRE',instBn:DEF.inst,exam:'',date:new Date().toLocaleDateString('en-GB'),head:'Director',dname:'',cls:'8',subject:'Mathematics',time:'2 Hours',full:100,auto:true,sp33:true,accent:'#0f766e',orient:'portrait',
+function blank0(){const id='r'+Date.now().toString(36);return{id,inst:__IN.i.en,instBn:DEF.inst,exam:'',date:new Date().toLocaleDateString('en-GB'),head:'Director',dname:'',cls:'8',subject:'Mathematics',time:'2 Hours',full:100,auto:true,sp33:true,accent:'#0f766e',orient:'portrait',
 cols:{prev:true,grade:false,gpa:false,total:false,pm:false,rem:false},rsh:false,students:[{n:'Rahim',m:'92',pp:'3'},{n:'Karim',m:'88',pp:'5'},{n:'Sumaiya',m:'85',pp:''}],created:Date.now(),updated:Date.now()}}
 function blank(){const o=blank0(),t=J('trsm_tpl',null);return t?Object.assign(o,t):o}
 /* ---- v250: খাতা (হাতে লেখা নম্বরের তালিকা) থেকে নম্বর তোলা — Gemini; দেখে নিশ্চিত করেই বসে ---- */
@@ -18055,7 +18104,7 @@ const RFN=['nsb','bn','nsnb','tiro','anek','mukta','baloo','atma','mina','lora',
 const rfF=k=>(k&&RFN.includes(k)&&RFT[k])?RFT[k][1]:'';
 const rfNm=k=>{const e=k&&RFT[k];return e?e[0].replace(/ \(.*$/,'').replace(/ —.*$/,''):'ডিফল্ট'};
 const SLB=()=>!!(UI&&UI.lang==='bn');
-const hasBnT=t=>/[\u0980-\u09FF]/.test(t||''),INE='TAWFIK PRIVATE CENTRE';
+const hasBnT=t=>/[\u0980-\u09FF]/.test(t||''),INE=__IN.i.en;
 const instBnV=r=>r.instBn!=null&&String(r.instBn).trim()!==''?r.instBn:(hasBnT(r.inst)?r.inst:(!r.inst||r.inst===INE?DEF.inst:r.inst));
 const instEnV=r=>hasBnT(r.inst)?INE:(r.inst||'');
 const INM=(r,bn)=>bn?instBnV(r):instEnV(r);
@@ -18377,7 +18426,7 @@ const SL=(k,l,mn,mx,u,d)=>{const v=r[k]==null||r[k]===''?d:r[k];return`<div clas
 const SEL=(k,l,o)=>`<div><label>${l}</label><select data-f="${k}">${o.map(([v,t])=>`<option value="${v}" ${r[k]===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
 const F=(k,l,w,t,ph)=>`<div class="${w?'w':''}"><label>${l}</label><input data-f="${k}" value="${esc(k==='inst'?instEnV(r):k==='instBn'?instBnV(r):r[k])}" placeholder="${esc(ph||'')}" ${t?`type="${t}"`:''}></div>`;
 $('#main').innerHTML=`<div id="mtop"><button class="btn s" data-px="bk">← Back</button><div class="seg" id="pane"><button type="button" data-pn="edit">✏️ Edit</button><button type="button" data-pn="prev">👁 Preview</button></div></div><div class="bar edbar"><button class="btn" id="bk">← Back</button><button class="btn p" id="sv">Save Result</button><button class="btn" id="rv">Review</button><button class="btn" id="dw">Download Result</button><button class="btn" id="msb">👤 Marksheets</button><button class="btn" id="un">↶ Undo</button><button class="btn" id="re">↷ Redo</button><button class="btn" id="lk">🔒 Lock Result</button><button class="btn" id="tp">Save as template</button><span class="sp" id="ss">All changes saved ✓</span></div>
-<div id="lkb" class="hide">🔒 This result is locked. Nothing can be changed until you press Unlock.</div><div class="ed" data-pane="${PANE}"><div id="lcol"><div class="panel acc ${op('hdr')}" data-acc="hdr"><button type="button" class="acch"><span>📝 Header information</span><i></i></button><div class="accb"><div class="fg">${F('inst','Institution name (English)',1,'','TAWFIK PRIVATE CENTRE')}${F('instBn','Institution name (Bangla)',1,'',DEF.inst)}${S('instSize','Institution name size',16,60,30)}<div><label>Institution name colour</label><input type="color" data-f="instColor" value="${esc(r.instColor)}" style="padding:2px;height:38px"></div>${F('exam','Exam name',1,'','Type the exam name, e.g. Monthly Examination')}${S('examSize','Exam name size',10,36,17)}${S('examSp','Exam name letter spacing',0,8,0)}${F('cls','Class')}${F('subject','Subject')}${F('sec','Section (optional)',0,0,'e.g. A, B')}${F('bat','Batch (optional)',0,0,'e.g. Morning')}${F('full','Full marks')}${F('date','Date (above the line, left)')}${F('dname','Director name (above the line, right)')}${F('head','Signature title (right)')}<div><label>Theme colour</label><input type="color" data-f="accent" value="${esc(r.accent||'#0f766e')}" style="padding:2px;height:38px"></div></div></div></div>
+<div id="lkb" class="hide">🔒 This result is locked. Nothing can be changed until you press Unlock.</div><div class="ed" data-pane="${PANE}"><div id="lcol"><div class="panel acc ${op('hdr')}" data-acc="hdr"><button type="button" class="acch"><span>📝 Header information</span><i></i></button><div class="accb"><div class="fg">${F('inst','Institution name (English)',1,'',__IN.i.en)}${F('instBn','Institution name (Bangla)',1,'',DEF.inst)}${S('instSize','Institution name size',16,60,30)}<div><label>Institution name colour</label><input type="color" data-f="instColor" value="${esc(r.instColor)}" style="padding:2px;height:38px"></div>${F('exam','Exam name',1,'','Type the exam name, e.g. Monthly Examination')}${S('examSize','Exam name size',10,36,17)}${S('examSp','Exam name letter spacing',0,8,0)}${F('cls','Class')}${F('subject','Subject')}${F('sec','Section (optional)',0,0,'e.g. A, B')}${F('bat','Batch (optional)',0,0,'e.g. Morning')}${F('full','Full marks')}${F('date','Date (above the line, left)')}${F('dname','Director name (above the line, right)')}${F('head','Signature title (right)')}<div><label>Theme colour</label><input type="color" data-f="accent" value="${esc(r.accent||'#0f766e')}" style="padding:2px;height:38px"></div></div></div></div>
 <div class="panel acc ${op('tbl')}" data-acc="tbl" style="margin-top:12px"><button type="button" class="acch"><span>📊 Result table</span><i></i></button><div class="accb">
 <div class="sacc ${sop('cols')}" data-sa="cols"><button type="button" class="sach"><span>☑️ Columns</span><i></i></button><div class="sab"><div class="chk"><label><input type="checkbox" id="au" ${r.auto?'checked':''}> Auto Position</label>${COLS.map(([k,l])=>`<label><input type="checkbox" data-c="${k}" ${r.cols[k]?'checked':''} ${(k==='total'&&r.orient!=='landscape'&&!r.cols[k])?'disabled':''}> ${l}</label>`).join('')}<label id="rsl" class="${r.cols.roll?'':'hide'}"><input type="checkbox" id="rs" ${r.rsh!==false?'checked':''} ${r.orient==='landscape'?'':'disabled'}> Show Roll on the sheet</label><label id="arl" class="${r.cols.rem?'':'hide'}"><input type="checkbox" id="ar" ${r.autoRem!==false?'checked':''}> Auto remarks</label><label><input type="checkbox" id="hfm" ${r.hfm!==false?'checked':''}> Show full marks in column headers, e.g. (100)</label><label><input type="checkbox" id="ordp" ${r.ordP!==false?'checked':''}> Position as 1st, 2nd, 3rd</label><label><input type="checkbox" id="ordpp" ${r.ordPP!==false?'checked':''}> Previous position as 1st, 2nd, 3rd</label></div><div id="orh" class="${r.orient==='landscape'?'hide':''}" style="color:var(--mut);font-size:12.5px;margin:-4px 0 12px">Total works in Landscape only. Roll can be typed in both; it is shown on the sheet only in Landscape when “Show Roll on the sheet” is on. MCQ, CQ and Practical work in both.</div></div></div>
 <div id="schbox" class="sacc ${sop('sch')} ${r.cols.sch?'':'hide'}" data-sa="sch"><button type="button" class="sach"><span>🎓 Scholarship rules</span><i></i></button><div class="sab"><div class="seg" id="schm" style="display:flex;margin:8px 0"><button type="button" data-sm2="p" class="${r.schM==='n'?'':'on'}" style="flex:1">Percentage Scholarship</button><button type="button" data-sm2="n" class="${r.schM==='n'?'on':''}" style="flex:1">Number Scholarship</button></div><div id="schd" style="color:var(--mut);font-size:12.5px;margin:4px 0 6px"></div><div id="schl"></div><div class="bar" style="margin:6px 0 8px"><button type="button" class="btn s" id="schA">+ Add level</button></div><div class="fg"><div><label>Otherwise show</label><input id="schE" value="${esc(r.schE??'Not applied')}"></div><label style="display:flex;gap:6px;align-items:center;color:var(--ink);margin:0;padding-top:20px"><input type="checkbox" id="schF" style="width:auto" ${r.schF!==false?'checked':''}> Failed students get no scholarship</label></div></div></div>
@@ -18766,8 +18815,8 @@ function msPro(r,d,x,o,q){
  if(r.sec)inf.push([T.sec,D(bn?(MSXB[String(r.sec).trim().toUpperCase()]||r.sec):msBack(MSXB,r.sec))]);
  if(r.bat)inf.push([T.bat,msTx(MSBB,r.bat,bn)]);
  const scH=o.gsx?`<table class="mx-sc"><tr><th>${T.grade}</th><th>${T.marks} %</th><th>${L('পয়েন্ট','Point')}</th></tr>${sc.map((z,i)=>`<tr class="${z[1]==='F'?'f':''}"><td>${esc(z[1])}</td><td>${D(z[0])}–${D(i?sc[i-1][0]-1:100)}</td><td>${esc(D(z[2]))}</td></tr>`).join('')}</table>`:'';
- const addr=String(o.ad!=null?o.ad:(bn?DEF.addr:'Sahebnagar Haji Market')).trim();
- const hdH=`<div class="mx-hd"><div class="mx-lg">${logo}</div><div class="mx-hc">${o.inst?`<h1>${esc(INM(r,bn)||(bn?DEF.inst:'Tawfik Private Centre'))}</h1>`:''}${addr?`<div class="ad">${esc(addr)}</div>`:''}<div class="tt">${esc([o.ttl?L('প্রগতিপত্র','Progress Report'):'',r.exam||''].filter(Boolean).join(' — '))}</div></div><div class="mx-ph">${o.ph?(ph?`<img src="${ph}" alt="">`:`<span>${L('ছবি','Photo')}</span>`):''}</div></div>`;
+ const addr=String(o.ad!=null?o.ad:(bn?DEF.addr:__IN.i.adEn)).trim();
+ const hdH=`<div class="mx-hd"><div class="mx-lg">${logo}</div><div class="mx-hc">${o.inst?`<h1>${esc(INM(r,bn)||(bn?DEF.inst:__IN.i.enT))}</h1>`:''}${addr?`<div class="ad">${esc(addr)}</div>`:''}<div class="tt">${esc([o.ttl?L('প্রগতিপত্র','Progress Report'):'',r.exam||''].filter(Boolean).join(' — '))}</div></div><div class="mx-ph">${o.ph?(ph?`<img src="${ph}" alt="">`:`<span>${L('ছবি','Photo')}</span>`):''}</div></div>`;
  const c0=mono?'':(o.col||'');
  return`<div class="msp msx x-${kind}${o.size==='a5'?' ms-a5':''}${o.ori==='l'?' ms-ls':''}" style="--rp:.95em;--k:${Math.round(o.zt*(o.ori==='l'?1:1.1))/100};--tz:${o.zr/100}${c0?`;--c:${c0};--t:${msMix(c0,.92)}`:''}">${wmH}<div class="mx-fr">${rib}${hdH}<div class="mx-top"><div class="mx-inf">${inf.map(([k,v,w])=>`<div class="${w?'w':''}"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>${scH}</div><div class="mx-body"><div class="mx-col">${tb}${smH}${remH}${bdH}${trH}</div><div class="mx-col">${cdH||atH?`<div class="mx-two${cdH&&atH?'':' one'}">${cdH}${atH}</div>`:''}${chH}${rdr}${notes}${glH}</div></div><div class="ms-sg">${sg}</div></div></div>`}
 /* ---- v291: কয়েক পরীক্ষা একসাথে ---- */
@@ -18799,9 +18848,9 @@ function msCombo(r,d,i,o){const T=MST[o.lang],bn=o.lang==='bn',L=(a,b)=>bn?a:b,D
  const h=msHistory(r,x,o,msExams(r)),pr=h.filter(z=>z.p!=null),info=window.smMsInfo?window.smMsInfo(Object.assign({},r,{date:h.length?h[h.length-1].date||r.date:r.date}),s.n,s.nb)||{}:{};
  const avg=pr.length?r1(pr.reduce((a,z)=>a+z.p,0)/pr.length):null,last=pr[pr.length-1],first=pr[0],best=pr.length?pr.reduce((a,z)=>z.p>a.p?z:a):null,worst=pr.length?pr.reduce((a,z)=>z.p<a.p?z:a):null;
  const chg=pr.length>1?r1(last.p-first.p):null,dl=v=>v==null?'—':v>0?`<i class="u">▲ ${D(v)}%</i>`:v<0?`<i class="w">▼ ${D(-v)}%</i>`:`<i>● ${L('সমান','same')}</i>`;
- const addr=String(o.ad!=null?o.ad:(bn?DEF.addr:'Sahebnagar Haji Market')).trim(),lz=Math.max(20,Math.min(250,+o.zl||100))/100,logo=o.logo&&HLOGO?`<img class="ms-logo" src="${HLOGO}" alt="" style="max-width:${5.6*lz}em;max-height:${5.6*lz}em">`:'',ph=o.ph?info.photo||'':'';
+ const addr=String(o.ad!=null?o.ad:(bn?DEF.addr:__IN.i.adEn)).trim(),lz=Math.max(20,Math.min(250,+o.zl||100))/100,logo=o.logo&&HLOGO?`<img class="ms-logo" src="${HLOGO}" alt="" style="max-width:${5.6*lz}em;max-height:${5.6*lz}em">`:'',ph=o.ph?info.photo||'':'';
  const subs=[...new Set(h.map(z=>z.sub).filter(Boolean))],one=o.cms||(subs.length===1&&h.every(z=>z.sub)?subs[0]:'');
- const hd=`<div class="mx-hd"><div class="mx-lg">${logo}</div><div class="mx-hc">${o.inst?`<h1>${esc(INM(r,bn)||(bn?DEF.inst:'Tawfik Private Centre'))}</h1>`:''}${addr?`<div class="ad">${esc(addr)}</div>`:''}<div class="tt">${L('সম্মিলিত অগ্রগতি রিপোর্ট','Combined Progress Report')}</div></div><div class="mx-ph">${o.ph?(ph?`<img src="${ph}" alt="">`:`<span>${L('ছবি','Photo')}</span>`):''}</div></div>`;
+ const hd=`<div class="mx-hd"><div class="mx-lg">${logo}</div><div class="mx-hc">${o.inst?`<h1>${esc(INM(r,bn)||(bn?DEF.inst:__IN.i.enT))}</h1>`:''}${addr?`<div class="ad">${esc(addr)}</div>`:''}<div class="tt">${L('সম্মিলিত অগ্রগতি রিপোর্ট','Combined Progress Report')}</div></div><div class="mx-ph">${o.ph?(ph?`<img src="${ph}" alt="">`:`<span>${L('ছবি','Photo')}</span>`):''}</div></div>`;
  const inf=msWho(r,s,info,o,T,bn);inf.push([T.sub,one?msSubTx(one,bn):L('সব বিষয়','All subjects')]);
  const ring=(()=>{const R0=42,C=2*Math.PI*R0,v=avg||0;return`<svg class="mc-ring" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg"><circle cx="55" cy="55" r="${R0}" fill="none" stroke="#e5eaef" stroke-width="11"/><circle cx="55" cy="55" r="${R0}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 55 55)"/><text x="55" y="57" font-size="23" font-weight="700" text-anchor="middle" fill="#14213d">${avg==null?'—':D(avg)+'%'}</text><text x="55" y="73" font-size="11" text-anchor="middle" fill="#64748b">${L('গড় নম্বর','Average')}</text></svg>`})();
  const kp=(k,v,sm)=>`<div><small>${k}</small><b>${v}</b><em>${sm||'&nbsp;'}</em></div>`;
@@ -18864,7 +18913,7 @@ function msBits(r,d,i,o,q){
   if(ap!=null&&ap>=90)bd.push('✓ '+L(D(ap)+'% উপস্থিতি',ap+'% attendance'))}
  const C=MSCN[o.lang],cd=o.cd&&Array.isArray(s.cd)?C.k.map((k,j)=>s.cd[j]!=null&&s.cd[j]!==''&&C.r[s.cd[j]]?[k,C.r[s.cd[j]]]:null).filter(Boolean):[];
  const rm=o.rem&&x.rem?(bn?(MSRB[x.rem]||x.rem):msBack(MSRB,x.rem)):'',sch=o.sch&&r.cols.sch&&!ab&&x.sch?(bn?(MSSB[x.sch]||x.sch):msBack(MSSB,x.sch)):'';
- const inst=o.inst?esc(INM(r,bn)||(bn?DEF.inst:'Tawfik Private Centre')):'',addr=esc(String(o.ad!=null?o.ad:(bn?DEF.addr:'Sahebnagar Haji Market')).trim());
+ const inst=o.inst?esc(INM(r,bn)||(bn?DEF.inst:__IN.i.enT)):'',addr=esc(String(o.ad!=null?o.ad:(bn?DEF.addr:__IN.i.adEn)).trim());
  const ph=o.ph?info.photo||'':'';
  return{x,s,F,ab,pn,N,L,ORD,info,who,name,rows,isSubj,comps,pct,res,posT,sum,att,ap,bd,cd,rm,sch,inst,addr,ph,exam:esc(r.exam||''),subject:r.subject?esc(msSubTx(r.subject,bn)):''}}
 function msAlt(r,d,i,o,q){
@@ -19250,7 +19299,7 @@ function render(k){({I:rI,S:rS,A:rA,F:rF,D:rD,W:rW,Q:rQ,N:rN,H:rH,Y:rY,G:rG})[k]
 const chips=(list,cur,attr,all)=>'<div class="sm-chs">'+(all?`<button class="sm-ch${cur==='*'?' on':''}" ${attr}="*">সব</button>`:'')+list.map(([c,n])=>`<button class="sm-ch${cur===c?' on':''}" ${attr}="${E(c)}">${E(bn(c))}${n!=null?` <b>${bn(n)}</b>`:''}</button>`).join('')+'</div>';
 
 /* ---------- গোল স্টার (সাপ্তাহিক লক্ষ্য) ---------- */
-const GSN=[['গণিত','১০টি সমস্যা তৈরি ও সমাধান'],['ইংরেজি-১','১০টি নতুন ভোকাবুলারি — বানান ও অর্থসহ মুখস্থ'],['ইংরেজি-২','৩টি শব্দ থেকে ২টি করে বাক্য + বাংলা অর্থ']],GSF=10,GSEN='TAWFIK PRIVATE CENTRE',GSME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const GSN=[['গণিত','১০টি সমস্যা তৈরি ও সমাধান'],['ইংরেজি-১','১০টি নতুন ভোকাবুলারি — বানান ও অর্থসহ মুখস্থ'],['ইংরেজি-২','৩টি শব্দ থেকে ২টি করে বাক্য + বাংলা অর্থ']],GSF=10,GSEN=__IN.i.en,GSME=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const gsD=()=>{if(!SM.gs||typeof SM.gs!=='object'||Array.isArray(SM.gs))SM.gs={};if(!SM.gs.w||typeof SM.gs.w!=='object'||Array.isArray(SM.gs.w))SM.gs.w={};return SM.gs};
 const gsWs=d=>addD(d,-((pIso(d).getDay()+1)%7));
 const gsCur=()=>gsWs(todayS());
@@ -20016,18 +20065,20 @@ function rsFail(r){
  const NM=x=>shN(r,x.s.n),BNL=UI.lang==='bn',D=v=>BNL?bn(v):String(v),T=enT,meta=rsMeta(r).map(z=>T(z[0])+': '+D(z[1])).join(' · ');
  const multi=!r.subject||/^(all|সব)/i.test(String(r.subject).trim())||f.subs.filter(z=>/^s_/.test(z.k)).length>1,mx=Math.max(0,...f.stu.map(z=>z.short||0)),subTxt=(r.subject&&!/^(all|সব)$/i.test(String(r.subject).trim()))?String(r.subject).trim()+' ('+T('মোট নম্বরে')+')':T('মোট নম্বরে কম');const pr=f.pres?Math.round(f.fail/f.pres*1000)/10:0,hasPass=f.subs.some(z=>z.pass!=null);
  const sbj=f.subs.filter(z=>z.pass!=null||z.fails.length);
- const html=`<div class="rfp"><div class="rfh"><b>${E(inst())}</b><div>${T('অকৃতকার্যদের তালিকা')} — ${E(r.exam||'')}</div><small>${E(meta)}</small></div>
+ const hasRl=f.stu.some(z=>z.x.s.rl);
+ const html=`<div class="rfp"><div class="rfh"><b>${E(inst())}</b><div>${T('অকৃতকার্যদের তালিকা')}${r.exam?' — '+E(r.exam):''}</div><small>${E(meta)}</small></div>
  <div class="rfs"><span>${T('উপস্থিত')}: <b>${D(f.pres)}</b></span><span>${T('অকৃতকার্য')}: <b>${D(f.fail)}</b> (${D(pr)}%)</span>${f.pmk>0?`<span>${T('পাস নম্বর')}: <b>${D(f.pmk)}</b>/${D(f.F)}</span>`:''}</div>
  ${f.fail?'':`<p style="text-align:center;margin:18px 0">${BNL?'🎉 কেউ অকৃতকার্য নেই':'🎉 No one failed'}</p>`}
  ${sbj.length&&f.fail?`<h4>${T('বিষয়ওয়ারি')}</h4><table><thead><tr><th>${T('বিষয়')}</th><th>${T('পূর্ণমান')}</th><th>${T('পাস নম্বর')}</th><th>${T('অকৃতকার্য')}</th><th>${T('নাম')} (${T('প্রাপ্ত')} · ${T('ঘাটতি')})</th></tr></thead><tbody>${sbj.map(z=>`<tr><td>${E(z.l)}</td><td>${z.full!=null?D(z.full):'—'}</td><td>${z.pass!=null?D(z.pass):'—'}</td><td><b>${D(z.fails.length)}</b></td><td class="l">${z.fails.length?z.fails.map(q=>'<span class="nw">'+E(NM(q.x))+' ('+D(q.v)+' · −'+D(q.short)+')</span>').join('; '):'—'}</td></tr>`).join('')}</tbody></table>`:''}
- ${f.fail?`<h4>${T('ছাত্রভিত্তিক')}</h4><table><thead><tr><th>${T('ক্রম')}</th><th>${T('নাম')}</th><th>${T('রোল')}</th><th>${T('মোট')}</th><th>${T('ঘাটতি')}</th>${multi?`<th>${T('অকৃতকার্য বিষয়')}</th>`:''}</tr></thead><tbody>${f.stu.map((z,i)=>`<tr${mx&&z.short===mx?' class="hi"':''}><td>${D(i+1)}</td><td class="l nw">${E(NM(z.x))}</td><td class="rl">${z.x.s.rl?E(D(z.x.s.rl)):'—'}</td><td>${z.m!=null?D(rs2(z.m))+'<small>/'+D(f.F)+'</small>':'—'}</td><td class="sh">${z.short?(z.short===mx?'<b>▼ −'+D(z.short)+'</b>':'−'+D(z.short)):'—'}</td>${multi?`<td class="l">${z.fc.length?z.fc.map(c=>'<span class="nw">'+E(c.l)+' '+D(c.v)+'/'+D(c.pass)+'</span>').join(', '):'<span class="nw">'+E(subTxt)+'</span>'}</td>`:''}</tr>`).join('')}</tbody></table>`:''}
+ ${f.fail?`<h4>${T('ছাত্রভিত্তিক')}</h4><table><thead><tr><th>${T('ক্রম')}</th><th>${T('নাম')}</th>${hasRl?`<th>${T('রোল')}</th>`:''}<th>${T('মোট')}</th><th>${T('ঘাটতি')}</th>${multi?`<th>${T('অকৃতকার্য বিষয়')}</th>`:''}</tr></thead><tbody>${f.stu.map((z,i)=>`<tr${mx&&z.short===mx?' class="hi"':''}><td>${D(i+1)}</td><td class="l">${E(NM(z.x))}</td>${hasRl?`<td class="rl">${z.x.s.rl?E(D(z.x.s.rl)):'—'}</td>`:''}<td>${z.m!=null?D(rs2(z.m))+'<small>/'+D(f.F)+'</small>':'—'}</td><td class="sh">${z.short?(z.short===mx?'<b>▼ −'+D(z.short)+'</b>':'−'+D(z.short)):'—'}</td>${multi?`<td class="l">${z.fc.length?z.fc.map(c=>'<span class="nw">'+E(c.l)+' '+D(c.v)+'/'+D(c.pass)+'</span>').join(', '):'<span class="nw">'+E(subTxt)+'</span>'}</td>`:''}</tr>`).join('')}</tbody></table>`:''}
  <div class="rff">${E(inst())} · ${E(dLabel(todayS()))}</div></div>`;
- const txt=()=>{let t=`*${inst()}* — ${r.exam||''} (${meta})\n${T('অকৃতকার্য')}: ${D(f.fail)}/${D(f.pres)}\n`;sbj.filter(z=>z.fails.length).forEach(z=>{t+=`\n${z.l} (${T('পাস নম্বর')} ${z.pass!=null?D(z.pass):'—'}) — ${D(z.fails.length)}:\n`+z.fails.map(q=>'• '+NM(q.x)+' '+D(q.v)+' (−'+D(q.short)+')').join('\n')});if(!sbj.some(z=>z.fails.length)&&f.fail)t+='\n'+f.stu.map(z=>'• '+NM(z.x)+' '+(z.m!=null?D(rs2(z.m)):'')+(z.short?' (−'+D(z.short)+')':'')).join('\n');return BNL?t:enS(t)};
- const CSS='.rfp{background:#fff;color:#000;padding:18px 20px;font-size:13px;line-height:1.5;border-radius:10px}.rfp *{box-sizing:border-box}.rfh{text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px}.rfh b{font-size:17px;display:block}.rfs{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:6px 0 10px}.rfp h4{margin:12px 0 4px;font-size:14px;border-bottom:1px solid #000}.rfp table{border-collapse:collapse;width:100%;margin:4px 0;font-size:12.5px}.rfp th,.rfp td{border:1px solid #000;padding:3px 6px;text-align:center;vertical-align:top}.rfp th{background:#eee}.rfp td.l{text-align:left}.rfp .nw{white-space:nowrap}.rfp tr{page-break-inside:avoid}.rfp thead{display:table-header-group}.rfp tr.hi td{background:#ececec}.rfp td small{font-size:10.5px;color:#333}.rfp td.rl{white-space:nowrap;font-size:11.5px;letter-spacing:-.2px}.rfp td.sh{white-space:nowrap}.rff{margin-top:10px;text-align:right;font-size:11px;color:#333}';
- sheet(`<h3>📉 ফেল করাদের তালিকা</h3><p class="sub">কোন বিষয়ে কে ফেল করেছে, কত নম্বর কম — অভিভাবক মিটিংয়ে দেখানোর জন্য সাদা-কালো এক পাতা।</p><style>${CSS}</style><div id="rf_p">${html}</div><div class="sm-two" style="margin-top:8px"><button class="btn" id="rf_pr" type="button">🖨 প্রিন্ট / PDF</button><button class="btn" id="rf_im" type="button">🖼 ছবি (PNG)</button></div><button class="btn" id="rf_cp" type="button" style="width:100%;margin-top:6px">📋 কপি (WhatsApp লেখা)</button><button class="btn" id="rf_x" type="button" style="width:100%;margin-top:6px">বন্ধ করো</button>${hasPass?'':'<p class="sub" style="margin-top:8px">ℹ️ বিষয়ভিত্তিক পাস নম্বর দেওয়া নেই, তাই শুধু মোট নম্বরে ফেল ধরা হয়েছে।</p>'}`,box=>{
+ const txt=()=>{let t=`*${inst()}*${r.exam?' — '+r.exam:''} (${meta})\n${T('অকৃতকার্য')}: ${D(f.fail)}/${D(f.pres)}\n`;sbj.filter(z=>z.fails.length).forEach(z=>{t+=`\n${z.l} (${T('পাস নম্বর')} ${z.pass!=null?D(z.pass):'—'}) — ${D(z.fails.length)}:\n`+z.fails.map(q=>'• '+NM(q.x)+' '+D(q.v)+' (−'+D(q.short)+')').join('\n')});if(!sbj.some(z=>z.fails.length)&&f.fail)t+='\n'+f.stu.map(z=>'• '+NM(z.x)+' '+(z.m!=null?D(rs2(z.m)):'')+(z.short?' (−'+D(z.short)+')':'')).join('\n');return BNL?t:enS(t)};
+ const CSS='.rfp{background:#fff;color:#000;padding:18px 20px;font-size:13px;line-height:1.5;border-radius:10px}.rfp *{box-sizing:border-box}.rfh{text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px}.rfh b{font-size:17px;display:block}.rfs{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:6px 0 10px}.rfp h4{margin:12px 0 4px;font-size:14px;border-bottom:1px solid #000}.rfp table{border-collapse:collapse;width:100%;margin:4px 0;font-size:12.5px}.rfp th,.rfp td{border:1px solid #000;padding:3px 6px;text-align:center;vertical-align:top}.rfp th{background:#eee}.rfp td.l{text-align:left}.rfp .nw{white-space:nowrap}.rfp tr{page-break-inside:avoid}.rfp thead{display:table-header-group}.rfp tr.hi td{background:#ececec}.rfp td small{font-size:10.5px;color:#333}.rfp td.rl{white-space:nowrap;font-size:11.5px;letter-spacing:-.2px}.rfp td.sh{white-space:nowrap}.rff{margin-top:10px;text-align:right;font-size:11px;color:#333}#rf_p{overflow-x:auto;max-width:100%}#rf_p .rfp{padding:14px 8px}#rf_p table{font-size:11.5px}#rf_p th,#rf_p td{padding:3px}#rf_p td.sh b{font-size:11px}@media(max-width:699px){#rf_p td small{display:none}}@media(min-width:700px){#rf_p table{font-size:12.5px}#rf_p th,#rf_p td{padding:3px 6px}}';
+ sheet(`<h3>📉 ফেল করাদের তালিকা</h3><p class="sub">কোন বিষয়ে কে ফেল করেছে, কত নম্বর কম — অভিভাবক মিটিংয়ে দেখানোর জন্য সাদা-কালো এক পাতা।</p><style>${CSS}</style><div id="rf_p">${html}</div><div class="sm-two" style="margin-top:8px"><button class="btn" id="rf_pr" type="button">🖨 প্রিন্ট / PDF</button><button class="btn" id="rf_im" type="button">🖼 ছবি (PNG)</button></div><button class="btn p" id="rf_wa" type="button" style="width:100%;margin-top:6px">📲 WhatsApp-এ পাঠাও</button><button class="btn" id="rf_cp" type="button" style="width:100%;margin-top:6px">📋 লেখা কপি</button><button class="btn" id="rf_x" type="button" style="width:100%;margin-top:6px">বন্ধ করো</button>${hasPass?'':'<p class="sub" style="margin-top:8px">ℹ️ বিষয়ভিত্তিক পাস নম্বর দেওয়া নেই, তাই শুধু মোট নম্বরে ফেল ধরা হয়েছে।</p>'}`,box=>{
   box.querySelector('#rf_x').onclick=closeSheet;
   box.querySelector('#rf_pr').onclick=()=>{const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-10000px;top:0;width:900px;height:900px;border:0';document.body.appendChild(fr);const dd=fr.contentDocument;dd.open();dd.write(`<!doctype html><html><head><meta charset="utf-8"><link href="${(document.querySelector('link[href*="fonts.googleapis"]')||{}).href||''}" rel="stylesheet"><style>@page{size:A4;margin:12mm}body{margin:0;font-family:'Noto Sans Bengali',sans-serif}${CSS}</style></head><body>${html}</body></html>`);dd.close();toast('প্রিন্টের জন্য তৈরি হচ্ছে…');setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast('প্রিন্ট করা যায়নি')}setTimeout(()=>fr.remove(),60000)},1300)};
-  box.querySelector('#rf_im').onclick=()=>rsSharePages([box.querySelector('#rf_p')],'','failed-list-'+(r.exam||'result'));
+  box.querySelector('#rf_im').onclick=async()=>{const h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;top:0;width:720px;background:#fff';h.innerHTML=html;document.body.appendChild(h);try{await rsSharePages([h.firstElementChild],'','failed-list-'+(r.exam||'result'))}finally{h.remove()}};
+  box.querySelector('#rf_wa').onclick=()=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(txt());a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
   box.querySelector('#rf_cp').onclick=()=>{const t=txt();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('কপি হয়েছে ✓'),()=>toast('কপি করা যায়নি'))}})}
 window.rsFail=rsFail;
 
@@ -20543,7 +20594,7 @@ function rcSet(s,m,p0,bk,st){const x=RCI.get(),c=SM.cfg,im=(k,l,mx)=>`<div class
  sheet(`<h3>⚙️ রশিদ সেটিংস</h3><p class="sub">একবার ঠিক করলে সব রশিদে বসবে। ছবি শুধু এই ফোনেই থাকে।</p>
  <div class="sm-f"><label>রশিদ নম্বরের আগে লেখা (উপসর্গ)</label><input id="rs_px" value="${E(c.rpx==null?'TPC-':c.rpx)}" maxlength="8" autocomplete="off" style="direction:ltr" placeholder="যেমন: TPC-"><p class="sub" style="margin:4px 2px 0;font-size:12px">নম্বর হবে যেমন: <b id="rs_ex"></b></p></div>
  ${im('logo','🏫 সেন্টারের লোগো',300)}${x.logo?`<div class="sm-f"><label>লোগোর আকার (ছোট ↔ বড়): <b id="rs_lz">${bn(Math.max(30,Math.min(140,+c.rcls||56)))}</b></label><input type="range" id="rs_ls" min="30" max="140" step="2" value="${Math.max(30,Math.min(140,+c.rcls||56))}" style="width:100%"></div>`:''}${im('sig','✍️ স্বাক্ষর / সিল',300)}
- <div class="sm-lb" style="margin-top:2px">🔤 ফন্ট <span style="font-weight:400">— বাংলা ও ইংরেজি দুটোতেই চলে</span></div><div class="rc-fr" id="rs_fn">${rcFnList().map(f=>`<button type="button" class="rc-fb${(c.rcf||'auto')===f.id?' on':''}" data-f="${f.id}" style="font-family:${f.css==='inherit'?'inherit':f.css}">${E(f.id==='auto'?'ডিজাইনের নিজস্ব':f.n)}</button>`).join('')}</div><div class="rc-fs" id="rs_fs" style="${rcFnt()?'font-family:'+rcFnt():''}">নমুনা: তৌফিক প্রাইভেট সেন্টার — রহিম উদ্দিন ১২৩৪৫ · ৳৬৫০ · Receipt No. TPC-0001</div>
+ <div class="sm-lb" style="margin-top:2px">🔤 ফন্ট <span style="font-weight:400">— বাংলা ও ইংরেজি দুটোতেই চলে</span></div><div class="rc-fr" id="rs_fn">${rcFnList().map(f=>`<button type="button" class="rc-fb${(c.rcf||'auto')===f.id?' on':''}" data-f="${f.id}" style="font-family:${f.css==='inherit'?'inherit':f.css}">${E(f.id==='auto'?'ডিজাইনের নিজস্ব':f.n)}</button>`).join('')}</div><div class="rc-fs" id="rs_fs" style="${rcFnt()?'font-family:'+rcFnt():''}">নমুনা: ${E(__IN.i.bn)} — রহিম উদ্দিন ১২৩৪৫ · ৳৬৫০ · Receipt No. TPC-0001</div>
  <div class="sm-card" style="padding:8px 12px">${tg('rcl','লোগো দেখাও')}${tg('rcg','স্বাক্ষর / সিল দেখাও')}${tg('rcs','"পরিশোধিত" স্ট্যাম্প দেখাও')}</div>
  <div class="sm-btns"><button class="btn p" id="rs_ok">✓ হয়েছে</button></div>`,box=>{
   const q=a=>box.querySelector(a),ex=()=>q('#rs_ex').textContent=(q('#rs_px').value)+bn('0001');ex();
@@ -21379,11 +21430,37 @@ function dHwSend(e){
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#home .hc, #home .sm-tile, #home .hh [data-sm]');if(t){homeY=window.pageYOffset||document.documentElement.scrollTop||0;window.__homeRestore=true}},true);
  new MutationObserver(()=>{const h=$('#home');if(h&&!h.classList.contains('hide')&&window.__homeRestore){window.__homeRestore=false;const y=homeY;[0,50,150,400].forEach(ms=>setTimeout(()=>window.scrollTo(0,y),ms))}}).observe($('#home'),{attributes:true,attributeFilter:['class']});
 })();
+/* ---------- 🏫 প্রতিষ্ঠান বাছাই ---------- */
+function inDraw(){const h=$('#insw');if(!h)return;const L=__IN.list().filter(x=>!x.hide||x.id===__IN.cur);
+ h.innerHTML='<div class="in-row">'+L.map(x=>`<button type="button" class="in-b${x.id===__IN.cur?' on':''}" data-in="${x.id}"><i>${x.ic}</i><span>${E(x.bn)}</span>${x.id===__IN.cur?'<u>✓</u>':''}</button>`).join('')+'<button type="button" class="in-b add" id="in_add"><i>➕</i><span>নতুন প্রতিষ্ঠান</span></button></div>'
+ +(__IN.cur?`<div class="in-now">তুমি এখন <b>${E(__IN.i.bn)}</b>-এ আছো — যা সেভ করবে শুধু এখানেই থাকবে <button type="button" id="in_ed">✏️ নাম-ঠিকানা</button></div>`:'');
+ h.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{if(b.dataset.in===__IN.cur)return;smFlush();__IN.go(b.dataset.in)});
+ h.querySelector('#in_add').onclick=()=>inForm();const ed=h.querySelector('#in_ed');if(ed)ed.onclick=()=>inForm(__IN.cur)}
+function inSaveList(a){LS.setItem('trsm_insts',JSON.stringify(a))}
+function inForm(id){const a=__IN.saved(),o=id?(a.find(x=>x.id===id)||__IN.find(id)):{},sch=id==='smma',hid=id?[]:a.filter(x=>x.hide&&x.id!=='smma');
+ const f=(k,l,ph,ro)=>`<div class="sm-f"><label>${l}</label><input id="in_${k}" value="${E(o[k]||'')}" placeholder="${ph}"${ro?' readonly style="opacity:.6"':''} autocomplete="off"></div>`;
+ sheet(`<h3>${id?'✏️ প্রতিষ্ঠানের নাম-ঠিকানা':'➕ নতুন প্রতিষ্ঠান'}</h3><p class="sub">${id?'নতুন করে বানানো পাতায় এই নাম-ঠিকানা আসবে। আগে সেভ করা রেজাল্ট বা নোটিশের ভেতরে লেখা নাম নিজে থেকে বদলায় না।':'এর ছাত্র, হাজিরা, ফি, রেজাল্ট, নোটিশ — সব আলাদা থাকবে, প্রথমবার খালি।'}</p>`
+ +f('bn','প্রতিষ্ঠানের নাম (বাংলা)','যেমন: আদর্শ কোচিং সেন্টার',sch)+f('en','নাম (English)','e.g. ADARSHA COACHING CENTRE',sch)+f('ad','ঠিকানা (বাংলা)','গ্রাম, উপজেলা, জেলা')+f('adEn','Address (English)','Village, Upazila, District')
+ +`<div class="sm-btns" style="margin-top:10px"><button class="btn p" id="in_ok">${id?'সেভ করো':'তৈরি করো'}</button></div>`
+ +(id&&!sch?'<div class="sm-btns" style="margin-top:8px"><button class="btn" id="in_hide">🙈 তালিকা থেকে লুকাও (তথ্য মুছবে না)</button></div>':'')
+ +hid.map(x=>`<div class="sm-btns" style="margin-top:8px"><button class="btn" data-show="${x.id}">👁 ফিরিয়ে আনো: ${E(x.bn)}</button></div>`).join(''),box=>{
+  const v=k=>box.querySelector('#in_'+k).value.trim();
+  box.querySelector('#in_ok').onclick=()=>{const bnm=v('bn');if(!bnm)return toast('প্রতিষ্ঠানের নাম দাও');
+   if(__IN.list().some(x=>x.id!==(id||null)&&x.bn.trim()===bnm))return toast('এই নামে প্রতিষ্ঠান আগে থেকেই আছে');
+   const nid=id||'c'+Date.now().toString(36),it={id:nid,bn:bnm,en:v('en'),ad:v('ad'),adEn:v('adEn')},n=a.findIndex(x=>x.id===nid);if(n<0)a.push(it);else a[n]=Object.assign(a[n],it);
+   inSaveList(a);closeSheet();smFlush();__IN.go(nid)};
+  const hb=box.querySelector('#in_hide');if(hb)hb.onclick=()=>{const x=a.find(y=>y.id===id);if(x)x.hide=true;inSaveList(a);closeSheet();__IN.go('')};
+  box.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const x=a.find(y=>y.id===b.dataset.show);if(x)x.hide=false;inSaveList(a);closeSheet();__IN.go(x.id)})})}
+inDraw();
+try{if(sessionStorage.getItem('tsm_insw')){sessionStorage.removeItem('tsm_insw');setTimeout(()=>toast(__IN.i.ic+' '+__IN.i.bn+' খোলা হয়েছে'),500)}}catch(e){}
+
 /* ---------- ব্যাকআপ ---------- */
-const bkKeys=()=>Object.keys(LS).filter(k=>k.startsWith('trsm_')&&k!=='trsm_sess'&&k!=='trsm_lastbk'&&k!=='trsm_prerestore');
+const bkSkip=k=>!k.startsWith('trsm_')||/^trsm_(@[a-z0-9]+@)?(sess|lastbk|prerestore)$/.test(k);
+const bkKeys=()=>__IN.keys().filter(k=>!bkSkip(k));   /* চলতি প্রতিষ্ঠান */
+const bkAll=()=>Object.keys(LS).filter(k=>!bkSkip(k)); /* সব প্রতিষ্ঠান (আসল কী) */
 const bkMark=()=>{try{LS.setItem('trsm_lastbk',new Date().toISOString())}catch(e){}};
 async function doBackup(){
- smFlush();const data={};bkKeys().forEach(k=>data[k]=LS.getItem(k));
+ smFlush();const data={};bkAll().forEach(k=>data[k]=__IN.rget(k));
  const bl=new Blob([JSON.stringify({app:'shikkhok-sathi',v:1,date:new Date().toISOString(),data})],{type:'application/json'}),name='shikkhok-sathi-backup-'+todayS()+'.json';
  try{const f=new File([bl],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});bkMark();toast('ব্যাকআপ প্রস্তুত ✓');closeSheet();return smHome()}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();bkMark();toast('ব্যাকআপ ফাইল সেভ হয়েছে ✓');closeSheet();smHome()}
@@ -21412,7 +21489,7 @@ const bkGroups=[
  ['qp','📝 প্রশ্নপত্র',k=>/^trsm_q/.test(k),null,'টি']];
 const bkInG=(k,g)=>g[2](k);
 const bkRestKey=k=>k!=='trsm_sm'&&!bkGroups.some(g=>g[2](k));
-function bkSnap(){try{smFlush();const d={};bkKeys().forEach(k=>d[k]=LS.getItem(k));LS.setItem('trsm_prerestore',JSON.stringify({date:new Date().toISOString(),data:d}));return true}catch(e){try{LS.removeItem('trsm_prerestore')}catch(x){}return false}}
+function bkSnap(){try{smFlush();const d={};bkAll().forEach(k=>d[k]=__IN.rget(k));LS.setItem('trsm_prerestore',JSON.stringify({date:new Date().toISOString(),all:1,data:d}));return true}catch(e){try{LS.removeItem('trsm_prerestore')}catch(x){}return false}}
 function bkApply(p,sel,mode){
  const okSnap=bkSnap();window.__RST=1;
  try{
@@ -21423,21 +21500,29 @@ function bkApply(p,sel,mode){
   if(touched)LS.setItem(SMK,JSON.stringify(sm));
   const gs=bkGroups.concat([['ot','',bkRestKey]]);
   gs.forEach(g=>{if(!sel.has(g[0]))return;const f=g[2];
-   if(mode==='r')bkKeys().forEach(k=>{if(f(k)&&!(k in p.data))LS.removeItem(k)});
+   if(mode==='r')bkKeys().forEach(k=>{if(f(k)&&k!=='trsm_insts'&&!(k in p.data))LS.removeItem(k)});
    Object.keys(p.data).forEach(k=>{if(!k.startsWith('trsm_')||k==='trsm_sess'||k==='trsm_sm'||k==='trsm_prerestore'||!f(k)||typeof p.data[k]!=='string')return;
     if(mode==='m'){const cur=LS.getItem(k);if(cur!=null){const a=bkJ(cur),b=bkJ(p.data[k]);if(a!=null&&b!=null&&typeof a==='object'&&typeof b==='object'){LS.setItem(k,JSON.stringify(bkMg(a,b)));return}}}
     LS.setItem(k,p.data[k])})});
+  let names=false;Object.keys(p.other||{}).forEach(id=>{if(!sel.has('in:'+id))return;names=true;const d=p.other[id];
+   if(mode==='r')bkAll().forEach(k=>{const x=__IN.split(k);if(x.id===id&&!(k in d))__IN.rrem(k)});
+   Object.keys(d).forEach(k=>{if(mode==='m'){const cur=__IN.rget(k);if(cur!=null){const a=bkJ(cur),b=bkJ(d[k]);if(a!=null&&b!=null&&typeof a==='object'&&typeof b==='object'){__IN.rset(k,JSON.stringify(bkMg(a,b)));return}}}
+    __IN.rset(k,d[k])})});
+  if(names&&p.insts){const a=bkJ(__IN.rget('trsm_insts'))||[],b=bkJ(p.insts)||[];LS.setItem('trsm_insts',JSON.stringify(bkMg(a,b)))}
   toast('রিস্টোর সম্পন্ন ✓'+(okSnap?'':' (আগের অবস্থা রাখা যায়নি)'));setTimeout(()=>location.reload(),700)
  }catch(e){window.__RST=0;toast('রিস্টোর করা যায়নি — জায়গা কম')}}
 function doRestore(file){
  const r=new FileReader();r.onload=()=>{let p;try{p=JSON.parse(r.result)}catch(e){return toast('ফাইলটি সঠিক ব্যাকআপ নয়')}
   if(!p||p.app!=='shikkhok-sathi'||!p.data||typeof p.data!=='object')return toast('ফাইলটি সঠিক ব্যাকআপ নয়');
+  /* ফাইলের তথ্য: চলতি প্রতিষ্ঠানের আলাদা, অন্যগুলোর আলাদা */
+  {const mine={},other={};Object.keys(p.data).forEach(k=>{if(typeof p.data[k]!=='string'||bkSkip(k))return;const x=__IN.split(k);if(x.id===null||x.id===__IN.cur)mine[x.k]=p.data[k];else(other[x.id]=other[x.id]||{})[k]=p.data[k]});p={app:p.app,date:p.date,data:mine,other,insts:p.data.trsm_insts}}
   const dt=p.date?dLabel(iso(new Date(p.date))):'',bsm=bkJ(p.data.trsm_sm)||{},rows=[];
   bkCats.forEach(c=>{const n=c[3](bsm);if(n>0)rows.push([c[0],c[1],bn(n)+' '+c[4],bn(c[3](SM))+' '+c[4]])});
   if(Object.keys(bsm.cfg||{}).length)rows.push(['cfg','⚙️ শিক্ষার্থী/ফি/হাজিরার সেটিং (ছুটির দিন, ক্লাসের ফি ইত্যাদি)',bn(Object.keys(bsm.cfg).length)+' টি','']);
   const loc={};bkKeys().forEach(k=>loc[k]=LS.getItem(k));
   bkGroups.forEach(g=>{const ks=Object.keys(p.data).filter(k=>k.startsWith('trsm_')&&g[2](k));if(!ks.length)return;const n=g[3]?g[3](p.data):ks.length,l=g[3]?g[3](loc):bkKeys().filter(g[2]).length;if(n>0||!g[3])rows.push([g[0],g[1],bn(n)+' '+g[4],bn(l)+' '+g[4]])});
   const ot=Object.keys(p.data).filter(k=>k.startsWith('trsm_')&&k!=='trsm_sess'&&k!=='trsm_prerestore'&&bkRestKey(k));if(ot.length)rows.push(['ot','🎨 অন্যান্য সেটিং (লোগো, টেমপ্লেট, ছবি ইত্যাদি)',bn(ot.length)+' টি','']);
+  Object.keys(p.other).forEach(id=>{const i=__IN.find(id)||(bkJ(p.insts)||[]).find(x=>x&&x.id===id)||{bn:'অন্য প্রতিষ্ঠান'};rows.push(['in:'+id,(i.ic||'🏢')+' '+E(i.bn)+' — সব তথ্য',bn(Object.keys(p.other[id]).length)+' ধরনের','']) });
   if(!rows.length)return toast('এই ব্যাকআপে কোনো ডেটা পাওয়া যায়নি');
   sheet(`<h3>রিস্টোর — কী কী আনবে?</h3><p class="sub">ব্যাকআপ${dt?' ('+E(dt)+')':''} — যেগুলো টিক দেবে শুধু সেগুলো আসবে, বাকিগুলো যেমন আছে তেমনই থাকবে।</p>
   <div style="display:flex;gap:14px;margin-bottom:8px"><a href="#" id="rs_all" style="font-size:13px">সব বাছো</a><a href="#" id="rs_no" style="font-size:13px">কিছুই না</a></div>
@@ -21450,13 +21535,13 @@ function doRestore(file){
    box.querySelector('#rs_r').onclick=()=>{const s=sel();if(!s.size)return toast('অন্তত একটি বিভাগ বাছো');closeSheet();confirmBox(`বাছা <b>${bn(s.size)}টি</b> বিভাগের ফোনের বর্তমান ডেটা <b>মুছে</b> ব্যাকআপের ডেটা বসবে। নিশ্চিত?`,()=>bkApply(p,s,'r'),'মুছে বদলাও')}})};
  r.readAsText(file)}
 function bkUndo(){let p=bkJ(LS.getItem('trsm_prerestore'));if(!p||!p.data)return toast('ফেরানোর মতো কিছু নেই');
- confirmBox('শেষ রিস্টোরের আগের অবস্থা (ফোনের তখনকার ডেটা) ফিরিয়ে আনবে? এখনকার ডেটা বদলে যাবে।',()=>{window.__RST=1;try{bkKeys().forEach(k=>{if(!(k in p.data))LS.removeItem(k)});Object.keys(p.data).forEach(k=>{if(typeof p.data[k]==='string')LS.setItem(k,p.data[k])});LS.removeItem('trsm_prerestore');toast('আগের অবস্থা ফিরেছে ✓');setTimeout(()=>location.reload(),700)}catch(e){window.__RST=0;toast('ফেরানো যায়নি')}},'ফিরিয়ে আনো')}
+ confirmBox('শেষ রিস্টোরের আগের অবস্থা (ফোনের তখনকার ডেটা) ফিরিয়ে আনবে? এখনকার ডেটা বদলে যাবে।',()=>{window.__RST=1;try{bkAll().forEach(k=>{if(k!=='trsm_insts'&&!(k in p.data)&&(p.all||k.charAt(5)!=='@'))__IN.rrem(k)});Object.keys(p.data).forEach(k=>{if(typeof p.data[k]==='string')__IN.rset(k,p.data[k])});LS.removeItem('trsm_prerestore');toast('আগের অবস্থা ফিরেছে ✓');setTimeout(()=>location.reload(),700)}catch(e){window.__RST=0;toast('ফেরানো যায়নি')}},'ফিরিয়ে আনো')}
 function bkInfo(){const last=LS.getItem('trsm_lastbk'),dys=last?Math.floor((Date.now()-new Date(last).getTime())/864e5):null,
  has=J('trsm_results',[]).length||J('trsm_notices',[]).length||J('trsm_routines',[]).length||SM.st.length;
  return {last,dys,warn:!!has&&(dys==null||dys>=7),txt:last?(dys<=0?'আজ ব্যাকআপ নেওয়া হয়েছে ✓':bn(dys)+' দিন আগে ব্যাকআপ নেওয়া হয়েছে'):'এখনো ব্যাকআপ নেওয়া হয়নি'}}
 function bkSheet(){
  const i=bkInfo(),cnt=[['রেজাল্ট',J('trsm_results',[]).length],['নোটিশ',J('trsm_notices',[]).length],['রুটিন',J('trsm_routines',[]).length],['শিক্ষার্থী',SM.st.length]];
- sheet(`<h3>ব্যাকআপ ও রিস্টোর</h3><p class="sub">সব ডেটা এই ফোনের ব্রাউজারে থাকে। ফোন বদলালে বা ব্রাউজারের ডেটা মুছলে ব্যাকআপ ছাড়া সব হারিয়ে যাবে। সপ্তাহে অন্তত একবার ব্যাকআপ নাও।</p>
+ sheet(`<h3>ব্যাকআপ ও রিস্টোর</h3><p class="sub">ব্যাকআপ ফাইলে <b>সব প্রতিষ্ঠানের</b> তথ্য একসাথে থাকে। নিচের সংখ্যাগুলো শুধু <b>${E(__IN.i.bn)}</b>-এর। সব ডেটা এই ফোনের ব্রাউজারে থাকে। ফোন বদলালে বা ব্রাউজারের ডেটা মুছলে ব্যাকআপ ছাড়া সব হারিয়ে যাবে। সপ্তাহে অন্তত একবার ব্যাকআপ নাও।</p>
  <div class="sm-tl">${cnt.map(([l,n])=>`<div><b>${bn(n)}</b><small>${l}</small></div>`).join('')}</div>
  <div class="sm-warn" style="cursor:default;${i.warn?'':'background:rgba(22,163,74,.1);border-color:rgba(22,163,74,.35);color:inherit'}">${i.warn?'⚠️':'✅'}<b>${i.txt}</b></div>
  <div class="sm-btns" style="margin-top:6px"><button class="btn p" id="bk_do">⬇ ব্যাকআপ নাও</button></div>
@@ -21469,6 +21554,8 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v299',d:'২৫ ডিসেম্বর ২০২৬',t:['🏫 হোমের উপরে প্রতিষ্ঠান বাছাই: তৌফিক প্রাইভেট সেন্টার, সাহেবনগর মডেল একাডেমী, আর ➕ নতুন প্রতিষ্ঠান। প্রতিটির ছাত্র, শিক্ষক, হাজিরা, ফি, রেজাল্ট, নোটিশ, রুটিন, প্রশ্নপত্র ও লোগো সম্পূর্ণ আলাদা','আগের সব তথ্য তৌফিক প্রাইভেট সেন্টারেই আছে','ব্যাকআপ ফাইল ও ডিভাইস সিঙ্কে সব প্রতিষ্ঠানের তথ্য থাকে','শিক্ষক প্যানেল (অনলাইন পরীক্ষা) শুধু প্রাইভেট সেন্টারে']},
+{v:'v298',d:'২৫ ডিসেম্বর ২০২৬',t:['ফেল করাদের তালিকার টেবিল ফোনে আর পাতার বাইরে যায় না','ফেল তালিকার লেখা সরাসরি WhatsApp-এ পাঠানোর বোতাম']},
 {v:'v297',d:'২৫ ডিসেম্বর ২০২৬',t:['পাস নম্বরের ঘরে ৩৩ বা ৩৩% দুইভাবেই লেখা যায় (৩৩ = ৩৩ নম্বর, ৩৩% = পূর্ণমানের ৩৩ শতাংশ)','পূর্ণমান ও পাস নম্বরে বাংলা সংখ্যা লিখলেও কাজ করে']},
 {v:'v296',d:'২৪ ডিসেম্বর ২০২৬',t:['পাস নম্বরের খালি ঘরে এখন লেখা থাকে অটো কত ধরা হচ্ছে','যে বিষয়ের পূর্ণমান খালি, সেখানে আন্দাজে পাস নম্বর ধরা হয় না']},
 {v:'v295',d:'২৪ ডিসেম্বর ২০২৬',t:['বিষয়ের পাস নম্বর খালি থাকলে ৩৩% ধরা হয় (নতুন ও কপি করা রেজাল্টে)','আগের সেভ করা রেজাল্ট বদলায়নি; চাইলে Pass marks অংশে টিক দিয়ে চালু করা যায়']},
@@ -22551,7 +22638,7 @@ SM.cfg.sm=SM.cfg.sm&&typeof SM.cfg.sm==='object'?SM.cfg.sm:{};
 {const lim=addD(todayS(),-400);Object.keys(SM.cfg.sc).forEach(d=>{if(d<lim)delete SM.cfg.sc[d]})}
 V.N={m:'i',d:todayS()};
 const NZ_MSG={a:'আসসালামু আলাইকুম। আপনার সন্তান {নাম} আজ {সময়}-এ {প্রতিষ্ঠান}-এ পৌঁছেছে। ✅',l:'আসসালামু আলাইকুম। আপনার সন্তান {নাম} আজ {মিনিট} মিনিট দেরিতে ({সময়}-এ) {প্রতিষ্ঠান}-এ পৌঁছেছে। আগামীতে সময়মতো পাঠানোর অনুরোধ রইল।',o:'আসসালামু আলাইকুম। আপনার সন্তান {নাম} আজ {সময়}-এ {প্রতিষ্ঠান}-এর ক্লাস শেষ করে বের হয়েছে।',e:'আসসালামু আলাইকুম। আপনার সন্তান {নাম} আজ {মিনিট} মিনিট আগে ({সময়}-এ) {প্রতিষ্ঠান}-এ পৌঁছেছে। ✅'};
-const nzIn=()=>SM.cfg.sn||'তৌফিক প্রাইভেট সেন্টার',nzAd=()=>SM.cfg.sa==null?'সাহেবনগর হাজ্বী মার্কেট':SM.cfg.sa;
+const nzIn=()=>SM.cfg.sn||__IN.i.bn,nzAd=()=>SM.cfg.sa==null?__IN.i.ad2:SM.cfg.sa;
 const nzGr=()=>Math.max(0,Math.min(120,+SM.cfg.sg||0));
 const p2=n=>String(n).padStart(2,'0'),nowHM=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
 const hm2m=t=>{const a=String(t||'').split(':');return (+a[0]||0)*60+(+a[1]||0)};
@@ -23023,8 +23110,8 @@ function nzMsSheet(){const f=[['a','✅ সময়মতো এলে'],['e','
  <div class="sm-f"><label>প্রতিষ্ঠানের নাম</label><input id="ms_n" value="${E(nzIn())}"></div><div class="sm-f"><label>কার্ডের ঠিকানা</label><input id="ms_a" value="${E(nzAd())}"></div>
  ${f.map(([k,l])=>`<div class="sm-f"><label>${l}</label><textarea id="ms_t_${k}" rows="4" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit">${E(nzTpl(k))}</textarea></div>`).join('')}
  <div class="sm-two"><button class="btn" id="ms_r">↺ আগের লেখা</button><button class="btn p" id="ms_ok">✓ সেভ</button></div>`,box=>{
-  box.querySelector('#ms_r').onclick=()=>{f.forEach(([k])=>box.querySelector('#ms_t_'+k).value=NZ_MSG[k]);box.querySelector('#ms_n').value='তৌফিক প্রাইভেট সেন্টার';box.querySelector('#ms_a').value='সাহেবনগর হাজ্বী মার্কেট'};
-  box.querySelector('#ms_ok').onclick=()=>{SM.cfg.sn=box.querySelector('#ms_n').value.trim()||'তৌফিক প্রাইভেট সেন্টার';SM.cfg.sa=box.querySelector('#ms_a').value.trim();f.forEach(([k])=>{const v=box.querySelector('#ms_t_'+k).value.trim();if(!nzBadT(v)&&v!==NZ_MSG[k])SM.cfg.sm[k]=v;else delete SM.cfg.sm[k]});smSave();closeSheet();toast('সেভ হয়েছে ✓')}})}
+  box.querySelector('#ms_r').onclick=()=>{f.forEach(([k])=>box.querySelector('#ms_t_'+k).value=NZ_MSG[k]);box.querySelector('#ms_n').value=__IN.i.bn;box.querySelector('#ms_a').value=__IN.i.ad2};
+  box.querySelector('#ms_ok').onclick=()=>{SM.cfg.sn=box.querySelector('#ms_n').value.trim()||__IN.i.bn;SM.cfg.sa=box.querySelector('#ms_a').value.trim();f.forEach(([k])=>{const v=box.querySelector('#ms_t_'+k).value.trim();if(!nzBadT(v)&&v!==NZ_MSG[k])SM.cfg.sm[k]=v;else delete SM.cfg.sm[k]});smSave();closeSheet();toast('সেভ হয়েছে ✓')}})}
 
 /* ---------- আইডি কার্ড ---------- */
 const CD={d:'v1',ac:'#0f766e',c:'*',b:'*',sh:'*',qs:'m',p:1,o:'v',n:10,s:'d'},CDA=['#0f766e','#2563eb','#7c3aed','#e11d48','#ea580c','#0f172a'];
@@ -23348,9 +23435,9 @@ function cdBackSheet(done){
  <div class="sm-two"><button class="btn" id="bk_r">↺ আগের লেখা</button><button class="btn p" id="bk_ok">✓ সেভ</button></div>`,box=>{
   const t=box.querySelector('#bk_t');
   box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{t.value=b.dataset.q;box.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('on',x===b))});
-  box.querySelector('#bk_r').onclick=()=>{box.querySelector('#bk_p').value='01839402951';box.querySelector('#bk_n').value='তৌফিক প্রাইভেট সেন্টার';box.querySelector('#bk_a').value='সাহেবনগর হাজ্বী মার্কেট';t.value=CDQ[0]};
+  box.querySelector('#bk_r').onclick=()=>{box.querySelector('#bk_p').value='01839402951';box.querySelector('#bk_n').value=__IN.i.bn;box.querySelector('#bk_a').value=__IN.i.ad2;t.value=CDQ[0]};
   box.querySelector('#bk_ok').onclick=()=>{const p=en(box.querySelector('#bk_p').value.trim()).replace(/[^\d+]/g,'');SM.cfg.sph=p&&p!=='01839402951'?p:undefined;if(!SM.cfg.sph)delete SM.cfg.sph;
-   SM.cfg.sn=box.querySelector('#bk_n').value.trim()||'তৌফিক প্রাইভেট সেন্টার';SM.cfg.sa=box.querySelector('#bk_a').value.trim();const q=t.value.trim();if(q&&q!==CDQ[0])SM.cfg.sq=q;else delete SM.cfg.sq;smSave();closeSheet();toast('সেভ হয়েছে ✓');if(done)done()}})}
+   SM.cfg.sn=box.querySelector('#bk_n').value.trim()||__IN.i.bn;SM.cfg.sa=box.querySelector('#bk_a').value.trim();const q=t.value.trim();if(q&&q!==CDQ[0])SM.cfg.sq=q;else delete SM.cfg.sq;smSave();closeSheet();toast('সেভ হয়েছে ✓');if(done)done()}})}
 
 /* আইডি কার্ড পাতা */
 let CDSC=0;
@@ -23639,7 +23726,7 @@ function qMig(p){
 }
 QL=QL.map(qMig);
 /* ---- inline formatting ---- */
-const qXs=()=>{try{return JSON.parse(LS.getItem('trsm_x2')||'{}')||{}}catch(e){return{}}},qIenD=()=>String(qXs().ien||'').trim()||'TAWFIK PRIVATE CENTRE',qIeaD=()=>String(qXs().iea||'').trim()||'SAHEBNAGAR HAJI MARKET',
+const qXs=()=>{try{return JSON.parse(LS.getItem('trsm_x2')||'{}')||{}}catch(e){return{}}},qIenD=()=>String(qXs().ien||'').trim()||__IN.i.en,qIeaD=()=>String(qXs().iea||'').trim()||__IN.i.adU,
 qInm=h=>qEn?(h.instE!=null?h.instE:qIenD()):h.inst,qAdr=h=>qEn?(h.addrE!=null?h.addrE:qIeaD()):h.addr;
 const gmEn=t=>t.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
 function gmLd(a,b,bd,stp,shq){const A=gmEn(a),B=gmEn(b),R=/^(\d+\.?\d*|\.\d+)$/;if(!R.test(A)||!R.test(B))return'';
@@ -24151,7 +24238,7 @@ function qTabH(){
  const h=qx.h;
  return `<div class="qpn"><h4>🏫 হেডার তথ্য</h4><div class="qfm-g">
 ${qIn('data-n="1"',qx.name,'তালিকার জন্য নাম','শুধু তালিকায় দেখাবে')}
-${qIn('data-h="inst"',h.inst,'প্রতিষ্ঠানের নাম (বাংলা)')}${qIn('data-h="instE"',h.instE!=null?h.instE:qIenD(),'Institution name (English)','TAWFIK PRIVATE CENTRE')}${qSR('hzi','নামের সাইজ',50,200,'%')}${qIn('data-h="addr"',h.addr,'ঠিকানা (বাংলা)')}${qIn('data-h="addrE"',h.addrE!=null?h.addrE:qIeaD(),'Address (English)','SAHEBNAGAR HAJI MARKET')}${qSR('hza','ঠিকানার সাইজ',50,200,'%')}<div class="qhint" style="margin:-4px 0 8px;grid-column:1/-1">ভাষা English থাকলে ইংরেজি ঘরের লেখা, বাংলা থাকলে বাংলা ঘরের লেখা পাতায় বসবে।</div>${qIn('data-h="exam"',h.exam,'পরীক্ষার নাম','যেমন: অর্ধবার্ষিক পরীক্ষা — ২০২৬')}${qSR('hze','পরীক্ষার নামের সাইজ',50,200,'%')}
+${qIn('data-h="inst"',h.inst,'প্রতিষ্ঠানের নাম (বাংলা)')}${qIn('data-h="instE"',h.instE!=null?h.instE:qIenD(),'Institution name (English)',__IN.i.en)}${qSR('hzi','নামের সাইজ',50,200,'%')}${qIn('data-h="addr"',h.addr,'ঠিকানা (বাংলা)')}${qIn('data-h="addrE"',h.addrE!=null?h.addrE:qIeaD(),'Address (English)',__IN.i.adU)}${qSR('hza','ঠিকানার সাইজ',50,200,'%')}<div class="qhint" style="margin:-4px 0 8px;grid-column:1/-1">ভাষা English থাকলে ইংরেজি ঘরের লেখা, বাংলা থাকলে বাংলা ঘরের লেখা পাতায় বসবে।</div>${qIn('data-h="exam"',h.exam,'পরীক্ষার নাম','যেমন: অর্ধবার্ষিক পরীক্ষা — ২০২৬')}${qSR('hze','পরীক্ষার নামের সাইজ',50,200,'%')}
 ${qIn('data-h="cls"',h.cls,'শ্রেণি','',false)}${qIn('data-h="sub"',h.sub,'বিষয়','',false)}${qSR('hzc','শ্রেণি ও বিষয়ের সাইজ',50,200,'%')}${qIn('data-h="time"',h.time,'সময়','যেমন: ২ ঘণ্টা',false)}${qIn('data-h="full"',h.full,'পূর্ণমান','ফাঁকা = অটো ('+qbn(qTotal(qx))+')',false)}${qSR('hzt','সময় ও পূর্ণমানের সাইজ',50,200,'%')}
 <div><label>তারিখ</label><input class="qpt" type="date" data-h="date" value="${esc(h.date)}"></div>${qIn('data-h="set"',h.set,'সেট (ক / খ)','',false)}${qSR('hzd','তারিখ ও সেটের সাইজ',50,200,'%')}
 ${qIn('data-h="note"',h.note,'অতিরিক্ত নির্দেশনা','যেমন: ডান পাশের সংখ্যা পূর্ণমান')}
@@ -24178,7 +24265,7 @@ function qTabG(){
  return `<div class="qpn"><h4>🏫 হেডার</h4><label>হেডারে লোগো</label>${SEL('hlp',[['none','নেই'],['left','নামের বামে'],['both','দুই পাশে'],['top','নামের উপরে']])}
 ${c.hlp!=='none'?`<div class="qrow" style="margin-top:10px;align-items:center"><label class="btn p" style="cursor:pointer;margin:0">📁 হেডার লোগো<input type="file" id="qplg" accept="image/*" hidden></label>${hl?th(hl)+'<button class="btn" data-a="rmhl">সরান</button>':''}</div>${qSR('hls','সাইজ',20,200,'px')}${qSR('hlx','বাম ↔ ডান',-200,200,'px')}${qSR('hly','উপর ↔ নিচ',-100,100,'px')}`:''}</div>
 <div class="qpn"><h4>💧 ওয়াটারমার্ক</h4><label>ধরন</label>${SEL('wmt',[['none','নেই'],['name','প্রতিষ্ঠানের নাম'],['text','নিজের লেখা'],['logo','লোগো']])}
-${c.wmt==='text'?`<div style="margin-top:10px">${qIn('data-c="wm"',c.wm,'ওয়াটারমার্কের লেখা','যেমন: তৌফিক প্রাইভেট সেন্টার')}</div>`:''}
+${c.wmt==='text'?`<div style="margin-top:10px">${qIn('data-c="wm"',c.wm,'ওয়াটারমার্কের লেখা','যেমন: '+__IN.i.bn)}</div>`:''}
 ${c.wmt==='logo'?`<div class="qrow" style="margin-top:10px;align-items:center"><label class="btn p" style="cursor:pointer;margin:0">📁 ওয়াটারমার্ক লোগো<input type="file" id="qpwl" accept="image/*" hidden></label>${wl?th(wl)+'<button class="btn" data-a="rmwl">সরান</button>':''}</div>`:''}
 ${c.wmt!=='none'?`${qSR('wmo','গাঢ়ত্ব',1,40,'%')}${qSR('wms','সাইজ',30,300,'%')}${qSR('wmx','বাম ↔ ডান',-400,400,'px')}${qSR('wmy','উপর ↔ নিচ',-500,500,'px')}`:''}</div>`;
 }
@@ -26197,10 +26284,10 @@ function qaiKeyDlg(){
   const bt=d.querySelector('#qki'),t0=bt.textContent;
   try{bt.disabled=true;bt.textContent='⏳ আনা হচ্ছে…';
    const tp=document.querySelector('#twp');let f=tp&&tp.querySelector('iframe');
-   if(!f&&tp){let src='';try{src=document.querySelector('#tw_src').textContent.replace(/\ue000/g,'')}catch(e){}
+   if(!f&&tp&&!__IN.cur){let src='';try{src=document.querySelector('#tw_src').textContent.replace(/\ue000/g,'')}catch(e){}
     f=document.createElement('iframe');f.title='শিক্ষক প্যানেল';f.allow='camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation';
     f.onload=()=>{const l=document.querySelector('#twl');if(l)l.classList.add('hide')};f.srcdoc=src;tp.appendChild(f)}
-   if(!f){toast('শিক্ষক প্যানেল পাওয়া যায়নি');return}
+   if(!f){toast(__IN.cur?'তৌফিক প্রাইভেট সেন্টার বেছে নিয়ে কী আনো — একবার আনলে সব প্রতিষ্ঠানে চলবে':'শিক্ষক প্যানেল পাওয়া যায়নি');return}
    let w=null;for(let i=0;i<40;i++){w=f.contentWindow;if(w&&typeof w.aiKeyGetAll==='function')break;w=null;await new Promise(r=>setTimeout(r,300))}
    if(!w){toast('শিক্ষক প্যানেল এখনো লোড হয়নি — একটু পরে আবার চাপো');return}
    const o=await Promise.race([w.aiKeyGetAll(),new Promise(r=>setTimeout(()=>r(null),10000))]);
@@ -26940,7 +27027,7 @@ const tmAP=x=>x.replace(/\b(Morning|Noon|Afternoon|Evening|Night)\s*(\d{1,2})(?:
 const tmF=(S,t)=>nvOf(S)?tmAP(wmapL(S,dgt(t,'en')).replace(/(\d)\s*টা/g,'$1').replace(/(\d)টার/g,'$1')):dgt(t,'bn');
 const SUBE=[['বাংলাদেশ ও বিশ্বপরিচয়','Bangladesh & Global Studies'],['বাংলাদেশ ও বাওবি','Global'],['বাওবি','Global'],['বিশ্বপরিচয়','Global Studies'],['সামাজিক বিজ্ঞান','Social Science'],['উচ্চতর গণিত','Higher Mathematics'],['ইসলাম ও নৈতিক শিক্ষা','Islam & Moral Education'],['ইসলাম শিক্ষা','Islamic Studies'],['ধর্ম ও নৈতিক শিক্ষা','Religion & Moral Education'],['তথ্য ও যোগাযোগ প্রযুক্তি','ICT'],['কর্ম ও জীবনমুখী শিক্ষা','Work & Life Skills'],['শারীরিক শিক্ষা','Physical Education'],['চারু ও কারুকলা','Arts & Crafts'],['হিসাববিজ্ঞান','Accounting'],['পদার্থবিজ্ঞান','Physics'],['রসায়নবিজ্ঞান','Chemistry'],['রসায়ন','Chemistry'],['জীববিজ্ঞান','Biology'],['ব্যবসায় উদ্যোগ','Business Entrepreneurship'],['ভূগোল','Geography'],['ইতিহাস','History'],['অর্থনীতি','Economics'],['পৌরনীতি','Civics'],['কৃষিশিক্ষা','Agriculture'],['কৃষি','Agriculture'],['সাধারণ বিজ্ঞান','General Science'],['বিজ্ঞান','Science'],['গণিত','Mathematics'],['ইংরেজি','English'],['বাংলা','Bangla'],['আরবি','Arabic'],['ধর্ম','Religion'],['কম্পিউটার','Computer'],['১ম পত্র','1st Paper'],['২য় পত্র','2nd Paper'],['প্রথম পত্র','1st Paper'],['দ্বিতীয় পত্র','2nd Paper'],['ব্যাকরণ','Grammar'],['রচনা','Composition'],['সাহিত্য','Literature']];
 const subL=(S,x)=>{x=String(x==null?'':x);if(lgOf(S)!=='en')return x;let o=x;const tr=x.trim();if(X.sbe[tr])return X.sbe[tr];Object.keys(X.sbe).forEach(k=>{if(X.sbe[k]&&o.indexOf(k)>=0)o=o.split(k).join(X.sbe[k])});SUBE.forEach(([b,e])=>{if(o.indexOf(b)>=0)o=o.split(b).join(e)});o=o.replace(/(\s)ও(?=\s)/g,' &');return o};
-const IEN_D='TAWFIK PRIVATE CENTRE',IEA_D='SHAHEBNAGAR HAJI MARKET';
+const IEN_D=__IN.i.en,IEA_D=__IN.i.adU2;
 const instNL=S=>{const L=lgOf(S),b=instN(),a=addrN(),ie=String(X.ien||'').trim(),ae=String(X.iea||'').trim();const bb=String(X.ibn||'').trim(),ba=String(X.iba||'').trim();return L==='bn'?[bb||b,ba||a]:[ie||IEN_D,ae||IEA_D]};
 const FNT=[{id:'auto',n:'ডিজাইনের নিজস্ব',css:"inherit"},{id:'hind',n:'Hind Siliguri',css:"'Hind Siliguri','Noto Sans Bengali',sans-serif"},{id:'nsb',n:'Noto Sans Bengali',css:"'Noto Sans Bengali','Noto Sans',sans-serif"},{id:'nserif',n:'Noto Serif Bengali',css:"'Noto Serif Bengali','Noto Serif',serif"},{id:'baloo',n:'Baloo Da 2',css:"'Baloo Da 2','Hind Siliguri',sans-serif"},{id:'anek',n:'Anek Bangla',css:"'Anek Bangla','Hind Siliguri',sans-serif"},{id:'tiro',n:'Tiro Bangla',css:"'Tiro Bangla','Noto Serif Bengali',serif"},{id:'atma',n:'Atma',css:"'Atma','Hind Siliguri',cursive"},{id:'mina',n:'Mina',css:"'Mina','Hind Siliguri',sans-serif"},
  {id:'pop',n:'Poppins + Hind',css:"'Poppins','Hind Siliguri',sans-serif"},{id:'inter',n:'Inter + Noto Sans',css:"'Inter','Noto Sans Bengali',sans-serif"},{id:'play',n:'Playfair + Noto Serif',css:"'Playfair Display','Noto Serif Bengali',serif"},{id:'mont',n:'Montserrat + Anek',css:"'Montserrat','Anek Bangla',sans-serif"},{id:'lora',n:'Lora + Tiro Bangla',css:"'Lora','Tiro Bangla',serif"},{id:'merri',n:'Merriweather + Noto Serif',css:"'Merriweather','Noto Serif Bengali',serif"},{id:'nun',n:'Nunito + Baloo',css:"'Nunito','Baloo Da 2',sans-serif"}];
@@ -27314,7 +27401,7 @@ function langSec(S){const L=lgOf(S),LG=[['bn','বাংলা'],['en','English'
 function fontBlk(S){return `<div class="x2l" style="margin-top:0">🔤 ফন্ট (বাংলা ও ইংরেজি দুটোতেই চলে)</div><div class="x2fr">${FNT.map(f=>`<button type="button" class="x2fb${(S.fn||'auto')===f.id?' on':''}" data-a="fn" data-v="${f.id}" style="font-family:${f.css==='inherit'?'inherit':f.css}">${E(f.id==='auto'?'ডিজাইনের নিজস্ব':f.n)}</button>`).join('')}</div><div class="x2l">💧 ওয়াটারমার্ক</div>`}
 function wmSec(S){const w=S.wm,T=[['none','কিছু না'],['logo','লোগো'],['name','প্রতিষ্ঠানের নাম'],['text','নিজের লেখা']],RT=[[0,'সোজা'],[-30,'হালকা কাত'],[-45,'বেশি কাত'],[30,'উল্টো কাত']];
  const DW=S===A?AD.wm:RD.wm,rg=(l,f,mn,mx,v)=>{const k=f.split('.')[1],d=DW[k];return `<div class="x2rg"><span>${l}<em>ডিফল্ট ${bn(d)}%</em></span><input type="range" min="${mn}" max="${mx}" value="${v}" data-f="${f}" style="--d:${(d-mn)/(mx-mn)*100}%"><b>${bn(v)}%</b><button type="button" class="x2rs" data-a="wmrs" data-v="${k}"${+v===+d?' disabled':''} title="ডিফল্টে ফেরাও">↺</button></div>`};
- return sec('wm','💧','ফন্ট ও ওয়াটারমার্ক',`${fontBlk(S)}<div class="x2cs">${T.map(([k,l])=>chip(w.t===k,`data-a="wmt" data-v="${k}"`,l)).join('')}</div>${w.t==='text'?`<div class="x2f" style="margin-top:10px"><label>ওয়াটারমার্কের লেখা</label><input class="x2i" data-f="wm.tx" value="${E(w.tx)}" placeholder="যেমন: তৌফিক প্রাইভেট সেন্টার"></div>`:''}${w.t==='logo'?`<div class="x2wmi">${X.wmi?`<img src="${X.wmi}"><div class="x2cs"><button type="button" class="x2bt s" data-a="wmpick">🖼 বদলাও</button><button type="button" class="x2bt s" data-a="wmrm">🗑 মুছো</button></div>`:`<button type="button" class="x2bt p" data-a="wmpick">🖼 গ্যালারি থেকে লোগো বাছো</button><p class="x2hint">ফোনের গ্যালারি থেকে যেকোনো লোগো বা ছবি বাছো। ছবি শুধু এই ফোনেই থাকে এবং দুই ট্যাবেই ব্যবহার হয়।</p>`}</div>`:''}${w.t!=='none'?`<div style="margin-top:12px">${rg('ছাপার জন্য গাঢ়তা','wm.op',2,30,w.op)}${rg('ছবি/PDF-এর জন্য গাঢ়তা','wm.od',2,30,w.od)}${rg('আকার (ছোট-বড়)','wm.sz',20,400,w.sz)}${rg('ডানে-বামে সরানো','wm.x',-50,50,w.x)}${rg('উপরে-নিচে সরানো','wm.y',-50,50,w.y)}</div><div class="x2l">কাত</div><div class="x2cs">${RT.map(([k,l])=>chip(+w.rt===k,`data-a="wmr" data-v="${k}"`,l+(k===DW.rt?' (ডিফল্ট)':''))).join('')}</div><div class="x2cs" style="margin-top:12px"><button type="button" class="x2bt s" data-a="wmrsall">↺ সব ডিফল্টে ফেরাও</button></div><p class="x2hint">ছাপলে হালকা মার্ক ভালো দেখায়, তাই ছাপা ও ছবির গাঢ়তা আলাদা রাখা হয়েছে।</p>`:''}`,{open:false,em:w.t==='none'?'বন্ধ':'চালু'})}
+ return sec('wm','💧','ফন্ট ও ওয়াটারমার্ক',`${fontBlk(S)}<div class="x2cs">${T.map(([k,l])=>chip(w.t===k,`data-a="wmt" data-v="${k}"`,l)).join('')}</div>${w.t==='text'?`<div class="x2f" style="margin-top:10px"><label>ওয়াটারমার্কের লেখা</label><input class="x2i" data-f="wm.tx" value="${E(w.tx)}" placeholder="যেমন: ${E(__IN.i.bn)}"></div>`:''}${w.t==='logo'?`<div class="x2wmi">${X.wmi?`<img src="${X.wmi}"><div class="x2cs"><button type="button" class="x2bt s" data-a="wmpick">🖼 বদলাও</button><button type="button" class="x2bt s" data-a="wmrm">🗑 মুছো</button></div>`:`<button type="button" class="x2bt p" data-a="wmpick">🖼 গ্যালারি থেকে লোগো বাছো</button><p class="x2hint">ফোনের গ্যালারি থেকে যেকোনো লোগো বা ছবি বাছো। ছবি শুধু এই ফোনেই থাকে এবং দুই ট্যাবেই ব্যবহার হয়।</p>`}</div>`:''}${w.t!=='none'?`<div style="margin-top:12px">${rg('ছাপার জন্য গাঢ়তা','wm.op',2,30,w.op)}${rg('ছবি/PDF-এর জন্য গাঢ়তা','wm.od',2,30,w.od)}${rg('আকার (ছোট-বড়)','wm.sz',20,400,w.sz)}${rg('ডানে-বামে সরানো','wm.x',-50,50,w.x)}${rg('উপরে-নিচে সরানো','wm.y',-50,50,w.y)}</div><div class="x2l">কাত</div><div class="x2cs">${RT.map(([k,l])=>chip(+w.rt===k,`data-a="wmr" data-v="${k}"`,l+(k===DW.rt?' (ডিফল্ট)':''))).join('')}</div><div class="x2cs" style="margin-top:12px"><button type="button" class="x2bt s" data-a="wmrsall">↺ সব ডিফল্টে ফেরাও</button></div><p class="x2hint">ছাপলে হালকা মার্ক ভালো দেখায়, তাই ছাপা ও ছবির গাঢ়তা আলাদা রাখা হয়েছে।</p>`:''}`,{open:false,em:w.t==='none'?'বন্ধ':'চালু'})}
 
 /* ---------- প্রবেশপত্র এডিটর ---------- */
 const FTS=[['যোগাযোগ: ০১৭XXXXXXXX','Contact: 017XXXXXXXX'],['নিয়মিত উপস্থিত থাকুন, সফল হোন','Stay regular, stay successful'],['সফলতার চাবিকাঠি অধ্যবসায়','Perseverance is the key to success'],['শিক্ষা হলো জাতির মেরুদণ্ড','Education is the backbone of the nation']];
@@ -27615,10 +27702,11 @@ window.x2Dbg={A,P,X:()=>X,acCard,rpHTML,rpData,acPage,fitAc,fitRp,x2Open,wmHTML}
 /* ====== 🔄 ডিভাইস সিঙ্ক (Firebase: tpc-britti, ss/{uid}/m + c) ====== */
 (function(){
 'use strict';
-const LSx=localStorage,_set=Storage.prototype.setItem,_rem=Storage.prototype.removeItem,_get=Storage.prototype.getItem;
+/* সিঙ্ক সব সময় আসল কী নিয়ে কাজ করে (সব প্রতিষ্ঠানের) */
+const LSx=localStorage,_set=__IN.raw.set,_rem=__IN.raw.rem,_get=__IN.raw.get,_pset=Storage.prototype.setItem,_prem=Storage.prototype.removeItem;
 const CFG={apiKey:"AIzaSyD1E4aP33VOZ-udF8mghUeJIUXfgm8U7g8",authDomain:"tpc-britti.firebaseapp.com",projectId:"tpc-britti",storageBucket:"tpc-britti.firebasestorage.app",messagingSenderId:"969573714270",appId:"1:969573714270:web:7870f03fc83519fe64e7cf"},V='10.12.2';
 const EXC=new Set(['trsm_sess','trsm_user','trsm_lastbk','trsm_prerestore','trsm_ui','trsm_nw','trsm_remode','trsm_resort','trsm_stdraft']);
-const el=k=>typeof k==='string'&&k.indexOf('trsm_')===0&&!EXC.has(k);
+const el=k=>typeof k==='string'&&k.indexOf('trsm_')===0&&!EXC.has(k.replace(/^trsm_@[a-z0-9]+@/,'trsm_'));
 const CH=250000,MAXV=4000000;
 const rd=(k,d)=>{try{const v=_get.call(LSx,k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const wr=(k,v)=>{try{_set.call(LSx,k,JSON.stringify(v));return true}catch(e){return false}};
@@ -27640,8 +27728,8 @@ function mg(a,b){
 function mergeV(R,L){if(L==null)return R;if(R==null)return L;if(R===L)return L;let a,b;try{a=JSON.parse(R);b=JSON.parse(L)}catch(e){return L}
  if(a&&b&&typeof a==='object'&&typeof b==='object'&&Array.isArray(a)===Array.isArray(b))return JSON.stringify(mg(a,b));return L}
 /* ---- লোকাল লেখা ধরা ---- */
-Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===LSx&&el(k))poke()};
-Storage.prototype.removeItem=function(k){_rem.call(this,k);if(this===LSx&&el(k))poke()};
+Storage.prototype.setItem=function(k,v){_pset.call(this,k,v);if(this===LSx&&el(k))poke()};
+Storage.prototype.removeItem=function(k){_prem.call(this,k);if(this===LSx&&el(k))poke()};
 let pt=null;const poke=()=>{if(!cfg.on||!cfg.ready)return;clearTimeout(pt);pt=setTimeout(()=>reconcile(),2000)};
 ['pointerdown','keydown','input','touchstart','wheel'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
 /* ---- Firebase ---- */

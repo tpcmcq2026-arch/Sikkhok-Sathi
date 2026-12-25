@@ -93,7 +93,7 @@ body{font-family:'Noto Sans Bengali',system-ui,sans-serif;background:var(--bg);c
    <p id="foot2">এটি সেন্টারের নিজস্ব বৃত্তি মডেল টেস্টের ফল, সরকারি বৃত্তি পরীক্ষার ফল নয়।</p>
   </div>
  </div>
- <div class="foot">© তৌফিক প্রাইভেট সেন্টার · শিক্ষাই আলো</div>
+ <div class="foot">© <span id="ft">তৌফিক প্রাইভেট সেন্টার</span> · শিক্ষাই আলো</div>
 </div>
 
 <script>
@@ -128,7 +128,7 @@ async function init(){
     const d=await getDoc('britti/'+encodeURIComponent(B));
     if(!d){warn('এই লিংকটি বন্ধ আছে বা সঠিক নয়।');return false}
     batch=d;ready=true;
-    if(batch.center)$('#ct').textContent=batch.center;
+    if(batch.center)$('#ct').textContent=$('#ft').textContent=batch.center;
     if(batch.title){$('#tt').textContent=batch.title;document.title=batch.title}
     if(batch.yr){const y=$('#yr');y.textContent='পরীক্ষার সন: '+bn(batch.yr);y.classList.remove('hide')}
     $('#hint').textContent=batch.kind==='r'?'শিক্ষার্থীর রোল নম্বর দিন':'শিক্ষার্থীর বৃত্তি পরীক্ষার রোল নম্বর দিন';
@@ -235,7 +235,7 @@ async function cardCanvas(){
     return yy+26};
   const H=draw(gb);X=g;const ch=H+10;
   g.save();g.shadowColor='rgba(15,23,42,.14)';g.shadowBlur=40;g.shadowOffsetY=12;g.fillStyle='#fff';rr(cx,y-20,cw,ch+10,48);g.fill();g.restore();
-  g.drawImage(body,0,0);g.fillStyle='#94a3b8';g.textAlign='center';font(400,26);g.fillText('© তৌফিক প্রাইভেট সেন্টার · শিক্ষাই আলো',W/2,y-20+ch+10+60);
+  g.drawImage(body,0,0);g.fillStyle='#94a3b8';g.textAlign='center';font(400,26);g.fillText('© '+$('#ct').textContent+' · শিক্ষাই আলো',W/2,y-20+ch+10+60);
   const out=document.createElement('canvas');out.width=W;out.height=y-20+ch+10+100;out.getContext('2d').drawImage(c,0,0);return out}
 function wireActs(){
   const dl=$('#dl'),sh=$('#sh'),name=()=>'result-'+(cur.roll||'x')+'.png';
