@@ -3008,6 +3008,7 @@ main,#main:has(>h2){max-width:min(96vw,1680px)}
 .rl-sw button.on{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
 </style>
 <style>
+.wtbox .wt-r{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}.wtbox .wt-p{display:flex;align-items:center;gap:6px}.wtbox .wt-p input{text-align:center}.wtbox .wt-h{font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.5}
 /* 🏫 প্রতিষ্ঠান বাছাই */
 #insw{margin:-6px 0 16px;grid-column:1/-1;width:100%;box-sizing:border-box;flex:0 0 100%}
 .in-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;border:1px solid var(--line);background:var(--card);max-width:560px;margin:0 auto}
@@ -18098,6 +18099,15 @@ const SCHD=[{min:95,l:'Talentpool'},{min:90,l:'General'}];
 function schAuto(r,m,s){if(m==null)return'';if(r.schF!==false&&(m<pmkOf(r)||(s&&compFail(r,s))))return r.schE??'Not applied';const pc=m/(+r.full||100)*100,rl=(r.schM==='n'?(Array.isArray(r.schN)?r.schN:[]):(Array.isArray(r.schR)?r.schR:SCHD)).filter(z=>String(z.min).trim()!==''&&!isNaN(+z.min)).sort((a,b)=>b.min-a.min).find(z=>(r.schM==='n'?m:pc)+1e-9>=+z.min);return rl?rl.l:(r.schE??'Not applied')}
 function schOf(r,s,m){return String(s.sch??'').trim()?s.sch:schAuto(r,m,s)}
 function remOf(r,s,m){return String(s.rem??'').trim()?s.rem:(r.autoRem!==false?autoRem(r,m,s):'')}
+/* ---- v301: বার্ষিক ফলে কত % যোগ হবে (শুধু স্কুল/অন্য প্রতিষ্ঠান) ---- */
+const wtOn=r=>{if(!__IN.cur||!r)return 0;const w=mkN(r.wt);return w!=null&&w>0&&w<100?w:0};
+const wtMk=(r,m)=>m==null?null:Math.round(m*wtOn(r))/100,wtFull=r=>wtMk(r,mkN(r.full)||100);
+const wtTxt=(r,m,bnL)=>{if(!wtOn(r)||m==null)return'';const D=v=>bnL?String(v).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(v);return(bnL?D(wtOn(r))+'% হিসাবে: ':wtOn(r)+'% marks: ')+D(wtMk(r,m))+'/'+D(wtFull(r))};
+window.__wt={on:wtOn,mk:wtMk,full:wtFull,txt:wtTxt};
+const XTY=[['','— বাছো —',''],['w','সাপ্তাহিক পরীক্ষা',10],['m','মাসিক পরীক্ষা',20],['t','মডেল টেস্ট',50],['s1','১ম সাময়িক',100],['s2','২য় সাময়িক',100],['an','বার্ষিক পরীক্ষা',100],['o','অন্যান্য','']];
+function wtBox(r){return`<div class="w wtbox"><label>🎯 বার্ষিক ফলে কত % যোগ হবে</label><div class="wt-r"><select id="wtT">${XTY.map(x=>`<option value="${x[0]}"${(r.xt||'')===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div class="wt-p"><input data-f="wt" id="wtV" inputmode="decimal" value="${esc(r.wt||'')}" placeholder="১০০"><span>%</span></div></div><div class="wt-h" id="wtH">${wtHint(r)}</div></div>`}
+function wtHint(r){const w=wtOn(r),F=mkN(r.full)||100;return w?`শিট ও মার্কশিটে পূর্ণ নম্বরের (${sD(F)}) পাশে <b>${sD(w)}% নম্বর (${sD(wtFull(r))} এর মধ্যে)</b> দেখাবে।`:'১০০% বা ফাঁকা থাকলে আলাদা কলাম আসবে না। পরীক্ষার ধরন বাছলে % নিজে বসবে।'}
+
 /* ---- Result sheet HTML (used for preview, review, export) ---- */
 function sortedRows(r){const rk=ranks(r);let rows=r.students.map((s,i)=>({s,pos:r.auto?rk[i]:(s.p??''),m:mv(r,s),i,ab:isAb(s.m)}));
 if(r.auto)rows.sort((a,b)=>a.ab-b.ab||(a.pos==null)-(b.pos==null)||a.pos-b.pos||a.i-b.i);else rows=[...rows.filter(x=>!x.ab),...rows.filter(x=>x.ab)];return rows}
@@ -18122,7 +18132,7 @@ const shSub=v=>SLB()?String(v==null?'':v).split(/\s*,\s*/).map(x=>MSJB[x.toLower
 const shSec=v=>SLB()?(MSXB[String(v).trim().toUpperCase()]||v):v,shBat=v=>SLB()?(MSBB[String(v).trim().toLowerCase()]||v):v;
 function rsOn(r){return !!(r.cols&&r.cols.roll&&r.orient==='landscape'&&r.rsh!==false)}
 function rowHTML(r,{s,pos,m}){const c=r.cols,cf=compFail(r,s),[g0,gpa0]=(cf&&m!=null)?['F','0.00']:gradeOf(m,r.full),hl=r.hl!==false,pmk=pmkOf(r),ab=isAb(s.m),fail=m!=null&&(m<pmk||cf),[g,gpa]=(!fail&&m!=null&&g0==='F'&&lowPass())||[g0,gpa0],pn=ab?0:+pos,top=hl&&pn>=1&&pn<=3?'t'+pn:'';
-return`<tr class="${top}${ab?' abs':''}"><td class="ps">${ab?'—':esc(ordV(pos,r.ordP===false))}</td>${rsOn(r)?`<td>${esc(sD(rE(s.rl||'')))}</td>`:''}<td class="nm">${esc(s.n)}</td>${CMP.filter(([k])=>c[k]).map(([k])=>`<td class="${hl&&!ab&&qf(r,s,k)?'fl':''}">${ab?'—':esc(sD(s[k]||'—'))}</td>`).join('')}<td class="${(ab?'ab':hl&&fail?'fl':'')+' mk'}" style="--h:${m==null?0:Math.round(Math.max(0,Math.min(100,m/(+r.full||100)*100)))}">${ab?(SLB()?'অনু.':'Ab'):esc(sD(s.m||'—'))}</td>${c.total?`<td>${m==null?'—':sD(m)+' / '+esc(sD(r.full))}</td>`:''}${c.grade?`<td>${g||'—'}</td>`:''}${c.gpa?`<td>${sD(gpa||'—')}</td>`:''}${c.pm?`<td>${esc(sD(s.pm||'—'))}</td>`:''}${c.prev?`<td>${esc(ordV(s.pp||'—',r.ordPP===false))}</td>`:''}${c.rem?`<td>${esc(SLB()?(MSRB[remOf(r,s,m)]||remOf(r,s,m)):remOf(r,s,m))}</td>`:''}${c.sch?`<td>${ab?'—':esc(SLB()?(MSSB[schOf(r,s,m)]||schOf(r,s,m)||'—'):(schOf(r,s,m)||'—'))}</td>`:''}${c.res?(ab?`<td class="ab">${SLB()?'অনুপস্থিত':'Absent'}</td>`:`<td class="${fail?'fl':'ok'}">${m==null?'—':fail?(SLB()?'ফেল':'Fail'):(SLB()?'পাস':'Pass')}</td>`):''}</tr>`}
+return`<tr class="${top}${ab?' abs':''}"><td class="ps">${ab?'—':esc(ordV(pos,r.ordP===false))}</td>${rsOn(r)?`<td>${esc(sD(rE(s.rl||'')))}</td>`:''}<td class="nm">${esc(s.n)}</td>${CMP.filter(([k])=>c[k]).map(([k])=>`<td class="${hl&&!ab&&qf(r,s,k)?'fl':''}">${ab?'—':esc(sD(s[k]||'—'))}</td>`).join('')}<td class="${(ab?'ab':hl&&fail?'fl':'')+' mk'}" style="--h:${m==null?0:Math.round(Math.max(0,Math.min(100,m/(+r.full||100)*100)))}">${ab?(SLB()?'অনু.':'Ab'):esc(sD(s.m||'—'))}</td>${wtOn(r)?`<td class="wt"><b>${ab||m==null?'—':sD(wtMk(r,m))}</b></td>`:''}${c.total?`<td>${m==null?'—':sD(m)+' / '+esc(sD(r.full))}</td>`:''}${c.grade?`<td>${g||'—'}</td>`:''}${c.gpa?`<td>${sD(gpa||'—')}</td>`:''}${c.pm?`<td>${esc(sD(s.pm||'—'))}</td>`:''}${c.prev?`<td>${esc(ordV(s.pp||'—',r.ordPP===false))}</td>`:''}${c.rem?`<td>${esc(SLB()?(MSRB[remOf(r,s,m)]||remOf(r,s,m)):remOf(r,s,m))}</td>`:''}${c.sch?`<td>${ab?'—':esc(SLB()?(MSSB[schOf(r,s,m)]||schOf(r,s,m)||'—'):(schOf(r,s,m)||'—'))}</td>`:''}${c.res?(ab?`<td class="ab">${SLB()?'অনুপস্থিত':'Absent'}</td>`:`<td class="${fail?'fl':'ok'}">${m==null?'—':fail?(SLB()?'ফেল':'Fail'):(SLB()?'পাস':'Pass')}</td>`):''}</tr>`}
 function wmHTML(r){const op=(+r.wmOp||8)/100;
 const wmFs=(t,fam,L)=>{try{const c=wmHTML.c||(wmHTML.c=document.createElement('canvas').getContext('2d'));c.font=`700 100px ${fam}`;const w=c.measureText(String(t).toUpperCase()).width;return w?Math.max(24,Math.min(84,Math.floor(L/w*100*.95))):84}catch(e){return 84}};
 const WI=INM(r,SLB());if(r.wm==='text'&&WI)return`<div class="wm" style="opacity:${op};--k:${Math.min(2,Math.max(.3,(+r.wmSz||100)/100))};--y:${Math.min(550,Math.max(-550,+r.wmDy||0))}px"><span style="color:var(--sa);font-family:${(TF[r.instFont]||TF.serif)[1]};font-size:${wmFs(WI,(TF[r.instFont]||TF.serif)[1],r.orient==='landscape'?900:640)}px">${esc(WI)}</span></div>`;
@@ -18216,7 +18226,7 @@ if(pm==='top'&&!side&&land&&h1&&h2&&te.length)top+=`<div class="rsx t c3" style=
 top+=sbH('top')+aiH('top');if(pm==='bot'&&!side)bot+=mainH;bot+=row(be)+sbH('bot')+aiH('bot');
 return{side,h1,h2,top,bot:bot?`<div class="rsb">${bot}</div>`:''}}
 function pageHTML(r,rows,pi,total){xlab(r);CURSC=GPRE[r.gsc]||null;const pcp=(+r.padA||+r.padT)?padCaps(r):{t:0,s:0},PA=Math.max(0,Math.min(+r.padA||0,pcp.s,pcp.t)),PT=Math.min(PA+Math.max(0,+r.padT||0),pcp.t);const c=r.cols,gp=(v,d)=>(v==null||v===''||isNaN(+v))?d:+v,first=pi===0,last=pi===total-1,SMB=smBox(r);
-const th=(rsOn(r)?['Post.','Roll','Name']:['Post.','Name']).map(shH);const ql=(k,l)=>'<span class="nw">'+shC(r,k,l)+'</span>'+(num(r[k+'Full'])!=null&&r.hfm!==false?' ('+sD(r[k+'Full'])+')':'');CMP.forEach(([k,l])=>{if(c[k])th.push(ql(k,l))});th.push(shH('Marks'));if(c.total)th.push(shH('Total'));if(c.grade)th.push(shH('Grade'));if(c.gpa)th.push(shH('GPA'));if(c.pm)th.push(SLB()?(BRK?'পূর্বের<br>নম্বর':'পূর্বের নম্বর'):(BRK?'Pre.<br>Marks':'Pre. Marks'));if(c.prev)th.push(SLB()?(BRK?'পূর্বের<br>ক্রম':'পূর্বের ক্রম'):(BRK?'Pre.<br>Position':'Pre. Position'));if(c.rem)th.push(shH('Remarks'));if(c.sch)th.push(shH('Scholarship'));if(c.res)th.push(shH('Result'));
+const th=(rsOn(r)?['Post.','Roll','Name']:['Post.','Name']).map(shH);const ql=(k,l)=>'<span class="nw">'+shC(r,k,l)+'</span>'+(num(r[k+'Full'])!=null&&r.hfm!==false?' ('+sD(r[k+'Full'])+')':'');CMP.forEach(([k,l])=>{if(c[k])th.push(ql(k,l))});th.push(shH('Marks'));if(wtOn(r))th.push('<span class="nw">'+sD(wtOn(r))+'%</span> ('+sD(wtFull(r))+')');if(c.total)th.push(shH('Total'));if(c.grade)th.push(shH('Grade'));if(c.gpa)th.push(shH('GPA'));if(c.pm)th.push(SLB()?(BRK?'পূর্বের<br>নম্বর':'পূর্বের নম্বর'):(BRK?'Pre.<br>Marks':'Pre. Marks'));if(c.prev)th.push(SLB()?(BRK?'পূর্বের<br>ক্রম':'পূর্বের ক্রম'):(BRK?'Pre.<br>Position':'Pre. Position'));if(c.rem)th.push(shH('Remarks'));if(c.sch)th.push(shH('Scholarship'));if(c.res)th.push(shH('Result'));
 const SD=!!(SMB&&first&&SMB.side),top=first?`${SD?'<div class="rshd"><div class="hss">'+SMB.h1+'</div><div class="hsc">':''}${hdw(r,`<div class="inst" data-s="${+r.instSize||30}" style="font-family:${(TF[r.instFont]||TF.serif)[1]};font-size:${+r.instSize||30}px;color:${esc(r.instColor||r.accent||'#0f766e')}"><span>${esc(INM(r,SLB()))||'&nbsp;'}</span></div>`)}${r.exam?`<div class="exam" style="font-size:${+r.examSize||17}px;letter-spacing:${gp(r.examSp,0)}px">${esc(r.exam)}</div>`:''}${SD?'</div><div class="hss">'+SMB.h2+'</div></div>':''}
 <div class="meta"><div><b>${SLB()?'শ্রেণি':'Class'}:</b> ${esc(sD(r.cls))}</div>${r.sec?`<div><b>${SLB()?'শাখা':'Section'}:</b> ${esc(sD(shSec(r.sec)))}</div>`:''}${r.bat?`<div><b>${SLB()?'ব্যাচ':'Batch'}:</b> ${esc(sD(shBat(r.bat)))}</div>`:''}<div><b>${SLB()?'বিষয়':'Subject'}:</b> ${esc(shSub(r.subject))}</div><div><b>${SLB()?'পূর্ণমান':'Full Marks'}:</b> ${esc(sD(r.full))}</div></div>`
 :`<div class="cont">${esc(INM(r,SLB()))}${r.exam?' · '+esc(r.exam):''} · ${SLB()?'শ্রেণি':'Class'} ${esc(sD(r.cls))}${r.sec?' ('+esc(sD(shSec(r.sec)))+')':''}${r.bat?' · '+esc(sD(shBat(r.bat))):''} · ${esc(shSub(r.subject))}</div>`;
@@ -18346,7 +18356,7 @@ const rSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const rOrd=()=>{const n=cur.students.map((_,i)=>i);if(!RSRT||RMD==='o')return n;const rk=ranks(cur);return n.sort((a,b)=>((rk[a]==null?1e9:rk[a])-(rk[b]==null?1e9:rk[b]))||a-b)};
 const rFld=(l,h,w)=>`<div class="fld${w?' wide':''}"><label>${l}</label>${h}</div>`;
 function cardHTML(i){const s=cur.students[i],c=cur.cols,I=(k,x,ph,ex)=>`<input data-k="${k}" data-i="${i}" ${x||''} value="${esc(s[k]==null?'':s[k])}" ${ex||''} ${ph?'placeholder="'+ph+'"':''}>`;
-return `<div class="scd"><div class="sct"><input class="pos" id="p${i}" readonly tabindex="-1"><div class="sctn"><input data-k="n" data-i="${i}" id="nm${i}" value="${esc(s.n)}" placeholder="Name"></div><button type="button" class="abb" id="ab${i}" data-ab="${i}" title="Mark absent">Ab</button>${c.exam?`<button type="button" class="abb fbb" id="fl${i}" data-fl="${i}" title="Mark fail">F</button>`:''}</div><div class="scg">${c.roll?rFld('Roll',`<input data-k="rl" data-i="${i}" value="${esc(rE(s.rl||''))}" placeholder="Roll">`):''}${CMP.filter(([k])=>c[k]).map(([k,l])=>rFld(l,`<input data-k="${k}" data-i="${i}" id="q_${k}${i}" value="${esc(s[k])}" inputmode="decimal" placeholder="${l}">`)).join('')}${rFld('Marks',`<input data-k="m" data-i="${i}" id="mk${i}" value="${esc(s.m)}" inputmode="decimal" placeholder="0" ${anyComp(c)?'readonly tabindex="-1"':''}>`)}${cur.auto?'':rFld('Manual pos',`<input data-k="p" data-i="${i}" value="${esc(s.p)}" inputmode="numeric">`)}${c.pm?rFld('Prev marks',`<input data-k="pm" data-i="${i}" value="${esc(s.pm)}">`):''}${c.prev?rFld('Prev pos',`<input data-k="pp" data-i="${i}" value="${esc(s.pp)}" inputmode="numeric">`):''}${c.rem?rFld('Remarks',`<input data-k="rem" data-i="${i}" id="rem${i}" value="${esc(s.rem)}">`,1):''}${c.sch?rFld('Scholarship',`<input data-k="sch" data-i="${i}" id="sch${i}" value="${esc(s.sch||'')}">`,1):''}</div><div class="sw hide" id="w${i}"></div><div class="sca"><div class="acts"><button data-m="up" data-i="${i}" title="Move up">↑</button><button data-m="dn" data-i="${i}" title="Move down">↓</button><button data-m="rm" data-i="${i}" title="Remove">✕</button></div></div></div>`}
+return `<div class="scd"><div class="sct"><input class="pos" id="p${i}" readonly tabindex="-1"><div class="sctn"><input data-k="n" data-i="${i}" id="nm${i}" value="${esc(s.n)}" placeholder="Name"></div><button type="button" class="abb" id="ab${i}" data-ab="${i}" title="Mark absent">Ab</button>${c.exam?`<button type="button" class="abb fbb" id="fl${i}" data-fl="${i}" title="Mark fail">F</button>`:''}</div><div class="scg">${c.roll?rFld('Roll',`<input data-k="rl" data-i="${i}" value="${esc(rE(s.rl||''))}" placeholder="Roll">`):''}${CMP.filter(([k])=>c[k]).map(([k,l])=>rFld(l,`<input data-k="${k}" data-i="${i}" id="q_${k}${i}" value="${esc(s[k])}" inputmode="decimal" placeholder="${l}">`)).join('')}${rFld('Marks',`<input data-k="m" data-i="${i}" id="mk${i}" value="${esc(s.m)}" inputmode="decimal" placeholder="0" ${anyComp(c)?'readonly tabindex="-1"':''}>`)}${wtOn(cur)?rFld(wtOn(cur)+'% নম্বর',`<input class="wtc" id="wtc${i}" readonly tabindex="-1">`):''}${cur.auto?'':rFld('Manual pos',`<input data-k="p" data-i="${i}" value="${esc(s.p)}" inputmode="numeric">`)}${c.pm?rFld('Prev marks',`<input data-k="pm" data-i="${i}" value="${esc(s.pm)}">`):''}${c.prev?rFld('Prev pos',`<input data-k="pp" data-i="${i}" value="${esc(s.pp)}" inputmode="numeric">`):''}${c.rem?rFld('Remarks',`<input data-k="rem" data-i="${i}" id="rem${i}" value="${esc(s.rem)}">`,1):''}${c.sch?rFld('Scholarship',`<input data-k="sch" data-i="${i}" id="sch${i}" value="${esc(s.sch||'')}">`,1):''}</div><div class="sw hide" id="w${i}"></div><div class="sca"><div class="acts"><button data-m="up" data-i="${i}" title="Move up">↑</button><button data-m="dn" data-i="${i}" title="Move down">↓</button><button data-m="rm" data-i="${i}" title="Remove">✕</button></div></div></div>`}
 function rKeys(){const c=cur.cols,l=CMP.filter(([k])=>c[k]).map(([k,x])=>[k,x]);if(!anyComp(c))l.push(['m','Marks']);return l}
 function colHTML(){const ks=rKeys();if(!ks.some(x=>x[0]===RKS))RKS=ks[0][0];const k=RKS,done=cur.students.filter(s=>String(s[k]==null?'':s[k]).trim()!=='').length;
 return `<div class="rjump">${ks.map(x=>`<button type="button" class="btn s${x[0]===k?' p':''}" data-rk="${x[0]}">${x[1]}</button>`).join('')}</div><div class="rcnt">${done} / ${cur.students.length}</div><div class="rxc">`+rOrd().map(i=>{const s=cur.students[i],id=k==='m'?'mk'+i:'q_'+k+i;return `<div class="kr"><input class="pos" id="p${i}" readonly tabindex="-1"><span class="knm">${esc(s.n)||'—'}</span><input data-k="${k}" data-i="${i}" id="${id}" value="${esc(s[k]==null?'':s[k])}" inputmode="decimal" placeholder="0"><button type="button" class="abb" id="ab${i}" data-ab="${i}" title="Mark absent">Ab</button></div><div class="sw hide" id="w${i}"></div>`}).join('')+`</div>`}
@@ -18362,7 +18372,7 @@ sr.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{RKS=b.dataset.rk;draw
 function rowsTbl(){xlab(cur);const g=rowGrid(),c=cur.cols;
 const head=`<div class="sr h" style="${g};--ro:${c.roll?65:0}px"><span class="stp">Pos</span>${c.roll?'<span class="str">Roll</span>':''}<span class="stn">Name</span>${CMP.filter(([k])=>c[k]).map(([k,l])=>`<span>${l}</span>`).join('')}<span>Marks</span><span>Absent</span>${c.exam?'<span>Fail</span>':''}${cur.auto?'':'<span>Manual pos</span>'}${c.pm?'<span>Prev marks</span>':''}${c.prev?'<span>Prev pos</span>':''}${c.rem?'<span>Remarks</span>':''}${c.sch?'<span>Scholarship</span>':''}<span></span></div>`;
 return head+rOrd().map(i=>{const s=cur.students[i];return `<div class="sr" style="${g};--ro:${c.roll?65:0}px"><input class="pos stp" id="p${i}" readonly tabindex="-1">${c.roll?`<input class="str" data-k="rl" data-i="${i}" value="${esc(rE(s.rl||''))}" placeholder="Roll">`:''}<input class="stn" data-k="n" data-i="${i}" id="nm${i}" value="${esc(s.n)}" placeholder="Name">${CMP.filter(([k])=>c[k]).map(([k,l])=>`<input data-k="${k}" data-i="${i}" id="q_${k}${i}" value="${esc(s[k])}" inputmode="decimal" placeholder="${l}">`).join('')}<input data-k="m" data-i="${i}" id="mk${i}" value="${esc(s.m)}" inputmode="decimal" placeholder="0" ${anyComp(c)?'readonly tabindex="-1"':''}><button type="button" class="abb" id="ab${i}" data-ab="${i}" title="Mark absent">Ab</button>${c.exam?`<button type="button" class="abb fbb" id="fl${i}" data-fl="${i}" title="Mark fail">F</button>`:''}${cur.auto?'':`<input data-k="p" data-i="${i}" value="${esc(s.p)}" inputmode="numeric">`}${c.pm?`<input data-k="pm" data-i="${i}" value="${esc(s.pm)}">`:''}${c.prev?`<input data-k="pp" data-i="${i}" value="${esc(s.pp)}" inputmode="numeric">`:''}${c.rem?`<input data-k="rem" data-i="${i}" id="rem${i}" value="${esc(s.rem)}">`:''}${c.sch?`<input data-k="sch" data-i="${i}" id="sch${i}" value="${esc(s.sch||'')}">`:''}<div class="acts"><button data-m="up" data-i="${i}" title="Move up">↑</button><button data-m="dn" data-i="${i}" title="Move down">↓</button><button data-m="rm" data-i="${i}" title="Remove">✕</button></div></div><div class="sw hide" id="w${i}"></div>`}).join('')}
-function posCells(){const rk=ranks(cur);cur.students.forEach((s,i)=>{const e=$('#p'+i);if(e)e.value=cur.auto?(rk[i]??'—'):'';const q=$('#rem'+i);if(q)q.placeholder=cur.autoRem!==false?autoRem(cur,mv(cur,s),s):'';const q2=$('#sch'+i);if(q2)q2.placeholder=schAuto(cur,mv(cur,s),s)});chk()}
+function posCells(){const rk=ranks(cur);cur.students.forEach((s,i)=>{const e=$('#p'+i);if(e)e.value=cur.auto?(rk[i]??'—'):'';const q=$('#rem'+i);if(q)q.placeholder=cur.autoRem!==false?autoRem(cur,mv(cur,s),s):'';const q2=$('#sch'+i);if(q2)q2.placeholder=schAuto(cur,mv(cur,s),s);const q3=$('#wtc'+i);if(q3){const m=isAb(s.m)?null:mv(cur,s);q3.value=m==null?'—':sD(wtMk(cur,m))}});chk()}
 function chk(){const inf=stuInfo(cur);let bad=0,ab=0;
 inf.forEach((x,i)=>{const a=$('#nm'+i),b=$('#mk'+i),c=$('#ab'+i),w=$('#w'+i);CMP.forEach(([k])=>{const q=$('#q_'+k+i);if(q)q.classList.toggle('bad',!!(x.qb&&x.qb[k]))});if(a)a.classList.toggle('bad',x.nb);if(b)b.classList.toggle('bad',x.mb);if(c)c.classList.toggle('on',x.ab);const fb=$('#fl'+i);if(fb)fb.classList.toggle('on',!!cur.students[i].fl);if(w){w.textContent=x.e.join(' · ');w.classList.toggle('hide',!x.e.length)}if(x.e.length)bad++;if(x.ab)ab++});
 const sm=$('#chs');if(sm)sm.innerHTML=(bad?`<span class="pl r">${bad} to check</span>`:'<span class="pl g">No problems</span>')+`<span class="pl y">${ab} absent</span><span class="pl n">${ranks(cur).filter(x=>x!=null).length} ranked</span>`}
@@ -18428,7 +18438,7 @@ const SL=(k,l,mn,mx,u,d)=>{const v=r[k]==null||r[k]===''?d:r[k];return`<div clas
 const SEL=(k,l,o)=>`<div><label>${l}</label><select data-f="${k}">${o.map(([v,t])=>`<option value="${v}" ${r[k]===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
 const F=(k,l,w,t,ph)=>`<div class="${w?'w':''}"><label>${l}</label><input data-f="${k}" value="${esc(k==='inst'?instEnV(r):k==='instBn'?instBnV(r):r[k])}" placeholder="${esc(ph||'')}" ${t?`type="${t}"`:''}></div>`;
 $('#main').innerHTML=`<div id="mtop"><button class="btn s" data-px="bk">← Back</button><div class="seg" id="pane"><button type="button" data-pn="edit">✏️ Edit</button><button type="button" data-pn="prev">👁 Preview</button></div></div><div class="bar edbar"><button class="btn" id="bk">← Back</button><button class="btn p" id="sv">Save Result</button><button class="btn" id="rv">Review</button><button class="btn" id="dw">Download Result</button><button class="btn" id="msb">👤 Marksheets</button><button class="btn" id="un">↶ Undo</button><button class="btn" id="re">↷ Redo</button><button class="btn" id="lk">🔒 Lock Result</button><button class="btn" id="tp">Save as template</button><span class="sp" id="ss">All changes saved ✓</span></div>
-<div id="lkb" class="hide">🔒 This result is locked. Nothing can be changed until you press Unlock.</div><div class="ed" data-pane="${PANE}"><div id="lcol"><div class="panel acc ${op('hdr')}" data-acc="hdr"><button type="button" class="acch"><span>📝 Header information</span><i></i></button><div class="accb"><div class="fg">${F('inst','Institution name (English)',1,'',__IN.i.en)}${F('instBn','Institution name (Bangla)',1,'',DEF.inst)}${S('instSize','Institution name size',16,60,30)}<div><label>Institution name colour</label><input type="color" data-f="instColor" value="${esc(r.instColor)}" style="padding:2px;height:38px"></div>${F('exam','Exam name',1,'','Type the exam name, e.g. Monthly Examination')}${S('examSize','Exam name size',10,36,17)}${S('examSp','Exam name letter spacing',0,8,0)}${F('cls','Class')}${F('subject','Subject')}${F('sec','Section (optional)',0,0,'e.g. A, B')}${F('bat','Batch (optional)',0,0,'e.g. Morning')}${F('full','Full marks')}${F('date','Date (above the line, left)')}${F('dname','Director name (above the line, right)')}${F('head','Signature title (right)')}<div><label>Theme colour</label><input type="color" data-f="accent" value="${esc(r.accent||'#0f766e')}" style="padding:2px;height:38px"></div></div></div></div>
+<div id="lkb" class="hide">🔒 This result is locked. Nothing can be changed until you press Unlock.</div><div class="ed" data-pane="${PANE}"><div id="lcol"><div class="panel acc ${op('hdr')}" data-acc="hdr"><button type="button" class="acch"><span>📝 Header information</span><i></i></button><div class="accb"><div class="fg">${F('inst','Institution name (English)',1,'',__IN.i.en)}${F('instBn','Institution name (Bangla)',1,'',DEF.inst)}${S('instSize','Institution name size',16,60,30)}<div><label>Institution name colour</label><input type="color" data-f="instColor" value="${esc(r.instColor)}" style="padding:2px;height:38px"></div>${F('exam','Exam name',1,'','Type the exam name, e.g. Monthly Examination')}${S('examSize','Exam name size',10,36,17)}${S('examSp','Exam name letter spacing',0,8,0)}${F('cls','Class')}${F('subject','Subject')}${F('sec','Section (optional)',0,0,'e.g. A, B')}${F('bat','Batch (optional)',0,0,'e.g. Morning')}${F('full','Full marks')}${__IN.cur?wtBox(r):''}${F('date','Date (above the line, left)')}${F('dname','Director name (above the line, right)')}${F('head','Signature title (right)')}<div><label>Theme colour</label><input type="color" data-f="accent" value="${esc(r.accent||'#0f766e')}" style="padding:2px;height:38px"></div></div></div></div>
 <div class="panel acc ${op('tbl')}" data-acc="tbl" style="margin-top:12px"><button type="button" class="acch"><span>📊 Result table</span><i></i></button><div class="accb">
 <div class="sacc ${sop('cols')}" data-sa="cols"><button type="button" class="sach"><span>☑️ Columns</span><i></i></button><div class="sab"><div class="chk"><label><input type="checkbox" id="au" ${r.auto?'checked':''}> Auto Position</label>${COLS.map(([k,l])=>`<label><input type="checkbox" data-c="${k}" ${r.cols[k]?'checked':''} ${(k==='total'&&r.orient!=='landscape'&&!r.cols[k])?'disabled':''}> ${l}</label>`).join('')}<label id="rsl" class="${r.cols.roll?'':'hide'}"><input type="checkbox" id="rs" ${r.rsh!==false?'checked':''} ${r.orient==='landscape'?'':'disabled'}> Show Roll on the sheet</label><label id="arl" class="${r.cols.rem?'':'hide'}"><input type="checkbox" id="ar" ${r.autoRem!==false?'checked':''}> Auto remarks</label><label><input type="checkbox" id="hfm" ${r.hfm!==false?'checked':''}> Show full marks in column headers, e.g. (100)</label><label><input type="checkbox" id="ordp" ${r.ordP!==false?'checked':''}> Position as 1st, 2nd, 3rd</label><label><input type="checkbox" id="ordpp" ${r.ordPP!==false?'checked':''}> Previous position as 1st, 2nd, 3rd</label></div><div id="orh" class="${r.orient==='landscape'?'hide':''}" style="color:var(--mut);font-size:12.5px;margin:-4px 0 12px">Total works in Landscape only. Roll can be typed in both; it is shown on the sheet only in Landscape when “Show Roll on the sheet” is on. MCQ, CQ and Practical work in both.</div></div></div>
 <div id="schbox" class="sacc ${sop('sch')} ${r.cols.sch?'':'hide'}" data-sa="sch"><button type="button" class="sach"><span>🎓 Scholarship rules</span><i></i></button><div class="sab"><div class="seg" id="schm" style="display:flex;margin:8px 0"><button type="button" data-sm2="p" class="${r.schM==='n'?'':'on'}" style="flex:1">Percentage Scholarship</button><button type="button" data-sm2="n" class="${r.schM==='n'?'on':''}" style="flex:1">Number Scholarship</button></div><div id="schd" style="color:var(--mut);font-size:12.5px;margin:4px 0 6px"></div><div id="schl"></div><div class="bar" style="margin:6px 0 8px"><button type="button" class="btn s" id="schA">+ Add level</button></div><div class="fg"><div><label>Otherwise show</label><input id="schE" value="${esc(r.schE??'Not applied')}"></div><label style="display:flex;gap:6px;align-items:center;color:var(--ink);margin:0;padding-top:20px"><input type="checkbox" id="schF" style="width:auto" ${r.schF!==false?'checked':''}> Failed students get no scholarship</label></div></div></div>
@@ -18483,6 +18493,7 @@ function schUI(){const b=$('#schl');if(!b)return;const nm=r.schM==='n',K=nm?'sch
 schUI();$('#schA').onclick=()=>{const K=r.schM==='n'?'schN':'schR';if(!Array.isArray(r[K]))r[K]=[];if(r[K].length>=3)return;r[K].push({min:'',l:''});schUI();posCells();touch(1)};
 document.querySelectorAll('#schm [data-sm2]').forEach(e=>e.onclick=()=>{if(r.locked)return;const v=e.dataset.sm2;if((r.schM==='n'?'n':'p')===v)return;r.schM=v;schUI();posCells();touch(1)});
 const fe=document.querySelector('[data-f="full"]');if(fe)fe.addEventListener('input',()=>{if(r.schM==='n')schUI()});
+{const ws=$('#wtT'),wv=$('#wtV'),up=()=>{const h=$('#wtH');if(h)h.innerHTML=wtHint(r);if($('#wtH'))drawRows()};if(ws){ws.addEventListener('change',()=>{r.xt=ws.value;const d=(XTY.find(x=>x[0]===ws.value)||[])[2];if(d!==''&&d!=null){r.wt=String(d);wv.value=r.wt}touch(1);up()});wv.addEventListener('input',up);if(fe)fe.addEventListener('input',up)}}
 $('#schE').oninput=e=>{r.schE=e.target.value;posCells();touch(1)};$('#schF').onchange=e=>{r.schF=e.target.checked;posCells();touch(1)};
 const add=n=>{for(let i=0;i<n;i++)r.students.push({n:'',m:'',pp:''});drawRows();touch(1)};
 $('#as').onclick=()=>add(1);$('#am').onclick=()=>add(5);
@@ -18789,6 +18800,7 @@ function msPro(r,d,x,o,q){
  const perG=(!comps.length||isSubj)&&(o.gr||o.gp);
  const tb=`<table class="mx-t"><tr><th style="width:2.6em">${L('ক্রম','No.')}</th><th class="l">${comps.length&&!isSubj?L('অংশ','Part'):T.sub}</th><th>${T.full}</th><th>${T.marks}</th><th>${L('সর্বোচ্চ','Highest')}</th>${perG&&o.gp?`<th>${T.gpa}</th>`:''}${perG&&o.gr?`<th>${T.grade}</th>`:''}</tr>${rows.map((c,i)=>{const g=rowG(c),top=!ab&&c.v!=null&&c.hi!=null&&c.v===c.hi&&c.v>0;return`<tr><td>${D(i+1)}</td><td class="l">${esc(c.n)}</td><td>${c.full!=null?D(c.full):'—'}</td><td class="m${!ab&&c.bad?' bd':''}">${ab||c.raw===''||c.raw==null?'—':esc(D(comps.length?c.raw:Math.round(c.raw*100)/100))}</td><td class="h">${c.hi==null?'—':fm(c.hi)}${top?' ★':''}</td>${perG&&o.gp?`<td>${esc(D(g[1]||'—'))}</td>`:''}${perG&&o.gr?`<td class="g">${esc(g[0]||'—')}</td>`:''}</tr>`}).join('')}</table>`;
  const sum=[[T.total,ab?`<span class="f">${T.A}</span>`:`${fm(x.m)} / ${D(F)}`]];
+ if(wtOn(r))sum.push([D(wtOn(r))+'% '+(bn?'নম্বর':'marks'),ab||x.m==null?'—':`${fm(wtMk(r,x.m))} / ${D(wtFull(r))}`]);
  if(o.gp)sum.push([T.gpa,ab?'—':esc(D(x.gp||'—'))]);
  if(o.gr)sum.push([T.grade,ab?'—':esc(x.g||'—')]);
  sum.push([T.pos+(o.st?` (${D(N)} ${L('জনে','total')})`:''),ab||!pn?'—':ORD(pn)]);
@@ -18838,7 +18850,7 @@ function msHistory(r,x,o,ex){const nm=nk(x.s.n),als=[nm];try{(window.smNameAlias
    sub=msSubjName(c.lb||c.l);F=c.full;m=num(c.v);const sv=CURSC;CURSC=GPRE[e.q.gsc]||null;g=m==null?'':(c.bad?'F':gradeOf(m,F)[0]);CURSC=sv;fail=!!c.bad;pos=0;
    const vs=e.dd.list.filter(z=>!z.ab).map(z=>z.comps[i]&&num(z.comps[i].v)).filter(v=>v!=null&&!isNaN(v));av=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null;N=vs.length}
   if(!ab&&(m==null||isNaN(m)))return;
-  out.push({id:e.q.id,exam:e.q.exam||'',date:e.q.date||'',t:e.t,sub,m,F,ab,g,pos:ab?0:pos,N,fail,p:ab?null:Math.round(m/F*1000)/10,a:av!=null?Math.round(av/F*1000)/10:null})});
+  out.push({wp:wtOn(e.q),wv:wtOn(e.q)&&!ab?wtMk(e.q,m):null,id:e.q.id,exam:e.q.exam||'',date:e.q.date||'',t:e.t,sub,m,F,ab,g,pos:ab?0:pos,N,fail,p:ab?null:Math.round(m/F*1000)/10,a:av!=null?Math.round(av/F*1000)/10:null})});
  let prev=null;out.forEach(h=>{h.d=(h.p!=null&&prev!=null)?Math.round((h.p-prev)*10)/10:null;if(h.p!=null)prev=h.p});return out}
 function msCmbChart(h,col,D,bn){const pts=h.filter(z=>z.p!=null).slice(-10),n=pts.length;if(n<2)return '';
  const W=720,H=190,L=34,Rr=20,Tp=30,B=40,X=i=>L+18+i*(W-L-Rr-36)/(n-1),Y=v=>Tp+(H-Tp-B)*(1-v/100),sh=(t,k)=>{t=String(t||'');return t.length>k?t.slice(0,k-1)+'…':t},k=n<=5?16:n<=7?12:9;
@@ -18858,7 +18870,7 @@ function msCombo(r,d,i,o){const T=MST[o.lang],bn=o.lang==='bn',L=(a,b)=>bn?a:b,D
  const kp=(k,v,sm)=>`<div><small>${k}</small><b>${v}</b><em>${sm||'&nbsp;'}</em></div>`;
  const kpis=`<div class="mc-kp">${kp(L('সর্বশেষ পরীক্ষা','Latest exam'),last?D(last.p)+'%':'—',last&&last.d!=null?dl(last.d):'')}${kp(L('শুরু থেকে পরিবর্তন','Since first'),chg==null?'—':dl(chg),pr.length>1?D(first.p)+'% → '+D(last.p)+'%':'')}${kp(L('সবচেয়ে ভালো','Best'),best?D(best.p)+'%':'—',best?esc(best.exam):'')}${kp(L('পরীক্ষা দিয়েছে','Exams taken'),D(pr.length)+' / '+D(h.length),h.length>pr.length?D(h.length-pr.length)+L('টিতে অনুপস্থিত',' absent'):L('সবগুলোতে উপস্থিত','none missed'))}</div>`;
  const showPos=o.st!=null&&h.some(z=>z.pos),showSub=!one;
- const tb=`<table class="mx-t"><tr><th style="width:2.2em">${L('ক্রম','No.')}</th><th class="l">${L('পরীক্ষা','Exam')}</th>${showSub?`<th>${T.sub}</th>`:''}<th>${T.marks}</th><th>${L('শতাংশ','Percent')}</th><th>${L('আগের থেকে','Change')}</th><th>${T.grade}</th><th>${L('ক্লাস গড়','Class avg')}</th>${showPos?`<th>${T.pos}</th>`:''}</tr>${h.map((z,k)=>`<tr><td>${D(k+1)}</td><td class="l">${esc(z.exam)}${z.date?`<small>${esc(D(z.date))}</small>`:''}</td>${showSub?`<td>${esc(z.sub?msSubTx(z.sub,bn):L('সব','All'))}</td>`:''}${z.ab?`<td colspan="4" class="f">${T.A}</td>`:`<td>${D(Math.round(z.m*100)/100)}/${D(z.F)}</td><td class="m${z.fail?' bd':''}">${D(z.p)}%</td><td>${dl(z.d)}</td><td class="g">${esc(z.g||'—')}</td>`}<td class="h">${z.a==null?'—':D(z.a)+'%'}</td>${showPos?`<td>${z.pos?ORD(z.pos):'—'}</td>`:''}</tr>`).join('')}</table>`;
+ const tb=`<table class="mx-t"><tr><th style="width:2.2em">${L('ক্রম','No.')}</th><th class="l">${L('পরীক্ষা','Exam')}</th>${showSub?`<th>${T.sub}</th>`:''}<th>${T.marks}</th>${h.some(z=>z.wp)?`<th>${L('যোগ হবে','Counted')}</th>`:''}<th>${L('শতাংশ','Percent')}</th><th>${L('আগের থেকে','Change')}</th><th>${T.grade}</th><th>${L('ক্লাস গড়','Class avg')}</th>${showPos?`<th>${T.pos}</th>`:''}</tr>${h.map((z,k)=>`<tr><td>${D(k+1)}</td><td class="l">${esc(z.exam)}${z.date?`<small>${esc(D(z.date))}</small>`:''}</td>${showSub?`<td>${esc(z.sub?msSubTx(z.sub,bn):L('সব','All'))}</td>`:''}${z.ab?`<td colspan="${h.some(q=>q.wp)?5:4}" class="f">${T.A}</td>`:`<td>${D(Math.round(z.m*100)/100)}/${D(z.F)}</td>${h.some(q=>q.wp)?`<td>${z.wp?D(z.wv)+' <small>('+D(z.wp)+'%)</small>':'—'}</td>`:''}<td class="m${z.fail?' bd':''}">${D(z.p)}%</td><td>${dl(z.d)}</td><td class="g">${esc(z.g||'—')}</td>`}<td class="h">${z.a==null?'—':D(z.a)+'%'}</td>${showPos?`<td>${z.pos?ORD(z.pos):'—'}</td>`:''}</tr>`).join('')}</table>`;
  const ch=o.ptn?msCmbChart(h,col,D,bn):'';
  const bar=(n,p)=>`<div class="mx-cr"><span>${esc(n)}</span><div><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div><b>${D(p)}%</b></div>`;
  const bySub=subs.map(n=>{const v=pr.filter(z=>z.sub===n).map(z=>z.p);return v.length?[msSubTx(n,bn),r1(v.reduce((a,b)=>a+b,0)/v.length)]:null}).filter(Boolean);
@@ -18877,7 +18889,7 @@ function msCombo(r,d,i,o){const T=MST[o.lang],bn=o.lang==='bn',L=(a,b)=>bn?a:b,D
  const SC=mono?['#111111']:['#1d4ed8','#b45309','#047857','#7c3aed','#be123c','#0e7490','#4d7c0f','#a21caf'];
  const spark=(list,c)=>{const p=list.slice(-6),n=p.length;if(n<2||!o.ptn)return'';const X=k=>18+k*264/(n-1),Y=v=>18+(1-v/100)*42;return`<svg viewBox="0 0 300 66" xmlns="http://www.w3.org/2000/svg"><polyline points="${p.map((z,k)=>X(k)+','+Y(z.p)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/>${p.map((z,k)=>`<circle cx="${X(k)}" cy="${Y(z.p)}" r="3.6" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${X(k)}" y="${Y(z.p)-7}" font-size="11" text-anchor="middle" font-weight="700" fill="#14213d">${D(z.p)}%</text>`).join('')}</svg>`};
  const gH=!grouped?'':(()=>{const g=groups.map(([n,hs],k)=>{const p=hs.filter(z=>z.p!=null),l=p[p.length-1],c=SC[k%SC.length];return{n:esc(msSubTx(n,bn)),hs,p,l,c,av:r1(p.reduce((a,z)=>a+z.p,0)/p.length),ch:p.length>1?r1(l.p-p[0].p):null}});
-  return`<div class="mc-ov">${g.map(z=>`<div style="--sc:${z.c}"><small>${z.n}</small><b>${D(z.l.p)}%</b><em>${z.ch==null?'&nbsp;':dl(z.ch)}</em></div>`).join('')}</div><div class="mc-sg${g.length<3?' one':''}">${g.map(z=>`<div class="mc-s" style="--sc:${z.c}"><h6>${z.n}<span>${L('গড়','Avg')} ${D(z.av)}%</span></h6><table><tr><th class="l">${L('পরীক্ষা','Exam')}</th><th>${T.marks}</th><th>%</th><th>${L('পরিবর্তন','Change')}</th></tr>${z.hs.slice(-5).map(e=>`<tr><td class="l">${esc(e.exam)}</td>${e.ab?`<td colspan="3" class="f">${T.A}</td>`:`<td>${D(Math.round(e.m*100)/100)}/${D(e.F)}</td><td class="${e.fail?'f':''}"><b>${D(e.p)}%</b></td><td>${dl(e.d)}</td>`}</tr>`).join('')}</table>${spark(z.p,z.c)}</div>`).join('')}</div>`})();
+  return`<div class="mc-ov">${g.map(z=>`<div style="--sc:${z.c}"><small>${z.n}</small><b>${D(z.l.p)}%</b><em>${z.ch==null?'&nbsp;':dl(z.ch)}</em></div>`).join('')}</div><div class="mc-sg${g.length<3?' one':''}">${g.map(z=>`<div class="mc-s" style="--sc:${z.c}"><h6>${z.n}<span>${L('গড়','Avg')} ${D(z.av)}%</span></h6><table><tr><th class="l">${L('পরীক্ষা','Exam')}</th><th>${T.marks}</th>${z.hs.some(q=>q.wp)?`<th>${L('যোগ হবে','Counted')}</th>`:''}<th>%</th><th>${L('পরিবর্তন','Change')}</th></tr>${z.hs.slice(-5).map(e=>`<tr><td class="l">${esc(e.exam)}</td>${e.ab?`<td colspan="${z.hs.some(q=>q.wp)?4:3}" class="f">${T.A}</td>`:`<td>${D(Math.round(e.m*100)/100)}/${D(e.F)}</td>${z.hs.some(q=>q.wp)?`<td>${e.wp?D(e.wv):'—'}</td>`:''}<td class="${e.fail?'f':''}"><b>${D(e.p)}%</b></td><td>${dl(e.d)}</td>`}</tr>`).join('')}</table>${spark(z.p,z.c)}</div>`).join('')}</div>`})();
  const body=h.length?`${kpis}${grouped?gH:tb}${ch&&!grouped?`<div class="mx-bx mc-ch"><h5>${L('অগ্রগতির গ্রাফ','Progress over exams')}</h5>${ch}</div>`:''}${(sb&&!grouped)||atH?`<div class="mx-two${sb&&atH&&!grouped?'':' one'}">${grouped?'':sb}${atH}</div>`:''}${o.bdg&&!grouped?fz:''}<div class="ms-nt"><b>${own?T.cmt:L('সারকথা','Summary')}:</b> ${esc(cm)}</div>${o.note?`<div class="ms-nt"><b>${T.nt}:</b> ${esc(o.note)}</div>`:''}`:`<div class="mc-no">${L('কোনো পরীক্ষা বাছাই করা নেই, বা বাছাই করা পরীক্ষায় এই ছাত্রের নম্বর নেই।','No marks for this student in the selected exams.')}</div>`;
  return`<div class="msp msx mxc x-${kind}${o.size==='a5'?' ms-a5':''}${o.ori==='l'?' ms-ls':''}" style="--rp:.95em;--k:${Math.round(o.zt*(o.ori==='l'?1:1.05))/100};--tz:${o.zr/100}${!mono&&o.col?`;--c:${o.col};--t:${msMix(o.col,.92)}`:''}">${wmH}<div class="mx-fr">${hd}<div class="mx-top"><div class="mx-inf">${inf.map(([k,v,w])=>`<div class="${w?'w':''}"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>${ring}</div><div class="mx-body"><div class="mx-col">${body}</div></div><div class="ms-sg">${sg}</div></div></div>`}
 /* exam picker under the student selector */
@@ -18903,6 +18915,7 @@ function msBits(r,d,i,o,q){
  const pct=!ab&&x.m!=null?Math.round(x.m/F*1000)/10:null;
  const res=ab?T.A:x.m==null?'—':x.fail?T.F:T.P,posT=ab||!pn?'—':ORD(pn);
  const sum=[[T.marks,ab?T.A:`${fm(x.m)} / ${D(F)}`]];
+ if(wtOn(r))sum.push([D(wtOn(r))+'% '+L('নম্বর','marks'),ab||x.m==null?'—':`${fm(wtMk(r,x.m))} / ${D(wtFull(r))}`]);
  if(o.gp)sum.push([T.gpa,ab?'—':esc(D(x.gp||'—'))]);
  if(o.gr)sum.push([T.grade,ab?'—':esc(x.g||'—')]);
  sum.push([T.pos,posT+(o.st&&pn&&!ab?` <small>/ ${D(N)}</small>`:'')]);
@@ -19002,6 +19015,7 @@ function msPage(r,d,i,o){
  const pm=num(s.pm),pp=num(s.pp),rt=x.rem?(bn?(MSRB[x.rem]||x.rem):x.rem):'';
  const rs=ab?`<span class="ab">${T.A}</span>`:x.m==null?'—':x.fail?`<span class="f">${T.F}</span>`:`<span class="ok">${T.P}</span>`;
  const kv=[[T.marks,ab?'<span class="ab">Ab</span>':`<span class="${x.fail?'f':''}">${fm(x.m)}</span>`]];
+ if(wtOn(r))kv.push([D(wtOn(r))+'% '+(bn?'নম্বর':'marks'),ab||x.m==null?'—':`${fm(wtMk(r,x.m))} / ${D(wtFull(r))}`]);
  if(o.gr)kv.push([T.grade,ab?'—':esc(x.g||'—')]);
  if(o.gp)kv.push([T.gpa,ab?'—':esc(D(x.gp||'—'))]);
  kv.push([T.pos,ab||!pn?'—':`${o.md&&pn<4?`<span class="ms-md md${pn}">${bn?ordBnG(pn):ordEnG(pn)}</span>`:`<span class="ms-ps${pn<4?' p'+pn:''}">${bn?ordBnG(pn):ordEnG(pn)}</span>`}${o.st?` <small>/ ${D(N)}</small>`:''}`]);
@@ -19123,8 +19137,8 @@ async function msFonts(o){const fam=[o.font&&TF[o.font]?TF[o.font][1].split(',')
  try{await Promise.all(fam.flatMap(f=>[400,600,700].map(w=>document.fonts.load(w+' 16px '+f,'Aa আ১'))));await document.fonts.ready}catch(e){}}
 async function msExport(kind){const r=MS.r,o0=msOpt(r),d=msData(r),all=kind.startsWith('all')||kind==='print',half=!o0.cmb&&o0.tpl==='y-half',o=half&&!all?Object.assign({},o0,{solo:kind==='pdf'?'pg':'img'}):o0,idx=all?d.list.map((_,j)=>j).filter(j=>!half||j%2===0):[MS.i];
  if(kind==='gwa'||kind==='gall'){if(!window.smGSheet)return toast('Module missing');const smg=window.smGuardian,bD=v=>String(v).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]),sub=r.subject||'';
-  const mk=x=>{const gi=smg?(smg(r.cls,x.s.n)||(x.s.nb?smg(r.cls,x.s.nb):null)):null,body=x.ab?'পরীক্ষায় অনুপস্থিত ছিল।':x.m==null?'নম্বর এখনো দেওয়া হয়নি।':`প্রাপ্ত নম্বর: ${bD(Math.round(x.m*100)/100)}/${bD(d.F)}\nগ্রেড: ${x.g||'—'} | GPA: ${bD(x.gp||'—')}${x.pos?'\nপজিশন: '+ordBnG(x.pos)+' (মোট '+bD(d.st.present)+' জনের মধ্যে)':''}${x.rem?'\nমন্তব্য: '+x.rem:''}`;
-   return{n:x.s.n,p:gi?gi.phone:'',msg:(gi&&gi.sms)?`${x.s.nb||x.s.n}: ${[r.exam,sub].filter(Boolean).join(' ')} — ${x.ab?'পরীক্ষায় অনুপস্থিত':x.m==null?'নম্বর দেওয়া হয়নি':'নম্বর '+bD(Math.round(x.m*100)/100)+'/'+bD(d.F)+', গ্রেড '+(x.g||'—')+(x.pos?', পজিশন '+ordBnG(x.pos):'')}। — ${gi.sig}`:`আসসালামু আলাইকুম${gi&&gi.guardian?', '+gi.guardian:''}।\n${instBnV(r)||''}\n${[r.exam,r.cls?'শ্রেণি '+bD(r.cls):''].filter(Boolean).join(' — ')}${sub?'\nবিষয়: '+sub:''}\nশিক্ষার্থী: ${x.s.nb||x.s.n}\n${body}\n\nধন্যবাদ।`}};
+  const mk=x=>{const gi=smg?(smg(r.cls,x.s.n)||(x.s.nb?smg(r.cls,x.s.nb):null)):null,body=x.ab?'পরীক্ষায় অনুপস্থিত ছিল।':x.m==null?'নম্বর এখনো দেওয়া হয়নি।':`প্রাপ্ত নম্বর: ${bD(Math.round(x.m*100)/100)}/${bD(d.F)}${wtOn(r)?'\n'+wtTxt(r,x.m,true):''}\nগ্রেড: ${x.g||'—'} | GPA: ${bD(x.gp||'—')}${x.pos?'\nপজিশন: '+ordBnG(x.pos)+' (মোট '+bD(d.st.present)+' জনের মধ্যে)':''}${x.rem?'\nমন্তব্য: '+x.rem:''}`;
+   return{n:x.s.n,p:gi?gi.phone:'',msg:(gi&&gi.sms)?`${x.s.nb||x.s.n}: ${[r.exam,sub].filter(Boolean).join(' ')} — ${x.ab?'পরীক্ষায় অনুপস্থিত':x.m==null?'নম্বর দেওয়া হয়নি':'নম্বর '+bD(Math.round(x.m*100)/100)+'/'+bD(d.F)+(wtOn(r)?', '+wtTxt(r,x.m,true):'')+', গ্রেড '+(x.g||'—')+(x.pos?', পজিশন '+ordBnG(x.pos):'')}। — ${gi.sig}`:`আসসালামু আলাইকুম${gi&&gi.guardian?', '+gi.guardian:''}।\n${instBnV(r)||''}\n${[r.exam,r.cls?'শ্রেণি '+bD(r.cls):''].filter(Boolean).join(' — ')}${sub?'\nবিষয়: '+sub:''}\nশিক্ষার্থী: ${x.s.nb||x.s.n}\n${body}\n\nধন্যবাদ।`}};
   if(kind==='gwa'){const it=mk(d.list[MS.i]);if(!it.p)toast('প্রোফাইলে অভিভাবকের নম্বর নেই — কন্ট্যাক্ট বেছে নাও');smOpenWa(it.p,it.msg)}else smGSheet('অভিভাবকদের বার্তা',d.list.map(mk));return}
  const fn=j=>`Marksheet_${msSf(d.list[j].s.n)}_${msSf(r.exam)||'Result'}`,ls=o.ori==='l',a5=o.size==='a5';
  if(kind==='print'){let ps=document.getElementById('pgs');if(!ps){ps=document.createElement('style');ps.id='pgs';document.head.appendChild(ps)}ps.textContent='@media print{@page{size:'+(a5?'A5':'A4')+(ls?' landscape':' portrait')+';margin:0}}';
@@ -20037,8 +20051,8 @@ function rsQuick(r){
  let flt='p',TT=tpl();
  const fill=(t,z)=>{const x=z.x,F=d.F,pc=x.m!=null?Math.round(x.m/F*1000)/10:'',pn=+x.pos||0,N=v=>BNL?bn(v):String(v);
   const V={name:z.st.n,class:BNL?bn(r.cls||z.st.c||''):String(r.cls||z.st.c||''),exam:r.exam||'',total:x.m!=null?N(rs2(x.m)):'',full:N(F),percent:pc!==''?N(pc):'',grade:x.g||'—',position:pn&&!x.ab?(BNL?ordBn(pn):ordEn(pn)):'—',result:x.ab?(BNL?'অনুপস্থিত':'Absent'):x.fail?(BNL?'অকৃতকার্য':'Fail'):(BNL?'উত্তীর্ণ':'Pass'),inst:inst()},B={name:'নাম',class:'শ্রেণি',exam:'পরীক্ষা',total:'মোট',full:'পূর্ণমান',percent:'শতাংশ',grade:'গ্রেড',position:'অবস্থান',result:'ফলাফল',inst:'প্রতিষ্ঠান'};
-  let o=t;Object.keys(V).forEach(k=>{const val=k==='class'||k==='exam'||k==='name'?String(V[k]):String(V[k]);o=o.split('{'+k+'}').join(val).split('{'+B[k]+'}').join(val)});return o};
- const smsOf=z=>{const x=z.x,pn=+x.pos||0,N=v=>BNL?bn(v):String(v),ex=r.exam||'';return (x.ab?(shN(r,x.s.n)+' — '+ex+(BNL?' পরীক্ষায় অনুপস্থিত':' absent')):(shN(r,x.s.n)+' — '+ex+': '+N(rs2(x.m))+'/'+N(d.F)+(x.g?', '+x.g:'')+(pn?(BNL?', '+ordBn(pn)+' স্থান':', '+ordEn(pn)+' position'):'')+(x.fail?(BNL?' (অকৃতকার্য)':' (Fail)'):'')))+' — '+smsSig()};
+  let o=t;Object.keys(V).forEach(k=>{const val=k==='class'||k==='exam'||k==='name'?String(V[k]):String(V[k]);o=o.split('{'+k+'}').join(val).split('{'+B[k]+'}').join(val)});const w=x.ab?'':wtTxt(r,x.m,BNL);return w?o+' ('+w+')':o};
+ const smsOf=z=>{const x=z.x,pn=+x.pos||0,N=v=>BNL?bn(v):String(v),ex=r.exam||'';return (x.ab?(shN(r,x.s.n)+' — '+ex+(BNL?' পরীক্ষায় অনুপস্থিত':' absent')):(shN(r,x.s.n)+' — '+ex+': '+N(rs2(x.m))+'/'+N(d.F)+(x.g?', '+x.g:'')+(pn?(BNL?', '+ordBn(pn)+' স্থান':', '+ordEn(pn)+' position'):'')+(x.fail?(BNL?' (অকৃতকার্য)':' (Fail)'):'')+(wtOn(r)&&x.m!=null?', '+wtTxt(r,x.m,BNL):'')))+' — '+smsSig()};
  const msgOf=(z,sms)=>sms?smsOf(z):z.x.ab?fill(RQD[BNL?'abn':'aen'],z):fill(TT,z);
  sheet(`<h3>📋 পাঠানোর তালিকা</h3><p class="sub">নিচে প্রতিজনের পাশে চাপলে তার অভিভাবকের WhatsApp/SMS বার্তা-সহ খুলবে। নিজে থেকে কিছু যাবে না — পাঠাতে তুমি WhatsApp/SMS অ্যাপে ‘পাঠান’ চাপবে।</p><div id="rq_b"></div>`,box=>{
   const B=box.querySelector('#rq_b');
@@ -21484,7 +21498,7 @@ const bkCats=[
  ['tc','👩‍🏫 শিক্ষক ও তাদের হাজিরা/বেতন',['tc','tat','ttr'],m=>bkLen(m.tc),'জন']];
 const bkSmUsed=new Set(bkCats.flatMap(c=>c[2]));
 const bkGroups=[
- ['res','🏆 রেজাল্ট',k=>['trsm_results','trsm_rosters','trsm_remarks'].includes(k),d=>bkLen(bkJ(d.trsm_results)),'টি'],
+ ['res','🏆 রেজাল্ট',k=>['trsm_results','trsm_rosters','trsm_remarks','trsm_annual'].includes(k),d=>bkLen(bkJ(d.trsm_results)),'টি'],
  ['not','📢 নোটিশ',k=>k==='trsm_notices',d=>bkLen(bkJ(d.trsm_notices)),'টি'],
  ['rt','🗓 রুটিন',k=>k==='trsm_routines',d=>bkLen(bkJ(d.trsm_routines)),'টি'],
  ['ph','🖼 ছাত্রের ছবি',k=>k==='trsm_x2',d=>Object.keys((bkJ(d.trsm_x2)||{}).ph||{}).length,'টি'],
@@ -21556,6 +21570,8 @@ function bkSheet(){
 /* ---------- হোম ---------- */
 /* ---------- নতুন কী আছে (আপডেটের তালিকা ও পপআপ) ---------- */
 const NW=[
+{v:'v302',d:'২৫ ডিসেম্বর ২০২৬',t:['বার্ষিক ফল: ৮টি আলাদা ডিজাইনের ব্যক্তিগত মার্কশীট — সব পরীক্ষার বিষয়ভিত্তিক নম্বর, গ্রেড, জিপিএ, অবস্থান','নতুন মেধা তালিকা: শীর্ষ ৫ জন, গ্রেড চার্ট (% কলাম বাদ)','বিষয়ভিত্তিক ট্যাবুলেশন শিট; সাদাকালো বা রঙিন']},
+{v:'v301',d:'২৫ ডিসেম্বর ২০২৬',t:['🏫 স্কুলে রেজাল্ট বানানোর সময় “কত % যোগ হবে” ঠিক করা যায় — শিট, ব্যক্তিগত মার্কশিট ও অভিভাবকের বার্তায় মোট নম্বরের সাথে সেই % নম্বরও দেখায়','🏆 নতুন: “বার্ষিক ফল ও রোল” — সাপ্তাহিক, মাসিক, মডেল টেস্ট, সাময়িক, বার্ষিক ও উপস্থিতির নম্বর মিলিয়ে নতুন রোল, মেধাতালিকা ও ব্যক্তিগত ফল','শুধু স্কুল/অন্য প্রতিষ্ঠানে; প্রাইভেট সেন্টারে আগের মতো']},
 {v:'v300',d:'২৫ ডিসেম্বর ২০২৬',t:['হোমের প্রতিষ্ঠান বাছাই বোতাম তিনটা এখন এক সারিতে, ছোট ও গোছানো']},
 {v:'v299',d:'২৫ ডিসেম্বর ২০২৬',t:['🏫 হোমের উপরে প্রতিষ্ঠান বাছাই: তৌফিক প্রাইভেট সেন্টার, সাহেবনগর মডেল একাডেমী, আর ➕ নতুন প্রতিষ্ঠান। প্রতিটির ছাত্র, শিক্ষক, হাজিরা, ফি, রেজাল্ট, নোটিশ, রুটিন, প্রশ্নপত্র ও লোগো সম্পূর্ণ আলাদা','আগের সব তথ্য তৌফিক প্রাইভেট সেন্টারেই আছে','ব্যাকআপ ফাইল ও ডিভাইস সিঙ্কে সব প্রতিষ্ঠানের তথ্য থাকে','শিক্ষক প্যানেল (অনলাইন পরীক্ষা) শুধু প্রাইভেট সেন্টারে']},
 {v:'v298',d:'২৫ ডিসেম্বর ২০২৬',t:['ফেল করাদের তালিকার টেবিল ফোনে আর পাতার বাইরে যায় না','ফেল তালিকার লেখা সরাসরি WhatsApp-এ পাঠানোর বোতাম']},
@@ -27915,6 +27931,412 @@ window.__resume=function(){
  }catch(e){}H.classList.remove('rsm');on=true},250)};
 let d=0;const once=()=>{if(d)return;d=1;window.__resume()};const _r=window.__resume;window.__resume=function(){if(d&&on)return;d=1;_r()};
 try{const l=document.getElementById('login');if(!l||l.classList.contains('hide'))setTimeout(()=>{if(!on)window.__resume()},0)}catch(e){}
+})();
+</script>
+<style>
+/* 🏆 বার্ষিক ফলাফল ও নতুন রোল (শুধু স্কুল) */
+#anl{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow-y:auto;font-size:14px;line-height:1.55;-webkit-overflow-scrolling:touch}
+#anl *{box-sizing:border-box}
+#anl .an-h{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:70px 1fr 70px;align-items:center;background:linear-gradient(110deg,#2e1065,#4c1d95 62%,#5b21b6);color:#fff;padding:9px 10px;text-align:center}
+#anl .an-h b{font-size:16px;display:block;line-height:1.3}#anl .an-h small{color:#fde68a;font-weight:700;font-size:12px}
+#anl .an-h button{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:10px;padding:6px 4px;cursor:pointer}
+#anl .an-w{max-width:1200px;margin:0 auto;padding:12px 12px 40px}
+#anl .an-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:10px 0 12px}
+#anl .an-tabs button{font:inherit;font-weight:700;font-size:13px;border:0;background:none;color:var(--mut);padding:9px 3px;border-radius:10px;cursor:pointer}
+#anl .an-tabs button.on{background:linear-gradient(135deg,#6d28d9,#4c1d95);color:#fff}
+#anl .cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:12px}
+#anl .cd>h3{font-size:15px;margin:0 0 8px}
+#anl .grid{display:grid;gap:0 12px}@media(min-width:900px){#anl .grid{grid-template-columns:1.25fr 1fr;align-items:start}}
+#anl .ex{display:grid;grid-template-columns:44px minmax(0,1fr) 62px;gap:9px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+#anl .ex.off{opacity:.5}#anl .ex b{display:block;line-height:1.3;overflow-wrap:anywhere}#anl .ex small{color:var(--mut);font-size:12px}
+#anl input,#anl select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 8px;width:100%;min-width:0;margin:0}
+#anl .num{text-align:center}
+#anl .sw{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:20px;background:#8a90a8;border:0;padding:0;position:relative;cursor:pointer;flex:none}
+#anl .sw:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+#anl .sw:checked{background:#7c3aed}#anl .sw:checked:after{left:21px}
+#anl .op{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px dashed var(--line)}
+#anl .op small{display:block;color:var(--mut);font-size:12px}
+#anl .rw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#anl label.f{font-size:12px;color:var(--mut);display:block;margin:6px 0 2px}
+#anl .b{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:9px 13px;cursor:pointer}
+#anl .b.p{background:linear-gradient(135deg,#7c3aed,#5b21b6);border-color:transparent;color:#fff}
+#anl .bs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#anl .note{margin-top:8px;background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.45);border-radius:10px;padding:8px 10px;font-size:13px}
+#anl .tb{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+#anl .tb table{border-collapse:collapse;width:100%}
+#anl .tb th,#anl .tb td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+#anl .tb th{font-size:12px;background:rgba(124,58,237,.14)}#anl .tb th small{display:block;color:var(--mut);font-weight:400}
+#anl .tb tr:last-child td{border-bottom:0}
+#anl .tb .nm{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;white-space:normal;min-width:110px}
+#anl .tb th.nm{background:var(--card)}
+#anl .tb td input{width:64px;text-align:center;padding:6px 3px}
+#anl .rk{font-weight:800;font-size:16px}
+#anl .up{color:#16a34a;font-size:11px}#anl .dn{color:#dc2626;font-size:11px}
+#anl .pill{border-radius:20px;padding:1px 9px;font-size:12px;font-weight:700}
+#anl .pill.p{background:rgba(22,163,74,.16);color:#16a34a}#anl .pill.f{background:rgba(220,38,38,.16);color:#dc2626}
+#anl .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+#anl .sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;padding:8px 2px}#anl .sum b{display:block;font-size:18px}#anl .sum span{font-size:11.5px;color:var(--mut)}
+#anl #anres tbody tr{cursor:pointer}
+#anl .an-ov{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#anl .an-sh{background:var(--card);border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:520px;max-height:86vh;overflow:auto}
+@media(min-width:700px){#anl .an-ov{align-items:center}#anl .an-sh{border-radius:20px}}
+@media(max-width:699px){#anl #anres .wide{display:none}#anl #anres th,#anl #anres td{padding:7px 5px}#anl #anres .nm{min-width:0}}
+.an-pg{position:relative;background:#fff;color:#000;font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif;line-height:1.45;overflow:hidden}
+.an-pg .hd{text-align:center;margin-bottom:10px}.an-pg .hd h1{font-size:25px;margin:0}.an-pg .hd div{font-size:14px}
+.an-pg .hd img{position:absolute;left:36px;top:26px;height:54px;max-width:90px;object-fit:contain}
+.an-pg table{width:100%;border-collapse:collapse;font-size:13px}
+.an-pg th,.an-pg td{border:1px solid #000;padding:4px 5px;text-align:center}.an-pg td.l{text-align:left}
+.an-pg th{background:#eee}
+.an-pg.clr .hd h1{color:#4c1d95}.an-pg.clr th{background:#4c1d95;color:#fff;border-color:#4c1d95}.an-pg.clr tbody tr:nth-child(even) td{background:#f5f3ff}
+.an-pg .ft{position:absolute;left:36px;right:36px;bottom:24px;display:flex;justify-content:space-between;font-size:13px}.an-pg .ft span{border-top:1px solid #000;padding:2px 26px 0}
+.an-half{height:561px;padding:28px 44px;position:relative;border-bottom:1px dashed #777}
+.an-half .ft{left:44px;right:44px;bottom:18px}.an-half .hd img{left:44px;top:28px}
+.an-half .who{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;flex-wrap:wrap;gap:6px}
+/* ---- মেধা তালিকা ও মার্কশীট ---- */
+.mk{position:relative;background:#fff;color:#111827;overflow:hidden;line-height:1.4;font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif;text-align:left;--a:#0f766e;--b:#d4a017;--t:#f0fdfa}
+.mk *{box-sizing:border-box;margin:0;padding:0}
+.mk .in{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100%;padding-bottom:26px}
+.mk .grow{flex:1;min-height:30px}
+.mk h2,.mk h3,.mk h4{line-height:1.4;color:inherit;text-transform:none;border:0;background:none;text-align:inherit}
+.mk h1{font-size:30px;line-height:1.3;font-weight:800}
+.mk .ad{font-size:12.5px;opacity:.85}
+.mk table{width:100%;border-collapse:collapse}
+.mk th,.mk td{text-align:center;vertical-align:middle;border:1px solid #cbd5e1;padding:4px 3px}
+.mk td.n{text-align:left;padding-left:6px;font-weight:600}
+.mk th small{display:block;font-weight:400;opacity:.85}
+.mk .emb{width:74px;height:74px;border-radius:50%;background:#fff;border:3px double var(--a);color:var(--a);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;flex:none}
+.mk img.emb.im{object-fit:contain;padding:4px}
+.mk .msig{display:flex;justify-content:space-between;gap:18px;padding:0 40px;font-size:12.5px;align-items:flex-end}
+.mk .msig span{border-top:1.5px solid #334155;padding:3px 6px 0;min-width:140px;text-align:center}
+.mk .pno{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10.5px;color:#64748b}
+.mk .gr{display:inline-block;min-width:28px;border-radius:12px;padding:0 5px;font-weight:800;font-size:11.5px;text-align:center}
+.mk .g0{background:#dcfce7;color:#166534}.mk .g1{background:#dbeafe;color:#1e40af}.mk .g2{background:#cffafe;color:#155e75}.mk .g3{background:#fef9c3;color:#854d0e}.mk .g4{background:#ffedd5;color:#9a3412}.mk .g5{background:#fce7f3;color:#9d174d}.mk .g6{background:#fee2e2;color:#991b1b}
+.mk .pad{padding:0 30px}
+.mk .ph{width:78px;height:96px;object-fit:cover;border:2px solid var(--a);border-radius:8px;flex:none}
+/* মেধা ও ট্যাবুলেশন */
+.mk.mer{--a:#6b21a8}.mk.mer .in{padding:24px 24px 30px}.mk.tab .in{padding:20px 28px 28px}
+.mk .frame{position:absolute;inset:12px;border:4px double var(--a)}
+.mk .hd{display:flex;align-items:center;gap:12px;padding:0 10px}.mk .hd .t{flex:1;text-align:center}.mk .hd h1{color:var(--a)}.mk .hd .sp{width:74px;flex:none}
+.mk .rib{display:inline-block;margin-top:5px;background:var(--a);color:#fff;font-weight:700;font-size:15.5px;padding:2px 28px;border-radius:6px}
+.mk .meta{display:flex;justify-content:space-between;font-size:13.5px;padding:8px 6px 7px}
+.mk .boxes{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}
+.mk .box{border:1.5px solid var(--a);border-radius:12px;padding:7px 11px;min-width:0}
+.mk .box h3{font-size:13.5px;color:var(--a);text-align:center;border-bottom:1px solid #d8b4fe;padding-bottom:3px;margin-bottom:4px}
+.mk .top{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:2px 0}.mk .top .nn{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.mk .med{width:20px;height:20px;border-radius:50%;color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.mk .dnut{display:flex;gap:12px;align-items:center}.mk .ring{position:relative;width:92px;height:92px;flex:none}.mk .ring b{position:absolute;left:0;right:0;top:35px;text-align:center;font-size:12.5px}
+.mk .leg{flex:1;font-size:11.5px}.mk .leg div{display:flex;align-items:center;gap:5px}.mk .leg i{width:9px;height:9px;border-radius:50%}.mk .leg em{font-style:normal;color:#64748b}.mk .leg b{margin-left:auto}
+.mk .mstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 0}.mk .mstats div{background:#f5f3ff;border-radius:10px;text-align:center;padding:3px;font-size:11px;color:#475569}.mk .mstats b{display:block;font-size:16px;color:var(--a)}
+.mk .mt th{background:var(--a);color:#fff;border-color:#a78bfa;font-size:.95em;padding:5px 2px}
+.mk .mt td{padding:4px 3px}.mk .mt tbody tr:nth-child(even) td{background:#faf5ff}
+.mk .mt tr.r1 td:first-child{background:#fde68a}.mk .mt tr.r2 td:first-child{background:#e5e7eb}.mk .mt tr.r3 td:first-child{background:#fed7aa}
+.mk .mt td.no{color:#b91c1c;font-weight:700}.mk .mt td.ok{color:#15803d;font-weight:700}
+.mk.tab{--a:#0f766e}.mk.tab .mt{margin-top:10px}.mk.tab .mt th{border-color:#5eead4}.mk.tab .mt tbody tr:nth-child(even) td{background:#f0fdfa}
+/* বিষয় টেবিল ও সাধারণ অংশ */
+.mk .st th{background:var(--a);color:#fff;font-size:.93em;padding:5px 2px}
+.mk .st td{padding:5px 2px}.mk .st.tight td{padding:2px}
+.mk .st td b{font-size:1.1em}.mk .st td small{display:block;font-size:9px;color:#64748b;line-height:1.15}
+.mk .st tfoot td{background:var(--t);font-weight:800}
+.mk .gt{width:220px;flex:none;font-size:10px;align-self:flex-start}.mk .gt th,.mk .gt td{padding:0 3px}.mk .gt th{background:#f1f5f9}
+.mk .exc{display:grid;gap:6px;margin-top:12px}.mk .exc>div{border:1px solid #cbd5e1;border-radius:9px;overflow:hidden;font-size:10.5px;padding-bottom:3px;min-width:0;background:#fff}
+.mk .exc h4{color:#fff;background:var(--a);font-size:10.5px;padding:2px;text-align:center}.mk .exc p{display:flex;justify-content:space-between;padding:0 6px}
+.mk .cells{display:flex;gap:6px;margin:5px 0}.mk .cells>div{flex:1;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:3px 2px;min-width:0}.mk .cells span{display:block;font-size:10.5px;color:#64748b}.mk .cells b{display:block;font-size:17px}.mk .cells small{display:block;font-size:9.5px;color:#64748b}
+.mk .mres{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--a)}
+.mk .mres em{font-style:normal;display:inline-block;border:2px solid var(--b);border-radius:8px;padding:0 14px;font-weight:800;font-size:18px;color:#111;background:#fff;margin-left:5px}
+.mk .note1{flex:1;border:1px dashed #94a3b8;border-radius:10px;padding:5px 10px;font-size:12px;margin-top:10px;min-width:0}
+.mk .two{display:flex;gap:10px;margin-top:10px}.mk .two>.note1{margin-top:0}
+.mk .infw{display:flex;gap:10px;align-items:stretch;margin:12px 0}.mk .infw>div{flex:1}
+/* ১ আধুনিক */
+.mk.d-modern{--a:#065f46;--t:#ecfdf5}
+.mk .band{background:linear-gradient(120deg,#064e3b,#0d9488);color:#fff;display:flex;align-items:center;gap:14px;padding:18px 30px 14px;border-bottom:6px solid var(--b)}
+.mk .band .t,.mk .kh .t{flex:1;text-align:center}
+.mk .mpill{display:inline-block;background:var(--b);color:#1f2937;font-weight:700;border-radius:20px;padding:1px 22px;margin-top:4px;font-size:13.5px}
+.mk .cbox{width:74px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);border-radius:12px;text-align:center;padding:5px;font-size:11px;flex:none}.mk .cbox b{display:block;font-size:24px}
+.mk .inf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px 12px;border:1px solid #a7f3d0;border-left:6px solid var(--a);background:#f0fdf4;border-radius:10px;padding:7px 14px;font-size:12px;align-content:center}
+.mk .inf span,.mk .plist span{color:#64748b;margin-right:5px}.mk .inf b{font-size:13px}
+.mk.d-modern .c0{background:#2563eb}.mk.d-modern .c1{background:#0891b2}.mk.d-modern .c2{background:#0f766e}.mk.d-modern .c3{background:#7c3aed}.mk.d-modern .c4{background:#b45309}.mk.d-modern .c5{background:#be123c}
+.mk .final{margin-top:12px;border:2px solid var(--b);background:#fffbeb;border-radius:12px;padding:8px 12px}.mk .final h3{font-size:13px;color:#92400e}
+/* ২ ট্রান্সক্রিপ্ট */
+.mk.d-transcript{--a:#111827;--b:#6b7280;--t:#f3f4f6;font-family:'Noto Serif Bengali','Noto Sans Bengali',serif}
+.mk.d-transcript .in{padding:18px 30px 24px}
+.mk .th{display:flex;justify-content:center;align-items:center;gap:16px;text-align:center;border-bottom:2px solid #111;padding-bottom:6px}.mk .th h1{font-size:27px}.mk .th .en{font-size:13px;font-weight:700}
+.mk.d-transcript h2{text-align:center;font-size:16px;margin:5px 0}
+.mk .trow,.mk .sumrow{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}.mk .sumrow{margin-top:10px}
+.mk .kv{font-size:10.5px;flex:1}.mk .kv th,.mk .kv td{border-color:#374151;text-align:left;padding:0 7px}.mk .kv th{background:#f3f4f6;font-weight:600}.mk .kv th[colspan]{text-align:center;font-weight:800}.mk .kv.based{flex:.8}
+.mk.d-transcript .st th{background:#e5e7eb;color:#111;border-color:#374151}.mk.d-transcript .st td{border-color:#374151;padding:3px 2px}.mk.d-transcript .gt th,.mk.d-transcript .gt td{border-color:#374151}
+.mk.d-transcript .gr{background:none;color:#111}
+/* ৩ মডেল স্কুল */
+.mk.d-model{--a:#15803d;--b:#eab308;--t:#fef9c3}.mk.d-model .in{padding:14px 14px 20px;border:3px solid #15803d;margin:0}
+.mk .mh{display:flex;align-items:center;gap:12px;background:#fef9c3;border-radius:14px 14px 0 0;padding:10px 14px}.mk .mh .t{flex:1;text-align:center}.mk .mh h1{color:#b91c1c;font-size:36px}.mk .motto{font-size:12px;color:#166534;font-weight:700}
+.mk .mh .pill{background:#15803d;color:#fff}.mk .mh .gt{width:150px;align-self:center;background:#fff;font-size:9px}
+.mk .strip{background:#0284c7;color:#fff;text-align:center;font-size:12px;padding:2px}
+.mk.d-model .pad{padding:0}
+.mk .tiles{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.mk .tiles>div{flex:1 1 30%;display:flex;border:1px solid #86efac;border-radius:6px;overflow:hidden;font-size:12px;align-items:stretch}.mk .tiles span{background:#15803d;color:#fff;padding:3px 9px;margin:0}.mk .tiles b{flex:1;padding:3px 8px;text-align:center}
+.mk.d-model .st th{background:#0369a1}.mk.d-model .st td{border-color:#86a0b8}.mk.d-model .st td.n{background:#fde68a}
+.mk .cmt{display:flex;margin-top:10px;border:2px solid #15803d;min-height:64px}.mk .cmt span{background:#15803d;color:#fff;font-weight:700;display:flex;align-items:center;padding:0 16px}.mk .cmt p{flex:1;background:#fef9c3;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 14px;font-size:13px}
+.mk .sboxes{display:flex;border:2px solid #15803d;margin:0 0 0}.mk .sboxes div{flex:1;height:76px;display:flex;align-items:flex-end;border-right:2px solid #15803d}.mk .sboxes div:last-child{border-right:0}.mk .sboxes span{display:block;width:100%;background:#15803d;color:#fff;text-align:center;font-size:12px;padding:2px}
+/* ৪ রাজকীয় */
+.mk.d-royal{--a:#1e2a5a;--b:#b8860b;--t:#fdf6e3;background:#fffdf7;font-family:'Noto Serif Bengali','Tiro Bangla',serif}
+.mk .rframe{position:absolute;inset:14px;border:3px solid var(--b)}.mk .rframe:before{content:"";position:absolute;inset:5px;border:1.5px solid var(--a)}
+.mk .wm{position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;opacity:.06}.mk .wm .emb{width:340px;height:340px;font-size:150px;border-width:12px}
+.mk.d-royal .in{padding:34px 16px 46px}.mk .rh{text-align:center}.mk .rh .emb{margin:0 auto 2px}.mk .rh h1{color:var(--a);font-size:32px}.mk .rh .en{font-size:12px;color:var(--b);font-weight:700}.mk .orn{color:var(--b);font-size:12px}
+.mk .rh h2{display:inline-block;border-top:1.5px solid var(--b);border-bottom:1.5px solid var(--b);color:var(--a);font-size:17px;padding:1px 24px}
+.mk .rph{position:absolute;right:46px;top:52px}.mk .cert{text-align:center;font-size:13.5px;line-height:1.8;margin:8px 14px}
+.mk.d-royal .st th{background:var(--a);border-color:var(--b)}.mk.d-royal .st td{border-color:#d6bf84}
+.mk .seal{display:flex;gap:16px;align-items:center;margin-top:12px}.mk .medal{width:104px;height:104px;border-radius:50%;border:5px double var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--a);background:#fdf6e3;flex:none}.mk .medal b{font-size:30px;line-height:1.2}.mk .medal span{font-size:11px}
+.mk .msr{flex:1}.mk .msr div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--b);padding:2px 4px;font-size:13px}
+/* ৫ অফিসিয়াল */
+.mk.d-govt{--a:#111;--b:#555;--t:#f3f4f6}.mk.d-govt .in{padding:30px 14px 40px}
+.mk .gh{text-align:center}.mk .gh .emb{margin:0 auto}.mk .gh h1{font-size:26px}.mk .gh u{font-size:15px}
+.mk .colon{font-size:13px;display:grid;grid-template-columns:1fr 1fr;gap:1px 20px;align-content:center}.mk .colon>div{display:flex}.mk .colon span{width:104px;flex:none}.mk .colon span:after{content:" :";float:right;margin-right:8px}.mk .colon b{font-weight:600}
+.mk.d-govt .st th{background:#fff;color:#111;border-color:#333}.mk.d-govt .st td,.mk.d-govt .four td,.mk.d-govt .four th{border-color:#333}.mk.d-govt .st td{padding:7px 2px}.mk.d-govt .gr{background:none;color:#111}
+.mk .four{margin-top:16px}.mk .four th{font-size:12px}.mk .four td{font-size:21px;font-weight:800}.mk .rm{margin-top:12px;font-size:13px}
+/* ৬ ক্যাডেট */
+.mk.d-cadet{--a:#4d5b1f;--b:#7f1d1d;--t:#f4f5e8}
+.mk .ch{display:flex;align-items:center;gap:14px;background:#4d5b1f;color:#fff;padding:14px 30px}.mk .ch .t{flex:1;text-align:center;padding-right:74px}.mk .ch .en{font-size:12px;font-weight:700;color:#fde68a}
+.mk .cbar{background:#7f1d1d;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:3px}
+.mk .prof{display:flex;gap:10px;margin-top:10px}.mk .ph.no{display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;border-style:dashed}
+.mk .plist{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;font-size:12px;align-content:center;background:var(--t);border-radius:8px;padding:5px 12px}
+.mk .rank{width:88px;border:3px solid #7f1d1d;border-radius:10px;text-align:center;flex:none;display:flex;flex-direction:column;justify-content:center}.mk .rank span,.mk .rank small{font-size:10.5px}.mk .rank b{font-size:30px;line-height:1.2;color:#7f1d1d}
+.mk .sec{font-size:12.5px;color:#7f1d1d;border-bottom:2px solid #4d5b1f;margin:10px 0 5px}.mk.d-cadet .exc{margin-top:0}
+/* ৭ ইন্টারন্যাশনাল */
+.mk.d-intl{--a:#0f172a;--b:#0ea5e9;--t:#f0f9ff;font-family:'Inter','Noto Sans Bengali',sans-serif}
+.mk .side{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(#0f172a 0,#0f172a 60%,#0ea5e9 60%)}
+.mk.d-intl .in{padding:24px 0 26px 14px}.mk .ih{display:flex;gap:14px;align-items:center;padding:0 30px 10px;border-bottom:1px solid #e2e8f0}.mk .ih h1{font-size:21px}.mk .bnm{font-weight:700;color:#0369a1}.mk .yr{margin-left:auto;text-align:right;font-size:11px;color:#64748b}.mk .yr b{display:block;font-size:30px;color:#0ea5e9;line-height:1.1}
+.mk .who2{display:flex;align-items:center;gap:14px;margin:12px 0}.mk .who2>div:first-child{flex:1}.mk .who2 h2{font-size:22px}.mk .who2 p{font-size:12px;color:#475569}.mk .big{background:#0f172a;color:#fff;border-radius:14px;padding:6px 18px;text-align:center}.mk .big b{display:block;font-size:26px;line-height:1.2}.mk .big span{font-size:11px;color:#7dd3fc}
+.mk.d-intl .st th,.mk.d-intl .st td{border-width:0 0 1px 0}.mk.d-intl .st th{background:#0f172a}
+.mk .chart{flex:1;min-width:0}.mk .chart h3{font-size:12.5px;margin-bottom:3px}.mk .bars div{display:flex;align-items:center;gap:8px;font-size:11px}.mk .bars span{width:130px;overflow:hidden;white-space:nowrap}.mk .bars i{flex:1;height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden}.mk .bars u{display:block;height:8px;background:#0ea5e9}.mk .bars b{width:38px;text-align:right}
+/* ৮ ছোটদের */
+.mk.d-kids{--a:#be185d;--b:#38bdf8;--t:#fdf2f8;font-family:'Baloo Da 2','Noto Sans Bengali',sans-serif}.mk.d-kids .in{padding:0 0 26px}
+.mk .kh{display:flex;align-items:center;gap:14px;background:#e0f2fe;padding:16px 30px 14px;border-radius:0 0 40px 40px}.mk .kh h1{color:#be185d}.mk .kh .pill{background:#fde047}.mk .kh .cbox{background:#f472b6;color:#fff;border-color:#db2777}
+.mk .hello{display:flex;align-items:center;gap:12px;margin:12px 0;background:#fef9c3;border-radius:18px;padding:8px 16px}.mk .hello>div:nth-child(2){flex:1}.mk .hello h2{font-size:22px;color:#0369a1}.mk .hello p{font-size:12px}.mk .em{font-size:40px}.mk .stars{font-size:25px;color:#f59e0b}.mk .stars i{font-style:normal;color:#e5e7eb}
+.mk.d-kids .st th{background:#0284c7;border-color:#7dd3fc}.mk.d-kids .st td{border-color:#bae6fd}.mk.d-kids .st tbody tr:nth-child(odd) td{background:#f0f9ff}.mk.d-kids .st tbody tr:nth-child(even) td{background:#fdf2f8}
+.mk.d-kids .c0,.mk.d-kids .c3{background:#db2777}.mk.d-kids .c1,.mk.d-kids .c4{background:#7c3aed}.mk.d-kids .c2,.mk.d-kids .c5{background:#0d9488}
+/* সাদাকালো */
+.mk.bw,.mk.bw *{color:#000!important;background:transparent!important;border-color:#333!important}
+.mk.bw{background:#fff!important}.mk.bw .bars u,.mk.bw .leg i,.mk.bw .med{background:#555!important}.mk.bw .med{color:#fff!important}.mk.bw svg,.mk.bw img{filter:grayscale(1)}
+#anl .dsg{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}@media(min-width:700px){#anl .dsg{grid-template-columns:repeat(4,1fr)}}
+#anl .dsg button{font:inherit;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:7px 8px;cursor:pointer;text-align:left;line-height:1.35}
+#anl .dsg button.on{border-color:#7c3aed;background:rgba(124,58,237,.18)}
+#anl .dsg i{width:22px;height:30px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.2)}
+#anl .seg{display:flex;gap:4px;margin-bottom:10px}#anl .seg button{flex:1}
+#anl .nav{display:flex;gap:6px;margin-top:8px}#anl .nav select{flex:1}#anl .nav button{flex:none;min-width:42px}
+#anl .pvw{margin-top:10px;overflow:hidden;background:#475569;border-radius:12px;padding:8px}#anl .pvb{margin:0 auto;overflow:hidden}
+#anl .an-tabs{grid-template-columns:repeat(4,1fr)!important}#anl .an-tabs button{font-size:12px!important;line-height:1.35}
+</style>
+<script>
+/* ====== 🏆 বার্ষিক ফলাফল ও নতুন রোল — শুধু স্কুল/অন্য প্রতিষ্ঠানে ====== */
+(function(){
+'use strict';
+if(!window.__IN||!__IN.cur)return;
+const KEY='trsm_annual',MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const TY={an:['বার্ষিক',100],s2:['২য় সাময়িক',100],s1:['১ম সাময়িক',100],t:['মডেল টেস্ট',50],m:['মাসিক',20],w:['সাপ্তাহিক',10],o:['অন্যান্য',100]};
+const b2e=v=>String(v==null?'':v).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const bn=v=>String(v==null?'':v).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const num=v=>{const x=parseFloat(b2e(v));return isFinite(x)&&x>0?x:0};
+const f2=x=>bn(Math.round(x*100)/100);
+const key=s=>b2e(s).toLowerCase().replace(/[.,_\-()]+/g,' ').replace(/\s+/g,' ').trim();
+const H=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R_=()=>window.__rs?window.__rs.get():[];
+const sm=()=>window.SMX?window.SMX.sm():{st:[],att:{}};
+const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}};
+let D=load(),C='',tab='1',msub='',pv='ms',psel='';
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('জায়গা ভরে গেছে')}};
+const cfg=()=>{D.c=D.c||{};const c=D.c[C]=D.c[C]||{};const d={ex:{},avg:1,aon:1,amode:'days',ax:5,days:'',m1:0,m2:10,yr:new Date().getFullYear(),fail:'none',pass:33,flast:1,att:{},ov:{},cm:{},sec:'',ds:'modern',bwm:0,bwl:1};Object.keys(d).forEach(k=>{if(c[k]==null)c[k]=d[k]});return c};
+const clsKey=v=>b2e(v).trim().replace(/^class\s+|\s*শ্রেণি$/i,'').replace(/(\d+)\s*(st|nd|rd|th|ম|য়|র্থ|ষ্ঠ|শ)$/i,'$1').toLowerCase();
+function classes(){const m=new Map();const add=v=>{const k=clsKey(v);if(k&&!m.has(k))m.set(k,String(v))};R_().forEach(r=>add(r.cls));(sm().st||[]).forEach(s=>add(s.c));return[...m.keys()].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))}
+function guess(r){if(r.xt&&TY[r.xt])return r.xt;const t=String(r.exam||'').toLowerCase();
+ if(/বার্ষিক|annual|final/.test(t))return'an';if(/(২য়|2nd|দ্বিতীয়|second)/.test(t)&&/সাময়িক|term|semester/.test(t))return's2';if(/(১ম|1st|প্রথম|first|অর্ধ|half)/.test(t)&&/সাময়িক|term|semester|বার্ষিকী|yearly/.test(t))return's1';
+ if(/মডেল|model/.test(t))return't';if(/মাসিক|monthly/.test(t))return'm';if(/সাপ্তাহিক|weekly|class test|ক্লাস টেস্ট/.test(t))return'w';return'o'}
+/* রেজাল্ট থেকে প্রতিটা ছাত্রের বিষয়ভিত্তিক নম্বর */
+const subNm=t=>{try{return msSubjName(t)||String(t||'').trim()}catch(e){return String(t||'').trim()}};
+function subRows(r){let d=null,sv;try{sv=CURSC}catch(e){}try{d=window.__msd(r)}catch(e){}try{CURSC=sv}catch(e){}
+ const cols=r.cols||{},multi=!['mcq','cq','pr'].some(k=>cols[k])&&d&&d.list.some(x=>x.comps&&x.comps.length>1&&x.comps.every(c=>c.full));
+ const out=[];
+ if(multi){d.list.forEach(x=>{const ab=!!x.ab;out.push({x:{n:x.s.n,nb:x.s.nb,rl:x.s.rl},subs:x.comps.map(c=>({n:subNm(c.lb||c.l),full:num(c.full),v:String(c.v==null?'':c.v).trim()===''?(ab?0:null):num(c.v),ab}))})})}
+ else (r.students||[]).forEach(x=>{const m=String(x.m==null?'':x.m).trim(),ab=/^(ab|a|অনু)/i.test(m);out.push({x,subs:[{n:subNm(r.subject)||'মোট',full:num(r.full)||100,v:m===''?null:ab?0:num(m),ab}]})});
+ return out}
+/* একই নামের (বিষয়ভিত্তিক) রেজাল্ট মিলে একটা পরীক্ষা */
+function exams(){const c=cfg(),g=new Map();R_().filter(r=>clsKey(r.cls)===C&&r.students&&r.students.length).sort((a,b)=>(a.created||0)-(b.created||0)).forEach(r=>{const id=key(r.exam)||r.id;if(!g.has(id))g.set(id,{id,name:r.exam||'নামহীন পরীক্ষা',rs:[]});g.get(id).rs.push(r)});
+ return[...g.values()].map(e=>{const ty=e.rs.map(guess).find(t=>t!=='o')||'o',wr=e.rs.map(r=>num(r.wt)).find(x=>x>0),s=c.ex[e.id]||{};
+  e.rows=[];e.subs=new Map();e.rs.forEach(r=>subRows(r).forEach(o=>{o.subs.forEach(u=>{const k=key(u.n);u.k=k;const z=e.subs.get(k);if(!z)e.subs.set(k,{n:u.n,full:u.full});else z.full=Math.max(z.full,u.full)});e.rows.push(o)}));
+  return Object.assign(e,{ty,full:[...e.subs.values()].reduce((t,u)=>t+u.full,0),on:s.on!=null?!!s.on:ty!=='o',w:s.w!=null?num(s.w):(wr||TY[ty][1])})}).sort((a,b)=>{const O=['w','m','t','s1','s2','an','o'];return O.indexOf(a.ty)-O.indexOf(b.ty)})}
+function students(ex){const mine=(sm().st||[]).filter(s=>clsKey(s.c)===C&&!s.left&&s.st!=='left'),map=new Map();
+ const match=x=>{const n=[key(x.n),key(x.nb)].filter(Boolean);let f=mine.filter(s=>n.some(k=>k===key(s.n)||k===key(s.e)||k===key(s.sn)));if(f.length>1&&x.rl){const z=f.filter(s=>b2e(s.r)===b2e(x.rl));if(z.length)f=z}return f[0]};
+ ex.forEach(e=>e.rows.forEach(({x,subs})=>{if(!String(x.n||'').trim())return;const s=match(x),k=s?String(s.id):'n:'+key(x.n);let o=map.get(k);if(!o)map.set(k,o={k,n:s?s.n:x.n,roll:s?s.r:x.rl,sid:s?s.id:null,sm:{}});if(!o.roll&&x.rl)o.roll=x.rl;
+  subs.forEach(u=>{if(u.v==null)return;const q=o.sm[e.id]=o.sm[e.id]||{},z=q[u.k];if(!z)q[u.k]={v:u.v,ab:u.ab};else{z.v=Math.max(z.v,u.v);z.ab=z.ab&&u.ab}})}));
+ return[...map.values()].sort((a,b)=>(num(a.roll)||9999)-(num(b.roll)||9999)||a.n.localeCompare(b.n,'bn'))}
+/* হাতে বদলানো নম্বর: বিষয় ধরে */
+const ovk=(e,sk)=>e.id+'|'+sk;
+const mark=(s,e,sk)=>{const o=cfg().ov[s.k]||{},v=o[ovk(e,sk)]!=null?o[ovk(e,sk)]:(e.subs.size===1?o[e.id]:undefined);if(v!=null)return v;const z=(s.sm[e.id]||{})[sk];return z?Math.round(z.v*100)/100:''};
+const hasAny=(s,e)=>[...e.subs.keys()].some(k=>mark(s,e,k)!=='');
+const range=()=>{const c=cfg(),a=+c.m1,b=+c.m2;return a===b?MON[a]:MON[a]+'–'+MON[b]};
+const SN={an:'বার্ষিক',s2:'২য় সাম.',s1:'১ম সাম.',t:'মডেল'};
+function columns(on){const c=cfg(),cols=[];on.forEach(e=>{if(c.avg&&(e.ty==='m'||e.ty==='w')&&on.filter(z=>z.ty===e.ty).length>1){if(!cols.some(z=>z.id==='g'+e.ty))cols.push({id:'g'+e.ty,n:TY[e.ty][0]+' গড়',sn:TY[e.ty][0]+' গড়',l:on.filter(z=>z.ty===e.ty)})}else{const same=on.filter(z=>z.ty===e.ty).length>1;cols.push({id:e.id,n:e.name,sn:!same&&SN[e.ty]?SN[e.ty]:e.name,l:[e]})}});
+ cols.forEach(k=>{const w=[...new Set(k.l.map(e=>e.w))];k.pct=w.length===1?w[0]:0});return cols}
+function calc(s,cols,subs){const c=cfg(),col={},raw={},lines=[];cols.forEach(k=>{col[k.id]=0;raw[k.id]={got:0,full:0}});
+ const S=subs.map(([sk,info])=>{const cc={};let t=0,full=0;
+  cols.forEach(k=>{const a=k.l.filter(e=>e.subs.has(sk)).map(e=>{const f=e.subs.get(sk).full,m=mark(s,e,sk),got=Math.min(num(m),f),z=(s.sm[e.id]||{})[sk];return{got,f,v:got*e.w/100,vf:f*e.w/100,ab:m===''||(!!z&&z.ab&&got===0)}});if(!a.length)return;
+   const n=a.length,av=q=>a.reduce((x,o)=>x+o[q],0)/n;cc[k.id]={v:av('v'),raw:av('got'),rawFull:av('f'),ab:a.every(o=>o.ab)};t+=av('v');full+=av('vf');col[k.id]+=av('v');raw[k.id].got+=av('got');raw[k.id].full+=av('f')});
+  const pct=full?t/full*100:0;return{c:cc,t,full,pct,gi:gi(pct)}});
+ let sum=S.reduce((a,b)=>a+b.t,0),exFull=S.reduce((a,b)=>a+b.full,0),tot=sum,full=exFull;
+ cols.forEach(k=>lines.push([k.n,`${f2(raw[k.id].got)}/${f2(raw[k.id].full)}${k.pct&&k.pct!==100?' এর '+f2(k.pct)+'%':''}`,col[k.id],S.reduce((a,u)=>{const z=u.c[k.id];return a+(z?z.rawFull*(k.pct||100)/100:0)},0)]));
+ const days=num(c.days),p=Math.min(num(c.att[s.k]),days);let att=0,attFull=0;
+ if(c.aon&&days){if(c.amode==='days'){att=p*num(c.ax)/100;attFull=days*num(c.ax)/100}else{attFull=c.amode==='total'?exFull*num(c.ax)/100:num(c.ax);att=p/days*attFull}tot+=att;full+=attFull;lines.push([`উপস্থিতি (${range()})`,c.amode==='days'?`${f2(p)} দিনের ${f2(num(c.ax))}%`:`${f2(p)}/${f2(days)} দিন`,att,attFull])}
+ const anc=cols.filter(k=>k.l.some(e=>e.ty==='an')),ag=anc.reduce((t,k)=>t+raw[k.id].got,0),af=anc.reduce((t,k)=>t+raw[k.id].full,0),pct=full?tot/full*100:0;
+ const rated=S.filter(u=>u.full),P=num(c.pass);let fail=false;
+ if(c.fail==='total'||(c.fail==='annual'&&!af))fail=pct<P;else if(c.fail==='annual')fail=ag/af*100<P;else if(c.fail==='subject')fail=rated.some(u=>u.pct<P-1e-9);
+ let gpa=rated.length?rated.reduce((a,u)=>a+G[u.gi][2],0)/rated.length:0;if(fail)gpa=0;
+ const g=fail?6:G.findIndex(x=>gpa>=x[2]-1e-9);
+ return{s,subs:S,col,raw,lines,sum,att,attFull,tot,full,pct,fail,ag,p,gpa,gi:g}}
+function result(){const c=cfg(),ex=exams(),on=ex.filter(e=>e.on),all=students(ex),st=all.filter(s=>on.some(e=>hasAny(s,e))),cols=columns(on);
+ const sm_=new Map();on.forEach(e=>e.subs.forEach((v,k)=>{if(!sm_.has(k))sm_.set(k,v)}));const subs=[...sm_];
+ const list=st.map(s=>calc(s,cols,subs)).sort((a,b)=>(c.flast?a.fail-b.fail:0)||(+b.tot.toFixed(2))-(+a.tot.toFixed(2))||b.ag-a.ag||b.p-a.p||(num(a.s.roll)||9999)-(num(b.s.roll)||9999)||a.s.n.localeCompare(b.s.n,'bn'));
+ list.forEach((x,i)=>{x.pos=i+1;x.epos={}});cols.forEach(k=>{k.full=list[0]?list[0].subs.reduce((a,u)=>a+(u.c[k.id]?u.c[k.id].rawFull*(k.pct||100)/100:0),0):0;list.forEach(x=>x.epos[k.id]=1+list.filter(y=>y.raw[k.id].got>x.raw[k.id].got+1e-9).length)});
+ return{ex,on,list,cols,subs:subs.map(([k,v],i)=>({k,n:v.n,full:list[0]?list[0].subs[i].full:0})),hi:subs.map((_,i)=>Math.max(0,...list.map(x=>x.subs[i].t))),full:list[0]?list[0].full:0,attFull:list[0]?list[0].attFull:0,aon:!!(c.aon&&num(c.days)>0),fail:c.fail!=='none',based:on.map(e=>[e.name,e.w])}}
+/* ---------- পর্দা ---------- */
+const root=()=>document.getElementById('anl');
+function open(){D=load();const cl=classes();if(!cl.includes(C))C=(D.last&&cl.includes(D.last))?D.last:(cl[0]||'');tab='1';
+ let o=root();if(!o){o=document.createElement('div');o.id='anl';document.body.appendChild(o);wire(o)}document.body.style.overflow='hidden';draw()}
+function close(){const o=root();if(o)o.remove();document.body.style.overflow=''}
+function draw(){const o=root();if(!o)return;const y=o.scrollTop,cl=classes();
+ o.innerHTML=`<div class="an-h"><button data-a="close">← হোম</button><div><b>🏆 বার্ষিক ফলাফল ও রোল</b><small>🏫 ${H(__IN.i.bn)}</small></div><span></span></div><div class="an-w">${!cl.length?`<div class="cd">এখনো কোনো শ্রেণি নেই। আগে <b>রেজাল্ট শিট</b>-এ পরীক্ষার রেজাল্ট সেভ করো।</div>`:`<label class="f">শ্রেণি</label><select data-f="cls">${cl.map(k=>`<option value="${H(k)}"${k===C?' selected':''}>শ্রেণি ${H(bn(k))}</option>`).join('')}</select><div class="an-tabs">${[['1','① নিয়ম'],['2','② নম্বর ও উপস্থিতি'],['3','③ নতুন রোল'],['4','④ মার্কশীট']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>${tab==='1'?rules():tab==='2'?marks():tab==='3'?res():design()}`}</div>`;
+ o.scrollTop=y;if(tab==='4')preview()}
+function rules(){const c=cfg(),ex=exams(),on=ex.filter(e=>e.on);
+ if(!ex.length)return`<div class="cd">শ্রেণি ${H(bn(C))}-এর কোনো সেভ করা রেজাল্ট নেই। আগে <b>রেজাল্ট শিট</b>-এ পরীক্ষার রেজাল্ট সেভ করো।</div>`;
+ return`<div class="grid"><div class="cd"><h3>📚 কোন পরীক্ষার কত % যোগ হবে</h3>${ex.map(e=>`<div class="ex ${e.on?'':'off'}"><input type="checkbox" class="sw" data-ex="${H(e.id)}" data-k="on" ${e.on?'checked':''} aria-label="যোগ হবে"><div><b>${H(e.name)}</b><small>${TY[e.ty][0]} · পূর্ণমান ${bn(e.full)}${e.rs.length>1?` · ${bn(e.rs.length)}টি রেজাল্ট`:''}</small></div><input class="num" data-ex="${H(e.id)}" data-k="w" inputmode="decimal" value="${bn(e.w)}" aria-label="যোগ শতাংশ"></div>`).join('')}<div class="op"><div>একাধিক মাসিক/সাপ্তাহিকের গড় নাও<small>বন্ধ থাকলে প্রতিটা আলাদা যোগ হবে</small></div><input type="checkbox" class="sw" data-c="avg" ${c.avg?'checked':''}></div><div class="note">ডান পাশের ঘর = কত % যোগ হবে। নামের বানান হুবহু এক হলে বিষয়ভিত্তিক রেজাল্টগুলো একটা পরীক্ষা ধরা হয়।</div></div>
+ <div><div class="cd"><h3>🗓️ উপস্থিতির নম্বর</h3><div class="op"><div>উপস্থিতির নম্বর যোগ হবে</div><input type="checkbox" class="sw" data-c="aon" ${c.aon?'checked':''}></div>${c.aon?`<label class="f">হিসাবের ধরন</label><select data-c="amode">${[['days','উপস্থিত দিনের ৫% / ১০% = নম্বর'],['total','মোট পূর্ণমানের ৫% / ১০% (হার অনুযায়ী)'],['fixed','নির্দিষ্ট নম্বরের মধ্যে (হার অনুযায়ী)']].map(x=>`<option value="${x[0]}"${c.amode===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><div class="rw"><div><label class="f">${c.amode==='fixed'?'পূর্ণ নম্বর':'কত %'}</label><input class="num" data-c="ax" inputmode="decimal" value="${H(bn(c.ax))}"></div><div><label class="f">মোট কর্মদিবস</label><input class="num" data-c="days" inputmode="numeric" value="${H(bn(c.days))}" placeholder="যেমন: ৩১০"></div><div><label class="f">কোন মাস থেকে</label><select data-c="m1">${MON.map((m,i)=>`<option value="${i}"${+c.m1===i?' selected':''}>${m}</option>`).join('')}</select></div><div><label class="f">কোন মাস পর্যন্ত</label><select data-c="m2">${MON.map((m,i)=>`<option value="${i}"${+c.m2===i?' selected':''}>${m}</option>`).join('')}</select></div></div>${num(c.days)?'':'<div class="note">⚠️ মোট কর্মদিবস না বসালে উপস্থিতির নম্বর যোগ হবে না।</div>'}`:''}</div>
+ <div class="cd"><h3>🔢 রোলের নিয়ম</h3><label class="f">ফেল ধরা হবে?</label><select data-c="fail">${[['none','না — শুধু মোট নম্বরে রোল'],['total','সব মিলিয়ে পাস % এর কম হলে ফেল'],['annual','বার্ষিকে পাস % এর কম হলে ফেল'],['subject','কোনো এক বিষয়ে পাস % এর কম হলে ফেল']].map(x=>`<option value="${x[0]}"${c.fail===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>${c.fail!=='none'?`<div class="rw"><div><label class="f">পাস %</label><input class="num" data-c="pass" inputmode="numeric" value="${H(bn(c.pass))}"></div></div><div class="op"><div>ফেল করাদের রোল সবার শেষে</div><input type="checkbox" class="sw" data-c="flast" ${c.flast?'checked':''}></div>`:''}<div class="note">নম্বর সমান হলে: বার্ষিকের নম্বর → উপস্থিতি → আগের রোল।</div></div></div></div><div class="bs"><button class="b p" data-t="2">পরের ধাপ: নম্বর ও উপস্থিতি →</button></div>`}
+function marks(){const c=cfg(),ex=exams(),on=ex.filter(e=>e.on),st=students(ex);
+ if(!on.length)return'<div class="cd">আগে ① নিয়ম থেকে অন্তত একটা পরীক্ষা চালু করো।</div>';
+ const m=new Map();on.forEach(e=>e.subs.forEach((v,k)=>{if(!m.has(k))m.set(k,v.n)}));if(!m.has(msub))msub=[...m.keys()][0];
+ return`<div class="cd"><h3>✍️ নম্বর ও উপস্থিতি</h3><p style="color:var(--mut);font-size:12.5px;margin:0 0 8px">নম্বর এসেছে সেভ করা রেজাল্ট থেকে; দরকার হলে এখানে বদলাও (মূল রেজাল্ট বদলাবে না)।</p>${m.size>1?`<label class="f">বিষয়</label><select data-f="msub" style="margin-bottom:10px">${[...m].map(([k,n])=>`<option value="${H(k)}"${k===msub?' selected':''}>${H(n)}</option>`).join('')}</select>`:''}${c.aon?`<div class="bs" style="margin:0 0 10px"><button class="b" data-a="att">📥 হাজিরা খাতা থেকে আনো (${bn(c.yr)})</button><button class="b" data-a="attx">✍️ উপস্থিতি খালি করো</button></div>`:''}<div class="tb"><table><thead><tr><th class="nm">নাম<small>আগের রোল</small></th>${on.map(e=>`<th>${H(e.name)}<small>${e.subs.has(msub)?bn(e.subs.get(msub).full)+' নম্বরে':'এই বিষয় নেই'}</small></th>`).join('')}${c.aon?`<th>উপস্থিত দিন<small>${range()}${num(c.days)?' · '+bn(c.days)+' এর মধ্যে':''}</small></th>`:''}</tr></thead><tbody>${st.map(s=>`<tr><td class="nm"><b>${H(s.n)}</b><br><small>রোল ${H(bn(s.roll||'—'))}</small></td>${on.map(e=>e.subs.has(msub)?`<td><input inputmode="decimal" data-s="${H(s.k)}" data-e="${H(ovk(e,msub))}" value="${H(bn(mark(s,e,msub)))}" placeholder="—"></td>`:'<td>—</td>').join('')}${c.aon?`<td><input inputmode="numeric" data-s="${H(s.k)}" data-e="_p" value="${H(bn(c.att[s.k]==null?'':c.att[s.k]))}"></td>`:''}</tr>`).join('')}</tbody></table></div><div class="bs"><button class="b p" data-t="3">নতুন রোল দেখো →</button></div></div>`}
+function res(){const R=result();if(!R.list.length)return'<div class="cd">দেখানোর মতো নম্বর নেই। ① থেকে পরীক্ষা চালু করো।</div>';
+ const pass=R.list.filter(x=>!x.fail).length;
+ return`<div class="sum"><div><b>${bn(R.list.length)}</b><span>মোট শিক্ষার্থী</span></div><div><b>${bn(R.on.length)}</b><span>যোগ হওয়া পরীক্ষা</span></div><div><b>${f2(R.full)}</b><span>পূর্ণমান${R.fail?' · পাস '+bn(pass):''}</span></div></div><div class="cd" style="padding:8px"><div class="tb"><table id="anres"><thead><tr><th>নতুন<br>রোল</th><th class="nm">নাম</th><th>আগের<br>রোল</th>${R.cols.map(x=>`<th class="wide">${H(x.sn)}</th>`).join('')}${R.aon?'<th class="wide">উপস্থিতি</th>':''}<th>মোট</th><th>জিপিএ</th><th>গ্রেড</th>${R.fail?'<th>ফল</th>':''}</tr></thead><tbody>${R.list.map((x,i)=>{const o=num(x.s.roll),d=o?o-(i+1):0;return`<tr data-r="${H(x.s.k)}"><td class="rk">${bn(i+1)}</td><td class="nm"><b>${H(x.s.n)}</b></td><td>${H(bn(x.s.roll||'—'))} ${d>0?`<span class="up">▲${bn(d)}</span>`:d<0?`<span class="dn">▼${bn(-d)}</span>`:''}</td>${R.cols.map(k=>`<td class="wide">${f2(x.col[k.id]||0)}</td>`).join('')}${R.aon?`<td class="wide">${f2(x.att)}</td>`:''}<td><b>${f2(x.tot)}</b></td><td>${gp(x.gpa)}</td><td><b>${G[x.gi][1]}</b></td>${R.fail?`<td><span class="pill ${x.fail?'f':'p'}">${x.fail?'ফেল':'পাস'}</span></td>`:''}</tr>`}).join('')}</tbody></table></div><p style="color:var(--mut);font-size:12px;text-align:center;margin:8px 0 0">কারো নামে চাপ দিলে তার হিসাব আর ব্যক্তিগত ফল দেখাবে।</p><div class="bs" style="justify-content:center"><button class="b p" data-t="4">🎨 মার্কশীট, মেধা তালিকা ও ট্যাবুলেশন →</button></div></div>`}
+
+/* ---------- PDF / ছবি ---------- */
+const logo=()=>{try{return HLOGO?`<img src="${HLOGO}" alt="">`:''}catch(e){return''}};
+const head=sub=>`<div class="hd">${logo()}<h1>${H(__IN.i.bn)}</h1>${__IN.i.ad?`<div>${H(__IN.i.ad)}</div>`:''}<div><b>${sub}</b></div></div>`;
+/* ---------- গ্রেড ---------- */
+const G=[[80,'A+',5],[70,'A',4],[60,'A-',3.5],[50,'B',3],[40,'C',2],[33,'D',1],[0,'F',0]];
+const gi=p=>G.findIndex(g=>p>=g[0]-1e-9);
+const gr=i=>`<span class="gr g${i}">${G[i][1]}</span>`;
+const gp=v=>bn((+v).toFixed(2));
+const cm=g=>g>=5?'অতি চমৎকার':g>=4?'খুব ভালো':g>=3.5?'ভালো':g>=3?'মোটামুটি':g>=1?'আরও চেষ্টা দরকার':'বিশেষ যত্ন দরকার';
+const remark=x=>{const c=cfg().cm[x.s.k];return c||(x.gpa>=5?'অসাধারণ ফলাফল! এই ধারা ধরে রাখো।':x.gpa>=4?'খুব ভালো করেছো। আরও মনোযোগী হলে সেরা হবে।':x.gpa>=3?'ভালো করেছো, নিয়মিত পড়লে আরও ভালো করবে।':'প্রতিদিন নিয়ম করে পড়ো, তুমি অবশ্যই পারবে।')};
+const NEXT={1:'২য়',2:'৩য়',3:'৪র্থ',4:'৫ম',5:'৬ষ্ঠ',6:'৭ম',7:'৮ম',8:'৯ম',9:'১০ম'};
+const ORD={1:'১ম',2:'২য়',3:'৩য়',4:'৪র্থ',5:'৫ম',6:'৬ষ্ঠ',7:'৭ম',8:'৮ম',9:'৯ম',10:'১০ম'};
+const clsName=()=>ORD[+C]||bn(C);
+const promo=x=>x.fail?'ফলাফল: অকৃতকার্য':(NEXT[+C]?`${NEXT[+C]} শ্রেণিতে উত্তীর্ণ`:'উত্তীর্ণ');
+const stu=x=>(sm().st||[]).find(s=>String(s.id)===String(x.s.sid))||{};
+const photo=x=>{try{return x.s.sid&&window.xPhoto?window.xPhoto.all()[x.s.sid]||'':''}catch(e){return''}};
+const hlogo=()=>{try{return HLOGO||''}catch(e){return''}};
+const emb=()=>hlogo()?`<img class="emb im" src="${hlogo()}" alt="">`:`<div class="emb">${H(Array.from(__IN.i.bn)[0]||'স')}${/^[ািীুূৃেৈোৌ]/.test(__IN.i.bn.slice(1))?H(__IN.i.bn[1]):''}</div>`;
+const adr=()=>__IN.i.ad?`<div class="ad">${H(__IN.i.ad)}</div>`:'';
+const sigs=a=>`<div class="msig">${a.map(t=>`<span>${t}</span>`).join('')}</div>`;
+const pg=(cls,w,h,inner,bw,extra)=>`<div class="mk ${cls}${bw?' bw':''}" style="width:${w}px;height:${h}px">${extra||''}<div class="in">${inner}</div></div>`;
+const today=()=>{const d=new Date();return bn(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear())};
+/* ---------- মেধা তালিকা ---------- */
+const GC=['#16a34a','#2563eb','#0891b2','#ca8a04','#ea580c','#db2777','#dc2626'];
+function donut(L){const n=G.map((g,i)=>L.filter(x=>x.gi===i).length);let o=0;
+ const c=n.map((v,i)=>{if(!v)return'';const l=v/L.length*100,s=`<circle r="15.915" cx="21" cy="21" fill="none" stroke="${GC[i]}" stroke-width="9" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${25-o}"></circle>`;o+=l;return s}).join('');
+ return`<div class="dnut"><div class="ring"><svg width="92" height="92" viewBox="0 0 42 42">${c}</svg><b>${bn(L.length)} জন</b></div><div class="leg">${G.map((g,i)=>`<div><i style="background:${GC[i]}"></i>${g[1]} <em>(${bn(g[0])}+)</em><b>${bn(n[i])} জন</b></div>`).join('')}</div></div>`}
+const chunk=(a,first,rest)=>{const out=[a.slice(0,first)];for(let i=first;i<a.length;i+=rest)out.push(a.slice(i,i+rest));return out};
+const pno=(i,n)=>n>1?`<div class="pno">পৃষ্ঠা ${bn(i+1)}/${bn(n)}</div>`:'';
+const banner=t=>`<div class="hd">${emb()}<div class="t"><h1>${H(__IN.i.bn)}</h1>${adr()}<div class="rib">${t}</div></div><div class="sp"></div></div>`;
+function meritPages(R,bw){const L=R.list,parts=chunk(L,L.length<=22?22:20,32),col=['#d4a017','#8a94a6','#b87333','#64748b','#64748b'],avg=L.reduce((a,x)=>a+x.tot,0)/L.length,pass=L.filter(x=>!x.fail).length,small=R.cols.length>6;
+ return parts.map((part,p)=>pg('mer',794,1123,`${banner(`বার্ষিক ফলাফল ও মেধা তালিকা - ${bn(cfg().yr)}`)}
+ <div class="meta"><span><b>শ্রেণি:</b> ${H(clsName())}</span><span><b>শিক্ষার্থী:</b> ${bn(L.length)} জন</span><span><b>পূর্ণমান:</b> ${f2(R.full)}</span></div>
+ ${p?'':`<div class="boxes"><div class="box"><h3>🏆 শীর্ষ ৫ জন</h3>${L.slice(0,5).map((x,i)=>`<div class="top"><span class="med" style="background:${col[i]}">${bn(i+1)}</span><b class="nn">${H(x.s.n)}</b><b>${f2(x.tot)}</b>${gr(x.gi)}</div>`).join('')}</div><div class="box"><h3>📊 গ্রেডভিত্তিক ফলাফল</h3>${donut(L)}</div></div>
+ <div class="mstats"><div><b>${f2(Math.max(...L.map(x=>x.tot)))}</b>সর্বোচ্চ নম্বর</div><div><b>${f2(avg)}</b>গড় নম্বর</div><div><b>${bn(L.filter(x=>x.gi===0).length)} জন</b>A+ পেয়েছে</div><div><b>${bn(R.fail?pass:L.length)} জন</b>${R.fail?'পাস':'অংশগ্রহণ'}</div></div>`}
+ <table class="mt" style="font-size:${small?10.5:12}px"><thead><tr><th>নতুন<br>রোল</th><th>নাম</th><th>আগের<br>রোল</th>${R.cols.map(c=>`<th>${H(c.sn)}<small>${f2(c.full)}</small></th>`).join('')}${R.aon?`<th>উপস্থিতি<small>${f2(R.attFull)}</small></th>`:''}<th>মোট</th><th>জিপিএ</th><th>গ্রেড</th>${R.fail?'<th>ফল</th>':''}</tr></thead><tbody>${part.map(x=>`<tr class="r${x.pos}"><td><b>${bn(x.pos)}</b></td><td class="n">${H(x.s.n)}</td><td>${H(bn(x.s.roll||'—'))}</td>${R.cols.map(c=>`<td>${f2(x.col[c.id]||0)}</td>`).join('')}${R.aon?`<td>${f2(x.att)}</td>`:''}<td><b>${f2(x.tot)}</b></td><td>${gp(x.gpa)}</td><td>${gr(x.gi)}</td>${R.fail?`<td class="${x.fail?'no':'ok'}">${x.fail?'ফেল':'পাস'}</td>`:''}</tr>`).join('')}</tbody></table>
+ <div class="grow"></div>${sigs([`${today()}<br>তারিখ`,'শ্রেণি শিক্ষক','প্রধান শিক্ষক'])}${pno(p,parts.length)}`,bw,'<div class="frame"></div>'))}
+/* ---------- ট্যাবুলেশন ---------- */
+function tabPages(R,bw){const parts=chunk(R.list,18,18),many=R.subs.length>7;
+ return parts.map((part,p)=>pg('tab',1123,794,`${banner(`ট্যাবুলেশন শিট — শ্রেণি ${H(clsName())} · ${bn(cfg().yr)}`)}
+ <table class="mt" style="font-size:${many?10.5:12}px"><thead><tr><th>রোল</th><th>নাম</th>${R.subs.map((s,i)=>`<th>${H(s.n)}<small>${f2(s.full)}</small></th>`).join('')}${R.aon?'<th>উপস্থিতি</th>':''}<th>মোট<small>${f2(R.full)}</small></th><th>জিপিএ</th><th>গ্রেড</th></tr></thead><tbody>${part.map(x=>`<tr class="r${x.pos}"><td><b>${bn(x.pos)}</b></td><td class="n">${H(x.s.n)}</td>${x.subs.map(s=>s.full?`<td>${f2(s.t)}${many?'<br>':' '}${gr(s.gi)}</td>`:'<td>—</td>').join('')}${R.aon?`<td>${f2(x.att)}</td>`:''}<td><b>${f2(x.tot)}</b></td><td>${gp(x.gpa)}</td><td>${gr(x.gi)}</td></tr>`).join('')}</tbody></table>
+ <div class="grow"></div>${sigs(['শ্রেণি শিক্ষক','পরীক্ষা নিয়ন্ত্রক','প্রধান শিক্ষক'])}${pno(p,parts.length)}`,bw))}
+/* ---------- ব্যক্তিগত মার্কশীট: সাধারণ অংশ ---------- */
+const DS=[['modern','আধুনিক রঙিন','#0f766e','#d4a017'],['transcript','একাডেমিক ট্রান্সক্রিপ্ট','#111827','#9ca3af'],['model','মডেল স্কুল','#15803d','#facc15'],['royal','রাজকীয় সোনালি','#1e2a5a','#b8860b'],['govt','অফিসিয়াল সাদামাটা','#374151','#e5e7eb'],['cadet','ক্যাডেট স্টাইল','#4d5b1f','#7f1d1d'],['intl','ইন্টারন্যাশনাল','#0f172a','#0ea5e9'],['kids','ছোটদের রঙিন','#db2777','#38bdf8']];
+/* বিষয় × পরীক্ষা টেবিল */
+function stbl(R,x,o){o=o||{};const many=R.cols.length>6,lots=x.subs.length>9;
+ return`<table class="st${lots?' tight':''}" style="font-size:${many?10.5:12}px"><thead><tr>${o.sl?'<th>ক্র.</th>':''}<th class="sb">বিষয়</th>${R.cols.map((c,i)=>`<th class="c${i%6}">${H(c.sn)}<small>${c.pct?bn(c.pct)+'%':'&nbsp;'}</small></th>`).join('')}<th>মোট</th>${o.nohi?'':'<th>সর্বোচ্চ</th>'}<th>গ্রেড</th><th>জিপিএ</th></tr></thead><tbody>${x.subs.map((s,k)=>`<tr>${o.sl?`<td>${bn(k+1)}</td>`:''}<td class="n">${H(R.subs[k].n)}</td>${R.cols.map(c=>{const v=s.c[c.id];return v?`<td><b>${f2(v.v)}</b>${v.raw!=null&&c.pct&&c.pct!==100?`<small>${v.ab?'অনু.':f2(v.raw)+'/'+f2(v.rawFull)}</small>`:v.ab?'<small>অনু.</small>':''}</td>`:'<td>—</td>'}).join('')}<td><b>${f2(s.t)}</b><small>${f2(s.full)}</small></td>${o.nohi?'':`<td>${f2(R.hi[k])}</td>`}<td>${s.full?gr(s.gi):'—'}</td><td>${s.full?gp(G[s.gi][2]):'—'}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="${o.sl?2:1}">সর্বমোট</td>${R.cols.map(c=>`<td>${f2(x.col[c.id]||0)}</td>`).join('')}<td>${f2(x.sum)}</td>${o.nohi?'':'<td>—</td>'}<td>${gr(x.gi)}</td><td>${gp(x.gpa)}</td></tr></tfoot></table>`}
+const gtbl=()=>`<table class="gt"><thead><tr><th>নম্বর</th><th>গ্রেড</th><th>জিপিএ</th></tr></thead><tbody>${G.map((g,i)=>`<tr><td>${bn(g[0])}–${bn(i?G[i-1][0]-1:100)}</td><td>${g[1]}</td><td>${gp(g[2])}</td></tr>`).join('')}</tbody></table>`;
+const excards=(R,x)=>`<div class="exc" style="grid-template-columns:repeat(${Math.min(R.cols.length,6)},1fr)">${R.cols.map((c,i)=>`<div><h4 class="c${i%6}">${H(c.n)}</h4><p>প্রাপ্ত<b>${f2(x.raw[c.id].got)}/${f2(x.raw[c.id].full)}</b></p><p>গ্রেড${gr(gi(x.raw[c.id].full?x.raw[c.id].got/x.raw[c.id].full*100:0))}</p><p>অবস্থান<b>${bn(x.epos[c.id])}</b></p></div>`).join('')}</div>`;
+const cells=(R,x)=>[['মোট নম্বর',f2(x.tot),R.aon?`বিষয় ${f2(x.sum)} + উপস্থিতি ${f2(x.att)}`:`${f2(x.full)} এর মধ্যে`],['জিপিএ',gp(x.gpa),'৫.০০ এর মধ্যে'],['গ্রেড',G[x.gi][1],cm(x.gpa)],['মেধাক্রম',bn(x.pos),`${bn(R.list.length)} জনের মধ্যে`],...(num(cfg().days)?[['উপস্থিতি',`${f2(x.p)}/${bn(cfg().days)}`,range()]]:[])];
+const cellsH=(R,x)=>`<div class="cells">${cells(R,x).map(c=>`<div><span>${c[0]}</span><b>${c[1]}</b><small>${c[2]}</small></div>`).join('')}</div>`;
+const res1=x=>`<div class="mres"><b>${promo(x)}</b>${x.fail?'':`<span>নতুন রোল <em>${bn(x.pos)}</em></span>`}</div>`;
+const fields=(R,x,extra)=>{const s=stu(x);return[['শিক্ষার্থীর নাম',x.s.n],['বর্তমান রোল',bn(x.s.roll||'—')],['শ্রেণি',clsName()],...(cfg().sec?[['শাখা',cfg().sec]]:[]),...(s.g?[['পিতার নাম',s.g]]:[]),...(s.mn?[['মাতার নাম',s.mn]]:[]),...(s.fn?[['আইডি',bn(s.fn)]]:[]),['শিক্ষাবর্ষ',bn(cfg().yr)],...(extra||[])]};
+const finfo=(R,x,cls)=>`<div class="${cls}">${fields(R,x).map(f=>`<div><span>${f[0]}</span><b>${H(f[1])}</b></div>`).join('')}</div>`;
+const pic=x=>photo(x)?`<img class="ph" src="${photo(x)}" alt="">`:'';
+const note=x=>`<div class="note1"><b>শ্রেণি শিক্ষকের মন্তব্য</b><p>${H(remark(x))}</p></div>`;
+const SIG3=['অভিভাবক','শ্রেণি শিক্ষক','প্রধান শিক্ষক'];
+const TITLE=()=>`বার্ষিক ফলাফল (মার্কশীট) ${bn(cfg().yr)}`;
+function bars(R,x){return`<div class="bars">${x.subs.map((s,k)=>`<div><span>${H(R.subs[k].n)}</span><i><u style="width:${Math.max(2,Math.round(s.pct))}%"></u></i><b>${bn(Math.round(s.pct))}%</b></div>`).join('')}</div>`}
+/* ---------- ৮টি ডিজাইন ---------- */
+const D8={
+modern:(R,x)=>`<div class="band">${emb()}<div class="t"><h1>${H(__IN.i.bn)}</h1>${adr()}<div class="mpill">${TITLE()}</div></div><div class="cbox">শ্রেণি<b>${H(clsName())}</b></div></div><div class="pad"><div class="infw">${finfo(R,x,'inf')}${pic(x)}</div>${stbl(R,x)}${excards(R,x)}<div class="final"><h3>চূড়ান্ত ফলাফল</h3>${cellsH(R,x)}${res1(x)}</div><div class="two">${note(x)}${gtbl()}</div></div><div class="grow"></div>${sigs(SIG3)}`,
+transcript:(R,x)=>`<div class="th">${emb()}<div><h1>${H(__IN.i.bn)}</h1><div class="en">${H(__IN.i.en)}</div>${adr()}</div></div><h2>Academic Transcript — ${bn(cfg().yr)}</h2><div class="trow"><table class="kv"><tbody>${fields(R,x).map(f=>`<tr><th>${f[0]}</th><td>${H(f[1])}</td></tr>`).join('')}</tbody></table><table class="kv based"><tbody><tr><th colspan="2">যে পরীক্ষার ভিত্তিতে ফলাফল</th></tr>${R.based.map(b=>`<tr><th>${H(b[0])}</th><td>${bn(b[1])}%</td></tr>`).join('')}</tbody></table>${gtbl()}</div>${stbl(R,x,{sl:1})}<div class="sumrow"><table class="kv"><tbody><tr><th colspan="2">চূড়ান্ত ফলাফল</th></tr><tr><th>সর্বমোট নম্বর</th><td><b>${f2(x.tot)}</b> / ${f2(x.full)}</td></tr><tr><th>জিপিএ / গ্রেড</th><td><b>${gp(x.gpa)} · ${G[x.gi][1]}</b></td></tr><tr><th>মেধাক্রম</th><td>${bn(x.pos)} / ${bn(R.list.length)}</td></tr></tbody></table><table class="kv"><tbody><tr><th colspan="2">উপস্থিতি</th></tr><tr><th>কর্মদিবস</th><td>${num(cfg().days)?bn(cfg().days):'—'}</td></tr><tr><th>উপস্থিত</th><td>${num(cfg().days)?f2(x.p):'—'}</td></tr><tr><th>উপস্থিতির নম্বর</th><td>${R.aon?f2(x.att):'—'}</td></tr></tbody></table><table class="kv"><tbody><tr><th colspan="2">উত্তরণ তথ্য</th></tr><tr><th>ফলাফল</th><td>${promo(x)}</td></tr><tr><th>নতুন রোল</th><td><b>${x.fail?'—':bn(x.pos)}</b></td></tr><tr><th>মন্তব্য</th><td>${cm(x.gpa)}</td></tr></tbody></table></div><div class="grow"></div>${sigs(['শ্রেণি শিক্ষক','অভিভাবক','সহকারী প্রধান শিক্ষক','প্রধান শিক্ষক'])}`,
+model:(R,x)=>`<div class="mh">${emb()}<div class="t"><div class="motto">আদর্শ মানুষ গড়ার আঙিনা</div><h1>${H(__IN.i.bn)}</h1><div class="mpill">${TITLE()}</div></div>${photo(x)?pic(x):gtbl()}</div>${__IN.i.ad?`<div class="strip">${H(__IN.i.ad)}</div>`:''}<div class="pad">${finfo(R,x,'tiles')}${stbl(R,x)}<div class="tiles">${cells(R,x).map(c=>`<div><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')}</div>${res1(x)}<div class="cmt"><span>মন্তব্য</span><p>${H(remark(x))}</p></div></div><div class="grow"></div><div class="sboxes">${['শ্রেণি শিক্ষকের স্বাক্ষর','প্রধান শিক্ষকের স্বাক্ষর','অভিভাবকের স্বাক্ষর'].map(t=>`<div><span>${t}</span></div>`).join('')}</div>`,
+royal:(R,x)=>`<div class="rh">${emb()}<h1>${H(__IN.i.bn)}</h1><div class="en">${H(__IN.i.en)}</div>${adr()}<div class="orn">❖ ❖ ❖</div><h2>${TITLE()}</h2></div><div class="pad">${photo(x)?`<div class="rph">${pic(x)}</div>`:''}<p class="cert">এই মর্মে জানানো যাচ্ছে যে, <b>${H(x.s.n)}</b>${stu(x).g?`, পিতা: <b>${H(stu(x).g)}</b>`:''}${stu(x).mn?`, মাতা: <b>${H(stu(x).mn)}</b>`:''}, শ্রেণি <b>${H(clsName())}</b>, রোল <b>${bn(x.s.roll||'—')}</b>${cfg().sec?`, শাখা <b>${H(cfg().sec)}</b>`:''} — ${bn(cfg().yr)} শিক্ষাবর্ষে নিচের ফলাফল অর্জন করেছে।</p>${stbl(R,x)}<div class="seal"><div class="medal"><b>${G[x.gi][1]}</b><span>জিপিএ ${gp(x.gpa)}</span></div><div class="msr">${cells(R,x).filter(c=>c[0]!=='গ্রেড'&&c[0]!=='জিপিএ').map(c=>`<div><span>${c[0]}</span><b>${c[1]}</b></div>`).join('')}</div></div>${res1(x)}${note(x)}</div><div class="grow"></div>${sigs(SIG3)}`,
+govt:(R,x)=>`<div class="gh">${hlogo()?emb():''}<h1>${H(__IN.i.bn)}</h1>${adr()}<div>${TITLE()}</div><u>Academic Transcript</u></div><div class="pad"><div class="infw">${finfo(R,x,'colon')}${pic(x)}</div>${stbl(R,x,{nohi:1})}<table class="four"><thead><tr><th>মোট নম্বর</th><th>জিপিএ</th><th>গ্রেড</th><th>মেধাক্রম</th>${num(cfg().days)?'<th>উপস্থিতি</th>':''}</tr></thead><tbody><tr><td>${f2(x.tot)}</td><td>${gp(x.gpa)}</td><td>${G[x.gi][1]}</td><td>${bn(x.pos)}</td>${num(cfg().days)?`<td>${f2(x.p)}/${bn(cfg().days)}</td>`:''}</tr></tbody></table>${res1(x)}<p class="rm">মন্তব্য: ${H(remark(x))}</p></div><div class="grow"></div>${sigs(['শ্রেণি শিক্ষকের স্বাক্ষর','প্রধান শিক্ষকের স্বাক্ষর','প্রতিষ্ঠানের সীলমোহর'])}`,
+cadet:(R,x)=>`<div class="ch">${emb()}<div class="t"><h1>${H(__IN.i.bn)}</h1><div class="en">${H(__IN.i.en)}</div>${adr()}</div></div><div class="cbar">প্রগতি প্রতিবেদন · ${bn(cfg().yr)}</div><div class="pad"><div class="prof">${photo(x)?pic(x):`<div class="ph no">ছবি</div>`}${finfo(R,x,'plist')}<div class="rank"><span>মেধাক্রম</span><b>${bn(x.pos)}</b><small>${bn(R.list.length)} জনে</small></div></div><h3 class="sec">ক. বিষয়ভিত্তিক ফলাফল</h3>${stbl(R,x,{sl:1})}<h3 class="sec">খ. পরীক্ষাভিত্তিক অগ্রগতি</h3>${excards(R,x)}<h3 class="sec">গ. চূড়ান্ত মূল্যায়ন</h3>${cellsH(R,x)}${res1(x)}${note(x)}</div><div class="grow"></div>${sigs(['অভিভাবক','ফর্ম মাস্টার','অধ্যক্ষ / প্রধান শিক্ষক'])}`,
+intl:(R,x)=>`<div class="side"></div><div class="ih">${emb()}<div><h1>${H(__IN.i.en)}</h1><div class="bnm">${H(__IN.i.bn)}</div>${adr()}</div><div class="yr">REPORT CARD<b>${cfg().yr}</b></div></div><div class="pad"><div class="who2"><div><h2>${H(x.s.n)}</h2><p>শ্রেণি ${H(clsName())}${cfg().sec?' · শাখা '+H(cfg().sec):''} · রোল ${bn(x.s.roll||'—')}${stu(x).g?' · পিতা: '+H(stu(x).g):''}${stu(x).mn?' · মাতা: '+H(stu(x).mn):''}</p></div>${pic(x)}<div class="big"><b>${gp(x.gpa)}</b><span>GPA · ${G[x.gi][1]}</span></div></div>${stbl(R,x)}<div class="two"><div class="chart"><h3>বিষয়ভিত্তিক দক্ষতা</h3>${bars(R,x)}</div>${gtbl()}</div>${cellsH(R,x)}${res1(x)}${note(x)}</div><div class="grow"></div>${sigs(SIG3)}`,
+kids:(R,x)=>`<div class="kh">${emb()}<div class="t"><h1>${H(__IN.i.bn)}</h1>${adr()}<div class="mpill">🌟 আমার বার্ষিক ফলাফল ${bn(cfg().yr)} 🌟</div></div><div class="cbox">শ্রেণি<b>${H(clsName())}</b></div></div><div class="pad"><div class="hello">${photo(x)?pic(x):'<span class="em">🎒</span>'}<div><h2>${H(x.s.n)}</h2><p>রোল ${bn(x.s.roll||'—')}${stu(x).g?' · বাবা: '+H(stu(x).g):''}${stu(x).mn?' · মা: '+H(stu(x).mn):''}</p></div><div class="stars">${'★'.repeat(Math.max(1,Math.round(x.gpa)))}<i>${'★'.repeat(5-Math.max(1,Math.round(x.gpa)))}</i></div></div>${stbl(R,x,{nohi:1})}${excards(R,x)}${cellsH(R,x)}${res1(x)}${note(x)}</div><div class="grow"></div>${sigs(['বাবা / মা','শ্রেণি শিক্ষক','প্রধান শিক্ষক'])}`
+};
+const msPage=(R,x,d,bw)=>{const L=d==='transcript';return pg('ms d-'+d,L?1123:794,L?794:1123,D8[d](R,x),bw,d==='royal'?`<div class="rframe"></div><div class="wm">${emb()}</div>`:'')};
+/* পাতায় না ধরলে পুরোটা সামান্য ছোট করে */
+function fit(el){const i=el&&el.querySelector('.in');if(!i)return 1;i.style.transform='';i.style.width='';i.style.height='';const H0=el.clientHeight;let s=1;for(let n=0;n<4;n++){const h=i.scrollHeight*s;if(h<=H0+1)break;s=Math.max(.55,s*H0/h);i.style.transformOrigin='top left';i.style.transform=`scale(${s})`;i.style.width=(100/s)+'%';i.style.height=(100/s)+'%'}return s}
+
+const slip=(R,i)=>{const x=R.list[i],many=x.lines.length>7;return`<div class="an-half">${head(`বার্ষিক ফলাফল — শ্রেণি ${H(bn(C))} · ${bn(cfg().yr)}`)}<div class="who"><span>নাম: <b>${H(x.s.n)}</b></span><span>আগের রোল: <b>${H(bn(x.s.roll||'—'))}</b></span><span>নতুন রোল: <b>${bn(i+1)}</b></span></div><table style="font-size:${many?11:13}px"><thead><tr><th>বিবরণ</th><th>হিসাব</th><th>পূর্ণমান</th><th>প্রাপ্ত</th></tr></thead><tbody>${x.lines.map(l=>`<tr><td class="l">${H(l[0])}</td><td>${H(l[1])}</td><td>${f2(l[3])}</td><td><b>${f2(l[2])}</b></td></tr>`).join('')}<tr><td class="l" colspan="2"><b>সর্বমোট · জিপিএ ${gp(x.gpa)} (${G[x.gi][1]})${R.fail?' — '+(x.fail?'ফেল':'পাস'):''}</b></td><td><b>${f2(x.full)}</b></td><td><b>${f2(x.tot)}</b></td></tr></tbody></table><div class="ft"><span>অভিভাবক</span><span>শ্রেণি শিক্ষক</span><span>প্রধান শিক্ষক</span></div></div>`};
+const slipPages=(R,bw)=>{const out=[];for(let i=0;i<R.list.length;i+=2)out.push(`<div class="an-pg" style="width:794px;height:1123px">${slip(R,i)}${i+1<R.list.length?slip(R,i+1):''}</div>`);return out};
+let busy=false;
+async function out(kind,pages,label){if(busy)return;const img=/png$/.test(kind);if(typeof html2canvas!=='function'||(!img&&!window.jspdf))return toast('PDF/ছবির জন্য ইন্টারনেট দরকার');busy=true;toast('তৈরি হচ্ছে…');
+ const h=document.createElement('div');h.style.cssText='position:fixed;left:-12000px;top:0';document.body.appendChild(h);
+ try{try{await document.fonts.ready}catch(e){}let pdf=null;const name=`${label}_${__IN.i.en.replace(/[^A-Za-z0-9]+/g,'_')}_Class_${C}_${cfg().yr}`;
+  for(let i=0;i<pages.length;i++){if(pages.length>3)toast(`তৈরি হচ্ছে… ${bn(i+1)}/${bn(pages.length)}`);h.innerHTML=pages[i];const el=h.firstChild;try{await Promise.all([...el.querySelectorAll('img')].map(m=>m.decode()))}catch(e){}fit(el);const cv=await html2canvas(el,{scale:2,backgroundColor:'#fff',useCORS:true});
+   if(img){const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=`${name}${pages.length>1?'_'+(i+1):''}.png`;document.body.appendChild(a);a.click();a.remove()}
+   else{const L=el.offsetWidth>el.offsetHeight,o=L?'l':'p';if(!pdf)pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:o});else pdf.addPage('a4',o);pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,L?297:210,L?210:297)}}
+  if(pdf)pdf.save(name+'.pdf');toast('সেভ হয়েছে ✓')}catch(e){console.warn(e);toast('বানানো যায়নি')}finally{h.remove();busy=false}}
+/* ---------- ④ মার্কশীট ও ডিজাইন ---------- */
+function design(){const c=cfg(),R=result();if(!R.list.length)return'<div class="cd">দেখানোর মতো নম্বর নেই। ① থেকে পরীক্ষা চালু করো।</div>';
+ if(!R.list.some(x=>x.s.k===psel))psel=R.list[0].s.k;if(!D8[c.ds])c.ds='modern';
+ const ms=pv==='ms',bw=ms?c.bwm:c.bwl;
+ return`<div class="cd"><div class="seg">${[['ms','👤 মার্কশীট'],['mer','🏆 মেধা তালিকা'],['tab','📋 ট্যাবুলেশন']].map(t=>`<button class="b${pv===t[0]?' p':''}" data-pv="${t[0]}">${t[1]}</button>`).join('')}</div>
+ ${ms?`<div class="dsg">${DS.map(d=>`<button data-ds="${d[0]}" class="${c.ds===d[0]?'on':''}"><i style="background:linear-gradient(${d[2]} 30%,#fff 30%,#fff 76%,${d[3]} 76%)"></i>${d[1]}</button>`).join('')}</div><div class="nav"><button class="b" data-mv="-1" aria-label="আগের জন">‹</button><select data-f="stu">${R.list.map(x=>`<option value="${H(x.s.k)}"${x.s.k===psel?' selected':''}>${bn(x.pos)}. ${H(x.s.n)}</option>`).join('')}</select><button class="b" data-mv="1" aria-label="পরের জন">›</button></div><div class="rw"><div><label class="f">শাখা (থাকলে)</label><input data-c="sec" value="${H(c.sec)}" placeholder="যেমন: ক"></div><div><label class="f">এই ছাত্রের মন্তব্য (ইচ্ছা হলে)</label><input data-cm="${H(psel)}" value="${H(c.cm[psel]||'')}" placeholder="খালি থাকলে নিজে বসবে"></div></div>`:''}
+ <div class="op"><div>সাদাকালো<small>প্রিন্ট খরচ কমাতে</small></div><input type="checkbox" class="sw" data-c="${ms?'bwm':'bwl'}" ${bw?'checked':''}></div>
+ <div class="bs">${ms?'<button class="b p" data-a="one">📄 এই মার্কশীট PDF</button><button class="b" data-a="onepng">🖼️ ছবি</button><button class="b" data-a="allms">📚 সবার মার্কশীট PDF</button><button class="b" data-a="all">✂️ ছোট স্লিপ (পাতায় ২টা)</button>':`<button class="b p" data-a="${pv}pdf">📄 PDF</button><button class="b" data-a="${pv}png">🖼️ ছবি</button>`}</div><div class="pvw"></div></div>`}
+function pages(){const c=cfg(),R=result();if(pv==='mer')return meritPages(R,c.bwl);if(pv==='tab')return tabPages(R,c.bwl);const x=R.list.find(z=>z.s.k===psel)||R.list[0];return x?[msPage(R,x,c.ds,c.bwm)]:[]}
+function preview(){const o=root(),box=o&&o.querySelector('.pvw');if(!box)return;const W=box.clientWidth-16;box.innerHTML='';
+ pages().forEach(h=>{const w=document.createElement('div');w.className='pvb';w.innerHTML=h;box.appendChild(w);const el=w.firstChild;fit(el);const s=Math.min(1,W/el.offsetWidth);el.style.transformOrigin='top left';el.style.transform=`scale(${s})`;w.style.cssText=`width:${el.offsetWidth*s}px;height:${el.offsetHeight*s}px;margin-bottom:8px`})}
+function modal(html,mount){const o=root(),m=document.createElement('div');m.className='an-ov';m.innerHTML='<div class="an-sh">'+html+'</div>';
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]')){e.stopPropagation();m.remove()}});o.appendChild(m);mount(m)}
+function person(k){const R=result(),i=R.list.findIndex(x=>x.s.k===k);if(i<0)return;const x=R.list[i];
+ modal(`<h3>${H(x.s.n)}</h3><p style="color:var(--mut);margin:0 0 6px">আগের রোল ${H(bn(x.s.roll||'—'))} · নতুন রোল <b>${bn(i+1)}</b></p>${x.lines.map(l=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)"><div><b>${H(l[0])}</b><br><small style="color:var(--mut)">${H(l[1])}</small></div><div style="white-space:nowrap"><b>${f2(l[2])}</b> / ${f2(l[3])}</div></div>`).join('')}<div style="display:flex;justify-content:space-between;padding:9px 0;font-size:16px"><b>মোট</b><b>${f2(x.tot)} / ${f2(x.full)} · ${G[x.gi][1]}</b></div><div class="bs"><button class="b p" id="an_one">📄 মার্কশীট দেখো</button><button class="b" data-x>বন্ধ করো</button></div>`,b=>{b.querySelector('#an_one').onclick=()=>{b.remove();psel=k;pv='ms';tab='4';draw();root().scrollTop=0}})}
+function fromAtt(){const c=cfg(),S=sm(),st=students(exams()),ids=new Set(st.map(s=>s.sid).filter(Boolean).map(String)),days=Object.keys(S.att||{}).filter(d=>{const m=+d.slice(5,7)-1;return+d.slice(0,4)===+c.yr&&m>=+c.m1&&m<=+c.m2&&Object.keys(S.att[d]||{}).some(id=>ids.has(String(id)))});
+ if(!days.length)return toast('এই সময়ে হাজিরা খাতায় এই শ্রেণির হাজিরা নেই');
+ let miss=0;st.forEach(s=>{if(!s.sid){miss++;return}c.att[s.k]=days.filter(d=>{const v=S.att[d][s.sid];return v==='p'||v==='l'}).length});c.days=days.length;persist();draw();toast(`${bn(days.length)} দিনের হাজিরা আনা হয়েছে${miss?' · '+bn(miss)+' জন তালিকায় নেই':''}`)}
+function wire(o){
+ o.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw();o.scrollTop=0;return}
+  const q=e.target.closest('[data-pv]');if(q){pv=q.dataset.pv;draw();return}
+  const d=e.target.closest('[data-ds]');if(d){cfg().ds=d.dataset.ds;persist();draw();return}
+  const n=e.target.closest('[data-mv]');if(n){const L=result().list,i=L.findIndex(x=>x.s.k===psel);psel=L[(i+(+n.dataset.mv)+L.length)%L.length].s.k;draw();return}
+  const a=e.target.closest('[data-a]');if(a){const k=a.dataset.a;if(k==='close')close();else if(k==='att')fromAtt();else if(k==='attx'){cfg().att={};persist();draw()}else if(k==='merpdf')out('pdf',pages(),'Merit');else if(k==='merpng')out('png',pages(),'Merit');else if(k==='tabpdf')out('pdf',pages(),'Tabulation');else if(k==='tabpng')out('png',pages(),'Tabulation');
+  else if(k==='one')out('pdf',pages(),'Marksheet_'+result().list.find(x=>x.s.k===psel).pos);else if(k==='onepng')out('png',pages(),'Marksheet_'+result().list.find(x=>x.s.k===psel).pos);
+  else if(k==='allms'){const R=result(),c=cfg();out('pdf',R.list.map(x=>msPage(R,x,c.ds,c.bwm)),'Marksheets')}else if(k==='all')out('pdf',slipPages(result()),'Slips');return}
+  const r=e.target.closest('#anres tbody tr');if(r)person(r.dataset.r)});
+ /* লেখার ঘর: টাইপের সময় শুধু সেভ; বাছাই/সুইচ বদলালে পর্দা নতুন করে */
+ o.addEventListener('input',e=>{const t=e.target,c=cfg();if(t.type==='checkbox'||t.tagName==='SELECT')return;
+  if(t.dataset.ex){(c.ex[t.dataset.ex]=c.ex[t.dataset.ex]||{}).w=num(t.value)}else if(t.dataset.cm!=null){if(t.value.trim())c.cm[t.dataset.cm]=t.value.trim();else delete c.cm[t.dataset.cm]}else if(t.dataset.c==='sec'){c.sec=t.value.trim()}else if(t.dataset.c){c[t.dataset.c]=b2e(t.value).trim()}
+  else if(t.dataset.s){const s=t.dataset.s,v=b2e(t.value).trim();if(t.dataset.e==='_p'){if(v==='')delete c.att[s];else c.att[s]=v}else{c.ov[s]=c.ov[s]||{};if(v==='')delete c.ov[s][t.dataset.e];else c.ov[s][t.dataset.e]=num(v)}}persist()});
+ o.addEventListener('change',e=>{const t=e.target;if(t.dataset.f==='msub'){msub=t.value;draw();return}if(t.dataset.f==='stu'){psel=t.value;draw();return}if(t.dataset.cm!=null||t.dataset.c==='sec'){draw();return}if(t.dataset.f==='cls'){C=t.value;D.last=C;persist();tab='1';draw();return}
+  if(t.type!=='checkbox'&&t.tagName!=='SELECT')return;const c=cfg();
+  if(t.dataset.ex){(c.ex[t.dataset.ex]=c.ex[t.dataset.ex]||{}).on=t.checked?1:0}else if(t.dataset.c){const k=t.dataset.c;c[k]=t.type==='checkbox'?(t.checked?1:0):t.value;if(k==='amode')c.ax=t.value==='fixed'?10:5}persist();draw()})}
+/* হোমের কার্ড */
+const q=document.querySelector('#home .hc[data-h="qp"]');
+if(q){const b=document.createElement('button');b.className='hc';b.id='anlBtn';b.style.setProperty('--c','#7c3aed');b.innerHTML='<i style="background:linear-gradient(135deg,#7c3aed,#4c1d95)">🏆</i><div><b>বার্ষিক ফল ও রোল</b><span>সব পরীক্ষা মিলিয়ে নতুন রোল</span></div><u>›</u>';b.onclick=open;q.after(b)}
+window.__annual={open,close,result,exams,pages:(t,d,k)=>{pv=t;if(d)cfg().ds=d;if(k)psel=k;return pages()},fit};
 })();
 </script>
 </body></html>
